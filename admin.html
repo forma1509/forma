@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Owner Studio — Forma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <header class="topbar admin-topbar"><a class="brand" href="index.html"><span class="brand-mark">f</span> forma<span class="brand-dot">.</span></a><span class="owner-label"><i></i> OWNER STUDIO</span><a class="back-site" href="index.html">← Back to website</a></header>
+  <main class="admin-wrap">
+    <section id="setupNotice" class="admin-panel setup-panel hidden"><span class="admin-kicker">ONE-TIME SETUP</span><h1>Connect your Supabase project.</h1><p>Add the project's URL and publishable key to <code>supabase-config.js</code>, run the migration, then publish this site. The publishable key is intended for browser use; never put a service-role or AI secret here.</p><a class="button button-dark" href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">Open Supabase <span>↗</span></a></section>
+    <section id="loginPanel" class="admin-panel login-panel hidden"><div class="admin-kicker">PRIVATE OWNER ACCESS</div><h1>Welcome back.</h1><p>Sign in with the owner account you created in Supabase. Public sign-ups are not enabled here.</p><form id="loginForm"><label for="ownerEmail">Email</label><input id="ownerEmail" type="email" autocomplete="username" required placeholder="you@example.com"><label for="ownerPassword">Password</label><input id="ownerPassword" type="password" autocomplete="current-password" required placeholder="Your Supabase password"><button class="button button-dark" type="submit">Sign in <span>→</span></button><div class="admin-message" id="loginMessage" aria-live="polite"></div></form></section>
+    <section id="commandPanel" class="admin-panel command-panel hidden"><div class="studio-heading"><div><div class="admin-kicker">YOUR WEBSITE CONTROL ROOM</div><h1>What would you like to change?</h1><p>Write your request in everyday language. We’ll turn it into a focused prompt you can paste into your AI tool.</p></div><button class="signout-button" id="signOut">Sign out</button></div>
+      <div class="workflow-banner"><span class="workflow-icon">✳</span><p><b>Your publishing flow</b><br>Command → copy prompt → ask your AI to edit this project → push to GitHub → Cloudflare publishes the update.</p></div>
+      <form id="commandForm"><label for="commandInput">Your change request</label><textarea id="commandInput" maxlength="2000" rows="5" placeholder="For example: Change the hero headline to ‘Your next chapter starts online’ and make the button say ‘Browse designs’. Keep the current look and mobile layout."></textarea><div class="command-footer"><span id="charCount">0 / 2,000</span><button class="button button-dark" type="submit">Prepare my AI prompt <span>→</span></button></div><div class="admin-message" id="commandMessage" aria-live="polite"></div></form>
+      <section id="resultPanel" class="result-panel hidden"><div class="result-heading"><div><div class="admin-kicker">READY FOR YOUR AI</div><h2>Your project prompt</h2></div><button class="copy-prompt" id="copyPrompt">Copy prompt <span>▢</span></button></div><pre id="promptText"></pre><p class="handoff-tip"><b>After your AI makes the changes:</b> review the files, then push them to your connected GitHub repository. Cloudflare Pages will publish the update automatically.</p></section>
+      <div class="safety-note"><span>ⓘ</span> This prompt prepares instructions; it does not directly edit or publish your live website. Review the AI's changes before publishing.</div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+project_id = "forma-site"
+
+[functions.owner-command]
+verify_jwt = true
