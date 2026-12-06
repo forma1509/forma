@@ -1,4 +1,4 @@
--- Forma's first hosted data model: editable site copy and customer inquiries.
+-- Forma's first hosted data model: customer inquiries and owner command history.
 -- Run this in the Supabase SQL editor for the project before enabling the live site.
 
 create table if not exists public.customer_inquiries (
