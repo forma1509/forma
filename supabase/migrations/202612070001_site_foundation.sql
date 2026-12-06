@@ -24,15 +24,22 @@ alter table public.owner_command_history enable row level security;
 
 -- Customer submissions are allowed through the public website, but are never
 -- readable or editable from the public client. Owners can manage them in Supabase.
-drop policy if exists "Public can submit website inquiries" on public.customer_inquiries;
-create policy "Public can submit website inquiries"
-  on public.customer_inquiries for insert to anon, authenticated
-  with check (
-    length(trim(customer_name)) between 1 and 120 and
-    length(trim(email)) between 3 and 320 and
-    length(trim(business_name)) between 1 and 160 and
-    length(trim(template_id)) between 1 and 80
-  );
+do $$ begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'customer_inquiries'
+      and policyname = 'public_customer_submit'
+  ) then
+    create policy public_customer_submit on public.customer_inquiries
+      for insert to anon, authenticated
+      with check (
+        length(trim(customer_name)) between 1 and 120 and
+        length(trim(email)) between 3 and 320 and
+        length(trim(business_name)) between 1 and 160 and
+        length(trim(template_id)) between 1 and 80
+      );
+  end if;
+end $$;
 
 grant insert on public.customer_inquiries to anon, authenticated;
 
