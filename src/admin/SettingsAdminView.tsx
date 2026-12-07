@@ -185,9 +185,9 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
             value={fontPreset}
             onChange={(e) => setFontPreset(e.target.value)}
             options={[
-              { value: "agency", label: "Modern Agency (Bricolage + Anek Bangla)" },
-              { value: "tech", label: "Minimal Tech (Outfit + Noto Sans Bengali)" },
-              { value: "classic", label: "Classic (Plus Jakarta + Hind Siliguri)" },
+              { value: "agency", label: "Editorial Agency (Syne + Instrument Serif + Hind Siliguri)" },
+              { value: "tech", label: "Studio Tech (Space Grotesk + JetBrains Mono + Noto Bengali)" },
+              { value: "classic", label: "Boutique Classic (Instrument Serif + DM Sans + Tiro Bangla)" },
             ]}
           />
           <label className="flex items-center justify-between rounded-xl border border-[#d6d3cb] px-3 py-2 text-xs font-semibold">

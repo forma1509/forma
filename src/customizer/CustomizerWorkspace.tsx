@@ -49,9 +49,15 @@ function getSectionLabel(key: string, locale: "bn" | "en"): string {
 export function CustomizerWorkspace({
   template,
   features,
+  initialOverrides,
 }: {
   template: PublicTemplate;
   features: PublicFeature[];
+  initialOverrides?: {
+    shopName?: string;
+    primaryColor?: string;
+    accentColor?: string;
+  };
 }) {
   const { locale, dict } = useLanguage();
   const router = useRouter();
@@ -92,7 +98,12 @@ export function CustomizerWorkspace({
       if (savedRaw) {
         const parsed = JSON.parse(savedRaw) as CustomizerState;
         if (parsed && parsed.templateSlug === template.slug) {
-          setState(parsed);
+          setState({
+            ...parsed,
+            ...(initialOverrides?.shopName ? { shopName: initialOverrides.shopName } : {}),
+            ...(initialOverrides?.primaryColor ? { primaryColor: initialOverrides.primaryColor } : {}),
+            ...(initialOverrides?.accentColor ? { accentColor: initialOverrides.accentColor } : {}),
+          });
           return;
         }
       }
@@ -100,7 +111,13 @@ export function CustomizerWorkspace({
         typeof crypto !== "undefined" && crypto.randomUUID
           ? crypto.randomUUID()
           : `draft-${Date.now()}`;
-      setState(createInitialCustomizerState(template, token));
+      const baseState = createInitialCustomizerState(template, token);
+      setState({
+        ...baseState,
+        ...(initialOverrides?.shopName ? { shopName: initialOverrides.shopName } : {}),
+        ...(initialOverrides?.primaryColor ? { primaryColor: initialOverrides.primaryColor } : {}),
+        ...(initialOverrides?.accentColor ? { accentColor: initialOverrides.accentColor } : {}),
+      });
     } catch {
       // Ignore storage errors
     }

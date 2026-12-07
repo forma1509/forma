@@ -36,6 +36,7 @@ export function TemplatePreview({
   const tagline = merged.tagline?.trim() || (locale === "bn" ? demo.taglineBn : demo.taglineEn);
   const heroTitle = merged.heroTitle?.trim() || template.default_config.heroTitle;
   const heroSubtitle = merged.heroSubtitle?.trim() || template.default_config.heroSubtitle;
+  const resolvedHeroImg = merged.heroImageUrl || demo.heroImageUrl;
   const categories =
     merged.categories && merged.categories.length > 0
       ? merged.categories
@@ -83,37 +84,169 @@ export function TemplatePreview({
   };
 
   if (mode === "thumbnail") {
+    const isDarkLayout = demo.visualStyle === "dark-tech" || demo.visualStyle === "luxury";
     return (
-      <div className="rounded-xl overflow-hidden border border-[#e5e2db] bg-white select-none">
+      <div
+        className={cn(
+          "rounded-xl overflow-hidden border select-none transition-colors",
+          isDarkLayout ? "bg-[#0d1220] border-white/10 text-white" : "bg-white border-[#e5e2db] text-[#121829]"
+        )}
+      >
+        {/* Crisp Storefront Top Nav */}
         <div
-          className="px-3.5 py-2.5 flex items-center justify-between text-white"
+          className="px-3.5 py-2 flex items-center justify-between gap-2 text-white"
           style={{ backgroundColor: primary }}
         >
-          <span className="text-xs font-extrabold truncate">{shopName}</span>
-          <span
-            className="rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-            style={{ backgroundColor: accent }}
-          >
-            {locale === "bn" ? "শপ" : "Shop"}
-          </span>
-        </div>
-        <div className="p-3 space-y-2.5 bg-[#faf9f6]">
-          <div className="rounded-lg p-2.5 text-white" style={{ backgroundColor: primary }}>
-            <p className="text-[11px] font-bold leading-snug line-clamp-1">{heroTitle}</p>
-            <p className="text-[10px] text-white/75 line-clamp-1 mt-0.5">{tagline}</p>
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              className="h-5 w-5 rounded-md flex items-center justify-center text-[10px] font-black shrink-0"
+              style={{ backgroundColor: accent }}
+            >
+              {shopName.slice(0, 1).toUpperCase()}
+            </span>
+            <span className="text-xs font-extrabold truncate">{shopName}</span>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            {products.slice(0, 2).map((p) => (
-              <div key={p.id} className="rounded-lg bg-white p-1.5 border border-[#ece9e2]">
-                <ProductIllustration shape={p.shape} tint={p.tint} accent={accent} />
-                <p className="mt-1.5 text-[10px] font-semibold text-[#121829] line-clamp-1">
-                  {p.displayName}
-                </p>
-                <p className="text-[10px] font-extrabold" style={{ color: accent }}>
-                  {formatPrice(p.price, locale)}
-                </p>
-              </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="hidden sm:inline-flex rounded-md bg-white/10 px-2 py-0.5 text-[9px] font-semibold text-white/85">
+              {categories[0]}
+            </span>
+            <span
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
+              style={{ backgroundColor: accent }}
+            >
+              <ShoppingCart className="h-2.5 w-2.5" aria-hidden="true" />
+              <span>{formatNumber(2, locale)}</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Full-bleed Photo Hero or Tech Spotlight */}
+        <div className="relative h-28 sm:h-32 overflow-hidden" style={{ backgroundColor: primary }}>
+          {resolvedHeroImg ? (
+            <>
+              <img
+                src={resolvedHeroImg}
+                alt={shopName}
+                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: `linear-gradient(95deg, ${primary}eb 0%, ${primary}b8 52%, transparent 100%)`,
+                }}
+              />
+            </>
+          ) : (
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `radial-gradient(circle at 80% 35%, ${accent}45 0%, ${primary} 70%)`,
+              }}
+            />
+          )}
+
+          <div className="relative z-10 h-full px-3.5 py-2.5 flex flex-col justify-between">
+            <div className="flex items-center justify-between gap-2">
+              <span
+                className="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white"
+                style={{ backgroundColor: accent }}
+              >
+                {products[0]?.tagEn && (locale === "bn" ? products[0]?.tagBn : products[0]?.tagEn)}
+              </span>
+              <span className="rounded-full bg-black/40 backdrop-blur-xs px-2 py-0.5 text-[9px] font-semibold text-white/90">
+                bKash & COD
+              </span>
+            </div>
+
+            <div className="max-w-[78%] space-y-1">
+              <p className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-1">
+                {heroTitle}
+              </p>
+              <p className="text-[10px] text-white/80 line-clamp-1">{tagline}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Rich Product Cards with Real Photos */}
+        <div className={cn("p-2.5 space-y-2", isDarkLayout ? "bg-[#111827]" : "bg-[#faf9f6]")}>
+          <div className="flex items-center gap-1.5 overflow-hidden">
+            {categories.slice(0, 3).map((cat, idx) => (
+              <span
+                key={cat}
+                className={cn(
+                  "rounded-full px-2 py-0.5 text-[9px] font-bold truncate",
+                  idx === 0
+                    ? "text-white"
+                    : isDarkLayout
+                      ? "bg-white/10 text-white/75"
+                      : "bg-white border border-[#e5e2db] text-[#5A6175]"
+                )}
+                style={idx === 0 ? { backgroundColor: accent } : undefined}
+              >
+                {cat}
+              </span>
             ))}
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {products.slice(0, 2).map((p) => {
+              const photo = p.customImage || p.imageUrl;
+              return (
+                <div
+                  key={p.id}
+                  className={cn(
+                    "rounded-xl overflow-hidden border flex flex-col justify-between",
+                    isDarkLayout
+                      ? "bg-[#192234] border-white/10"
+                      : "bg-white border-[#ece9e2] shadow-2xs"
+                  )}
+                >
+                  <div className="relative h-22 sm:h-24 w-full overflow-hidden bg-[#121829]/5">
+                    {photo ? (
+                      <img
+                        src={photo}
+                        alt={p.displayName}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <ProductIllustration shape={p.shape} tint={p.tint} accent={accent} />
+                    )}
+                    <span className="absolute top-1.5 right-1.5 inline-flex items-center gap-0.5 rounded-full bg-black/65 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                      ★ {p.rating.toFixed(1)}
+                    </span>
+                  </div>
+
+                  <div className="p-2 space-y-1">
+                    <p
+                      className={cn(
+                        "text-[10px] font-bold line-clamp-1",
+                        isDarkLayout ? "text-white" : "text-[#121829]"
+                      )}
+                    >
+                      {p.displayName}
+                    </p>
+                    <div className="flex items-center justify-between gap-1">
+                      <div className="flex items-baseline gap-1 min-w-0">
+                        <span className="text-[11px] font-extrabold font-mono" style={{ color: accent }}>
+                          {formatPrice(p.price, locale)}
+                        </span>
+                        {p.oldPrice ? (
+                          <span className="text-[9px] line-through opacity-55">
+                            {formatPrice(p.oldPrice, locale)}
+                          </span>
+                        ) : null}
+                      </div>
+                      <span
+                        className="rounded-md px-1.5 py-0.5 text-[9px] font-bold text-white shrink-0"
+                        style={{ backgroundColor: accent }}
+                      >
+                        + {locale === "bn" ? "কার্ট" : "Add"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -191,11 +324,11 @@ export function TemplatePreview({
                     }}
                     className="text-left cursor-pointer space-y-2"
                   >
-                    {p.customImage ? (
+                    {(p.customImage || p.imageUrl) ? (
                       <img
-                        src={p.customImage}
+                        src={p.customImage || p.imageUrl}
                         alt={p.displayName}
-                        className="aspect-square w-full rounded-lg object-cover"
+                        className="aspect-[4/3] w-full rounded-lg object-cover"
                       />
                     ) : (
                       <ProductIllustration shape={p.shape} tint={p.tint} accent={accent} />
@@ -370,11 +503,11 @@ export function TemplatePreview({
               className="rounded-xl p-5 text-white space-y-2.5 overflow-hidden relative"
               style={{ background: heroBackground }}
             >
-              {merged.heroImageUrl ? (
+              {resolvedHeroImg ? (
                 <img
-                  src={merged.heroImageUrl}
+                  src={resolvedHeroImg}
                   alt={heroTitle}
-                  className="mb-3 h-28 w-full rounded-lg object-cover"
+                  className="mb-3 h-32 w-full rounded-lg object-cover"
                 />
               ) : null}
               <span
@@ -431,11 +564,11 @@ export function TemplatePreview({
                     }}
                     className="text-left cursor-pointer space-y-2"
                   >
-                    {p.customImage ? (
+                    {(p.customImage || p.imageUrl) ? (
                       <img
-                        src={p.customImage}
+                        src={p.customImage || p.imageUrl}
                         alt={p.displayName}
-                        className="aspect-square w-full rounded-lg object-cover"
+                        className="aspect-[4/3] w-full rounded-lg object-cover"
                       />
                     ) : (
                       <ProductIllustration shape={p.shape} tint={p.tint} accent={accent} />
@@ -475,11 +608,11 @@ export function TemplatePreview({
               <span>{locale === "bn" ? "সব পণ্যে ফিরুন" : "Back to shop"}</span>
             </button>
             <div className={cn("grid gap-4", isPhone ? "grid-cols-1" : "grid-cols-2")}>
-              {activeProduct.customImage ? (
+              {(activeProduct.customImage || activeProduct.imageUrl) ? (
                 <img
-                  src={activeProduct.customImage}
+                  src={activeProduct.customImage || activeProduct.imageUrl}
                   alt={activeProduct.displayName}
-                  className="aspect-square w-full rounded-xl object-cover"
+                  className="aspect-[4/3] w-full rounded-xl object-cover"
                 />
               ) : (
                 <ProductIllustration

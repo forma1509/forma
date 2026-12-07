@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Layers, Search, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { Badge, Button, Card, EmptyState, PriceTag } from "@/components/ui";
 import { DeviceFrame } from "@/templates/DeviceFrame";
 import { TemplatePreview } from "@/templates/TemplatePreview";
+import { EXTRA_FLEXIBLE_NICHES } from "@/templates/demoCatalog";
 import type { PublicTemplate } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +55,7 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
   };
 
   return (
-    <section className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12 space-y-6">
       <div className="space-y-2 max-w-2xl">
         <Badge variant="orange">{dict.templates.badge}</Badge>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#121829]">
@@ -80,7 +81,7 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
           />
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setSelectedType("all")}
@@ -226,6 +227,47 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
           ))}
         </div>
       )}
+
+      {/* Extra Flexible Categories & Custom Business */}
+      <div className="rounded-2xl bg-[#121829] forma-dark-grid text-white p-5 sm:p-6 space-y-3 border border-white/10">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A33]">
+          <Layers className="h-4 w-4" aria-hidden="true" />
+          <span>
+            {locale === "bn"
+              ? "আরও ব্যবসা ও কাস্টম ক্যাটাগরি"
+              : "More Categories & Custom Businesses"}
+          </span>
+        </div>
+        <p className="text-xs sm:text-sm text-white/80 max-w-2xl">
+          {locale === "bn"
+            ? "যেকোনো ব্যবসার জন্য যেকোনো টেমপ্লেট বেছে নিয়ে নিজের নাম, ছবি ও ক্যাটাগরি বসিয়ে নিতে পারবেন:"
+            : "Every template adapts to your exact products, shop name, and colors — pick any category below to start immediately:"}
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
+          {EXTRA_FLEXIBLE_NICHES.map((niche) => {
+            const params = new URLSearchParams({
+              shopName: locale === "bn" ? niche.sampleShopBn : niche.sampleShopEn,
+              primary: niche.primary,
+              accent: niche.accent,
+            });
+            return (
+              <Link
+                key={niche.id}
+                href={`/customize/${niche.baseTemplateSlug}?${params.toString()}`}
+                className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 text-xs font-bold text-white transition-colors"
+              >
+                <span
+                  className="h-2.5 w-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: niche.accent }}
+                  aria-hidden="true"
+                />
+                <span>{locale === "bn" ? niche.labelBn : niche.labelEn}</span>
+                <ArrowRight className="h-3.5 w-3.5 text-white/70" aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }

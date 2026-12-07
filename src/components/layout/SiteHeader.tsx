@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Globe, ArrowRight } from "lucide-react";
+import { Menu, X, Globe, ArrowRight, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import type { PublicSiteSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
@@ -21,8 +21,26 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e5e2db]/80 bg-[#F5F3F0]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-[#121829]/10 bg-[#F5F3F0]/90 backdrop-blur-md">
+      {/* Studio Telemetry Top Bar */}
+      <div className="bg-[#121829] text-white text-[11px] font-medium">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 h-7 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 truncate">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true" />
+            <span className="truncate">
+              {locale === "bn"
+                ? "কাস্টম ই-কমার্স স্টুডিও • ৩–৭ দিনে ডেলিভারি • মাসিক কোনো ফি নেই"
+                : "Custom E-Commerce Studio • 3–7 Day Launch • Zero Monthly SaaS Fee"}
+            </span>
+          </span>
+          <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] text-white/75 shrink-0">
+            <Sparkles className="h-3 w-3 text-[#FF7A33]" aria-hidden="true" />
+            <span>bKash • Nagad • COD • Meta CAPI</span>
+          </span>
+        </div>
+      </div>
+
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
           className="inline-flex min-h-[44px] items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8590C] rounded-lg transition-transform hover:scale-[1.02]"
@@ -31,13 +49,13 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
           <img
             src={settings.logoPrimaryUrl}
             alt={settings.businessName}
-            className="h-8 w-auto"
-            width={118}
-            height={32}
+            className="h-7 w-auto"
+            width={104}
+            height={28}
           />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1 rounded-full bg-white/80 border border-[#e5e2db] px-2 py-1 shadow-xs" aria-label="Main navigation">
+        <nav className="hidden md:flex items-center gap-1 rounded-full bg-white border border-[#121829]/10 px-1.5 py-1 shadow-2xs" aria-label="Main navigation">
           {navLinks.map((item) => {
             const active = item.href !== "/#how-it-works" && pathname?.startsWith(item.href);
             return (
@@ -45,7 +63,7 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "min-h-[38px] inline-flex items-center rounded-full px-3.5 text-sm font-semibold transition-colors",
+                  "min-h-[34px] inline-flex items-center rounded-full px-3.5 text-xs font-bold transition-colors",
                   active
                     ? "bg-[#121829] text-white"
                     : "text-[#121829] hover:text-[#E8590C] hover:bg-[#F5F3F0]"
@@ -59,16 +77,16 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
 
         <div className="flex items-center gap-2">
           <div
-            className="inline-flex items-center rounded-full border border-[#d6d3cb] bg-white p-0.5 shadow-xs"
+            className="inline-flex items-center rounded-full border border-[#121829]/15 bg-white p-0.5"
             role="group"
             aria-label={dict.nav.languageLabel}
           >
-            <Globe className="ml-2 mr-1 hidden sm:block h-4 w-4 text-[#5A6175]" aria-hidden="true" />
+            <Globe className="ml-2 mr-1 hidden sm:block h-3.5 w-3.5 text-[#5A6175]" aria-hidden="true" />
             <button
               type="button"
               onClick={() => setLocale("bn")}
               className={cn(
-                "min-h-[38px] px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer",
+                "min-h-[34px] px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer",
                 locale === "bn" ? "bg-[#121829] text-white" : "text-[#5A6175] hover:text-[#121829]"
               )}
               aria-pressed={locale === "bn"}
@@ -79,7 +97,7 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
               type="button"
               onClick={() => setLocale("en")}
               className={cn(
-                "min-h-[38px] px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer",
+                "min-h-[34px] px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer",
                 locale === "en" ? "bg-[#121829] text-white" : "text-[#5A6175] hover:text-[#121829]"
               )}
               aria-pressed={locale === "en"}
@@ -90,46 +108,44 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
 
           <Link
             href="/templates"
-            className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#E8590C] px-5 py-2 text-sm font-bold text-white hover:bg-[#cf4e08] transition-all active:scale-[0.98] shadow-sm"
+            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#E8590C] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#cf4e08] transition-all active:scale-[0.98] shadow-xs"
           >
             <span>{dict.nav.startNow}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#d6d3cb] bg-white text-[#121829] cursor-pointer"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? dict.nav.menuClose : dict.nav.menuOpen}
-            className="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#d6d3cb] bg-white text-[#121829] cursor-pointer"
           >
-            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {mobileOpen ? (
-        <div className="md:hidden border-t border-[#e5e2db] bg-white px-4 py-4 shadow-lg animate-forma-enter">
-          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="min-h-[44px] flex items-center rounded-xl px-3 text-base font-semibold text-[#121829] hover:bg-[#F5F3F0]"
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div className="md:hidden border-t border-[#e5e2db] bg-white px-4 py-4 space-y-2 animate-forma-enter">
+          {navLinks.map((item) => (
             <Link
-              href="/templates"
+              key={item.href}
+              href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="mt-2 min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#E8590C] px-4 py-2.5 text-base font-semibold text-white"
+              className="flex min-h-[44px] items-center rounded-xl px-3 text-base font-semibold text-[#121829] hover:bg-[#F5F3F0]"
             >
-              <span>{dict.nav.startNow}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {item.label}
             </Link>
-          </nav>
+          ))}
+          <Link
+            href="/templates"
+            onClick={() => setMobileOpen(false)}
+            className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#E8590C] px-4 text-base font-bold text-white"
+          >
+            <span>{dict.nav.startNow}</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       ) : null}
     </header>

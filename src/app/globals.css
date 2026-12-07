@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-active-body, var(--font-dm-sans)), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-display: var(--font-active-display, var(--font-syne)), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-serif: var(--font-active-serif, var(--font-instrument-serif)), var(--font-tiro-bangla), Georgia, serif;
+  --font-mono: var(--font-active-mono, var(--font-jetbrains-mono)), ui-monospace, monospace;
+}
+
 :root {
   --forma-ink: #121829;
   --forma-orange: #e8590c;
@@ -16,7 +23,7 @@ html {
 body {
   background-color: var(--forma-paper);
   color: var(--forma-ink);
-  font-family: var(--font-active-body, var(--font-anek-bangla)), var(--font-active-display, var(--font-bricolage)), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-active-body, var(--font-dm-sans)), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -26,13 +33,29 @@ h2,
 h3,
 h4,
 .font-display {
-  font-family: var(--font-active-display, var(--font-bricolage)), var(--font-active-body, var(--font-anek-bangla)), system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-active-display, var(--font-syne)), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-editorial {
+  font-family: var(--font-active-serif, var(--font-instrument-serif)), var(--font-tiro-bangla), Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0em;
 }
 
 .forma-grid-bg {
-  background-image: radial-gradient(rgba(18, 24, 41, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(18, 24, 41, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 24, 41, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.forma-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
 @keyframes formaFadeUp {
@@ -56,17 +79,37 @@ h4,
   }
 }
 
+@keyframes formaMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 .animate-forma-enter {
-  animation: formaFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: formaFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-forma-float {
   animation: formaFloat 5s ease-in-out infinite;
 }
 
+.animate-forma-marquee {
+  display: flex;
+  width: max-content;
+  animation: formaMarquee 32s linear infinite;
+}
+
+.animate-forma-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-forma-enter,
-  .animate-forma-float {
+  .animate-forma-float,
+  .animate-forma-marquee {
     animation: none !important;
   }
 }

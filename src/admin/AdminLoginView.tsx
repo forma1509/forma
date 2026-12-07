@@ -99,18 +99,65 @@ export function AdminLoginView({
   };
 
   return (
-    <main className="min-h-screen bg-[#F5F3F0] forma-grid-bg flex items-center justify-center px-4 py-12">
+    <main className="min-h-screen grid lg:grid-cols-12 bg-[#F5F3F0] forma-grid-bg">
       {turnstileSiteKey ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js"
           strategy="afterInteractive"
         />
       ) : null}
+
+      {/* Editorial Studio Left Panel */}
+      <div className="hidden lg:flex lg:col-span-6 bg-[#121829] forma-dark-grid text-white p-12 flex-col justify-between relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#E8590C]/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 flex items-center justify-between">
+          <img
+            src="/brand/svg/forma-logo-on-dark.svg"
+            alt="Forma"
+            className="h-8 w-auto"
+            width={118}
+            height={32}
+          />
+          <Badge variant="orange">
+            <Lock className="h-3 w-3" aria-hidden="true" />
+            <span>Studio Control</span>
+          </Badge>
+        </div>
+
+        <div className="relative z-10 space-y-5 max-w-lg">
+          <h2 className="text-4xl font-extrabold leading-[1.1]">
+            Control every <span className="font-editorial text-[#FF7A33] font-normal">storefront</span>, order & theme from one place.
+          </h2>
+          <p className="text-sm text-white/75 leading-relaxed">
+            Manage client shop orders, verify bKash &amp; Nagad TrxID proofs, customize global typography &amp; palette, and export build prompts.
+          </p>
+          <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <p className="font-mono text-xs text-[#FF7A33] font-bold">01 / ORDERS</p>
+              <p className="text-xs font-semibold text-white mt-1">Live status &amp; ZIP assets</p>
+            </div>
+            <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
+              <p className="font-mono text-xs text-[#FF7A33] font-bold">02 / BRANDING</p>
+              <p className="text-xs font-semibold text-white mt-1">Fonts, colors &amp; Meta CAPI</p>
+            </div>
+          </div>
+        </div>
+
+        <p className="relative z-10 font-mono text-[11px] text-white/55">
+          FORMA STUDIO ADMIN • SECURE SESSION
+        </p>
+      </div>
+
+      {/* Sign In Column */}
+      <div className="lg:col-span-6 flex items-center justify-center px-4 py-10">
       <Card
         padded={false}
         className="w-full max-w-md overflow-hidden animate-forma-enter shadow-[0_24px_60px_-24px_rgba(18,24,41,0.2)]"
       >
-        <div className="bg-[#121829] px-6 py-5 flex items-center justify-between border-b border-white/10">
+        <div className="bg-[#121829] px-6 py-4 flex items-center justify-between border-b border-white/10 lg:hidden">
           <img
             src="/brand/svg/forma-logo-on-dark.svg"
             alt="Forma"
@@ -123,7 +170,7 @@ export function AdminLoginView({
             <span>Admin</span>
           </Badge>
         </div>
-        <div className="p-6 sm:p-7 space-y-6">
+        <div className="p-6 sm:p-8 space-y-6">
 
         {!supabaseConfigured ? (
           <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-1">
@@ -251,6 +298,7 @@ export function AdminLoginView({
         )}
         </div>
       </Card>
+      </div>
     </main>
   );
 }

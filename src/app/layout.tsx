@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import {
-  Anek_Bangla,
-  Bricolage_Grotesque,
+  DM_Sans,
   Hind_Siliguri,
+  Instrument_Serif,
+  JetBrains_Mono,
   Noto_Sans_Bengali,
-  Outfit,
-  Plus_Jakarta_Sans,
+  Space_Grotesk,
+  Syne,
+  Tiro_Bangla,
 } from "next/font/google";
 import { LanguageProvider } from "@/components/layout/LanguageProvider";
 import { DEFAULT_LOCALE, isValidLocale, LOCALE_COOKIE } from "@/i18n";
@@ -14,38 +16,39 @@ import { getPublicEnv } from "@/lib/env";
 import { getPublicSiteSettings } from "@/lib/settings";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
-const anekBangla = Anek_Bangla({
-  subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-anek-bangla",
-  display: "swap",
-});
-
-const outfit = Outfit({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-outfit",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
-const notoBengali = Noto_Sans_Bengali({
-  subsets: ["bengali", "latin"],
+const dmSans = DM_Sans({
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-bengali",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-plus-jakarta",
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -53,6 +56,21 @@ const hindSiliguri = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-hind-siliguri",
+  display: "swap",
+});
+
+const tiroBangla = Tiro_Bangla({
+  subsets: ["bengali", "latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-tiro-bangla",
+  display: "swap",
+});
+
+const notoBengali = Noto_Sans_Bengali({
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-bengali",
   display: "swap",
 });
 
@@ -112,17 +130,23 @@ export default async function RootLayout({
   const fontVars =
     settings.fontPreset === "tech"
       ? {
-          "--font-active-display": "var(--font-outfit)",
-          "--font-active-body": "var(--font-noto-bengali)",
+          "--font-active-display": "var(--font-space-grotesk)",
+          "--font-active-body": "var(--font-dm-sans), var(--font-noto-bengali)",
+          "--font-active-serif": "var(--font-instrument-serif)",
+          "--font-active-mono": "var(--font-jetbrains-mono)",
         }
       : settings.fontPreset === "classic"
         ? {
-            "--font-active-display": "var(--font-plus-jakarta)",
-            "--font-active-body": "var(--font-hind-siliguri)",
+            "--font-active-display": "var(--font-instrument-serif), var(--font-tiro-bangla)",
+            "--font-active-body": "var(--font-dm-sans), var(--font-hind-siliguri)",
+            "--font-active-serif": "var(--font-instrument-serif)",
+            "--font-active-mono": "var(--font-jetbrains-mono)",
           }
         : {
-            "--font-active-display": "var(--font-bricolage)",
-            "--font-active-body": "var(--font-anek-bangla)",
+            "--font-active-display": "var(--font-syne)",
+            "--font-active-body": "var(--font-dm-sans), var(--font-hind-siliguri)",
+            "--font-active-serif": "var(--font-instrument-serif)",
+            "--font-active-mono": "var(--font-jetbrains-mono)",
           };
 
   const themeStyle = {
@@ -136,7 +160,7 @@ export default async function RootLayout({
     <html
       lang={initialLocale}
       style={themeStyle}
-      className={`${bricolage.variable} ${anekBangla.variable} ${outfit.variable} ${notoBengali.variable} ${plusJakarta.variable} ${hindSiliguri.variable}`}
+      className={`${syne.variable} ${instrumentSerif.variable} ${dmSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${hindSiliguri.variable} ${tiroBangla.variable} ${notoBengali.variable}`}
     >
       <body className="min-h-screen antialiased">
         <LanguageProvider initialLocale={initialLocale}>{children}</LanguageProvider>
