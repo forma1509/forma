@@ -10,8 +10,12 @@ export interface TemplateConfig {
   shopName?: string;
   tagline?: string;
   logoUrl?: string;
+  heroPreset?: "solid" | "gradient-warm" | "editorial-split" | "custom-upload";
   heroImageUrl?: string;
   categories?: string[];
+  aboutText?: string;
+  policyText?: string;
+  includedPages?: string[];
 }
 
 export interface PublicTemplate {

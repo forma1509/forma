@@ -16,7 +16,7 @@ export interface StepperProps {
 
 export function Stepper({ steps, currentIndex, onStepClick, className }: StepperProps) {
   return (
-    <nav aria-label="Progress" className={cn("w-full overflow-x-auto pb-1", className)}>
+    <nav aria-label="Progress" className={cn("w-full max-w-full overflow-x-auto pb-1", className)}>
       <ol className="flex items-center gap-2 min-w-max">
         {steps.map((step, index) => {
           const isCompleted = index < currentIndex;

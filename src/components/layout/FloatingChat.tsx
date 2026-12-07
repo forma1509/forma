@@ -1,17 +1,26 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle, Send } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import type { PublicSiteSettings } from "@/lib/settings";
+import { cn } from "@/lib/utils";
 
 export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
   const { dict } = useLanguage();
+  const pathname = usePathname();
+  const hasStickyBar = pathname?.startsWith("/customize") || pathname?.startsWith("/order");
   const cleanPhone = settings.whatsappNumber.replace(/[^\d]/g, "");
   const whatsappUrl = cleanPhone ? `https://wa.me/${cleanPhone}` : "#";
 
   return (
-    <div className="fixed bottom-4 right-4 z-30 flex flex-col gap-2.5">
+    <div
+      className={cn(
+        "fixed right-4 z-30 flex flex-col gap-2.5 transition-all",
+        hasStickyBar ? "bottom-20" : "bottom-4"
+      )}
+    >
       {settings.messengerUrl ? (
         <a
           href={settings.messengerUrl}

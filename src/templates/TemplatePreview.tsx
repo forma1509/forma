@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Search, ShoppingCart, ArrowLeft, Plus, Minus, Truck } from "lucide-react";
+import { Search, ShoppingCart, ArrowLeft, Plus, Minus, Truck, Star, HelpCircle, Info } from "lucide-react";
 import type { Locale } from "@/i18n";
 import { formatPrice, formatNumber } from "@/i18n/format";
 import type { PublicTemplate, TemplateConfig } from "@/lib/catalog";
@@ -43,7 +43,9 @@ export function TemplatePreview({
         ? demo.categoriesBn
         : demo.categoriesEn;
 
-  const products: Array<DemoProduct & { customImage?: string; displayName: string; displayCategory: string }> =
+  const products: Array<
+    DemoProduct & { customImage?: string; displayName: string; displayCategory: string }
+  > =
     sampleProducts && sampleProducts.length > 0
       ? sampleProducts.map((sp, i) => {
           const fallback = demo.products[i % demo.products.length];
@@ -53,7 +55,9 @@ export function TemplatePreview({
             price: sp.price,
             customImage: sp.imageUrl,
             displayName: sp.name,
-            displayCategory: categories[i % categories.length] ?? (locale === "bn" ? fallback.categoryBn : fallback.categoryEn),
+            displayCategory:
+              categories[i % categories.length] ??
+              (locale === "bn" ? fallback.categoryBn : fallback.categoryEn),
           };
         })
       : demo.products.map((p) => ({
@@ -64,7 +68,9 @@ export function TemplatePreview({
 
   const [tab, setTab] = React.useState<PreviewTab>("home");
   const [activeProductId, setActiveProductId] = React.useState(products[0]?.id ?? "p1");
-  const [cart, setCart] = React.useState<Record<string, number>>({ [products[0]?.id ?? "p1"]: 1 });
+  const [cart, setCart] = React.useState<Record<string, number>>({
+    [products[0]?.id ?? "p1"]: 1,
+  });
   const [zone, setZone] = React.useState<"dhaka" | "outside">("dhaka");
 
   const activeProduct = products.find((p) => p.id === activeProductId) ?? products[0];
@@ -115,13 +121,178 @@ export function TemplatePreview({
   }
 
   const isPhone = viewport === "phone";
-  const sections = merged.homeSections ?? ["hero", "categories", "featured"];
+  const orderedSections =
+    merged.homeSections && merged.homeSections.length > 0
+      ? merged.homeSections.filter((s) => s !== "hero")
+      : ["featured", "categories", "offers"];
+
+  const fontStyleClass =
+    merged.fontPair === "tech-clean"
+      ? "tracking-tight"
+      : merged.fontPair === "warm-bangla"
+        ? "leading-relaxed"
+        : "";
+
+  const heroBackground =
+    merged.heroPreset === "gradient-warm"
+      ? `linear-gradient(135deg, ${primary} 0%, ${accent} 100%)`
+      : primary;
+
+  const renderSection = (sectionKey: string) => {
+    switch (sectionKey) {
+      case "categories":
+        return (
+          <div key="categories" className="space-y-2">
+            <p className="text-xs font-bold text-[#121829]">
+              {locale === "bn" ? "ক্যাটাগরি" : "Categories"}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setTab("shop")}
+                  className="rounded-full border border-[#d6d3cb] bg-white px-3 py-1 text-xs font-semibold text-[#121829] cursor-pointer hover:border-[#E8590C]"
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+
+      case "featured":
+        return (
+          <div key="featured" className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-bold text-[#121829]">
+                {locale === "bn" ? "জনপ্রিয় পণ্য" : "Featured products"}
+              </p>
+              <button
+                type="button"
+                onClick={() => setTab("shop")}
+                className="text-xs font-semibold cursor-pointer"
+                style={{ color: accent }}
+              >
+                {locale === "bn" ? "সব দেখুন →" : "View all →"}
+              </button>
+            </div>
+            <div className={cn("grid gap-3", isPhone ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4")}>
+              {products.slice(0, 4).map((p) => (
+                <div
+                  key={p.id}
+                  className="rounded-xl bg-white p-2.5 border border-[#e5e2db] flex flex-col justify-between gap-2"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveProductId(p.id);
+                      setTab("product");
+                    }}
+                    className="text-left cursor-pointer space-y-2"
+                  >
+                    {p.customImage ? (
+                      <img
+                        src={p.customImage}
+                        alt={p.displayName}
+                        className="aspect-square w-full rounded-lg object-cover"
+                      />
+                    ) : (
+                      <ProductIllustration shape={p.shape} tint={p.tint} accent={accent} />
+                    )}
+                    <p className="text-xs font-bold text-[#121829] line-clamp-2">{p.displayName}</p>
+                  </button>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-xs font-extrabold" style={{ color: accent }}>
+                      {formatPrice(p.price, locale)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => addToCart(p.id)}
+                      className="rounded-lg px-2 py-1 text-[11px] font-bold text-white cursor-pointer"
+                      style={{ backgroundColor: primary }}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+
+      case "offers":
+        return (
+          <div
+            key="offers"
+            className="rounded-xl border border-dashed border-[#d6d3cb] bg-white p-3 flex items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-2 text-xs text-[#121829]">
+              <Truck className="h-4 w-4 shrink-0" style={{ color: accent }} aria-hidden="true" />
+              <span>
+                {locale === "bn"
+                  ? "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা"
+                  : "Cash on Delivery across Bangladesh"}
+              </span>
+            </div>
+          </div>
+        );
+
+      case "reviews":
+        return (
+          <div key="reviews" className="rounded-xl bg-white border border-[#e5e2db] p-3 space-y-1.5">
+            <div className="flex items-center gap-1 text-xs font-bold text-[#121829]">
+              <Star className="h-3.5 w-3.5" style={{ color: accent }} aria-hidden="true" />
+              <span>{locale === "bn" ? "ক্রেতাদের রিভিউ সেকশন" : "Customer reviews section"}</span>
+            </div>
+            <p className="text-[11px] text-[#5A6175]">
+              {locale === "bn"
+                ? "আপনার ক্রেতাদের আসল রিভিউ এখানে যুক্ত করা যাবে।"
+                : "Your verified buyer reviews will appear here."}
+            </p>
+          </div>
+        );
+
+      case "about":
+        return (
+          <div key="about" className="rounded-xl bg-white border border-[#e5e2db] p-3 space-y-1">
+            <div className="flex items-center gap-1 text-xs font-bold text-[#121829]">
+              <Info className="h-3.5 w-3.5" style={{ color: accent }} aria-hidden="true" />
+              <span>{locale === "bn" ? `${shopName} সম্পর্কে` : `About ${shopName}`}</span>
+            </div>
+            <p className="text-[11px] text-[#5A6175] line-clamp-3">
+              {merged.aboutText?.trim() || tagline}
+            </p>
+          </div>
+        );
+
+      case "faq":
+        return (
+          <div key="faq" className="rounded-xl bg-white border border-[#e5e2db] p-3 space-y-1">
+            <div className="flex items-center gap-1 text-xs font-bold text-[#121829]">
+              <HelpCircle className="h-3.5 w-3.5" style={{ color: accent }} aria-hidden="true" />
+              <span>{locale === "bn" ? "সাধারণ প্রশ্ন ও রিটার্ন নীতি" : "FAQ & Return policy"}</span>
+            </div>
+            <p className="text-[11px] text-[#5A6175] line-clamp-2">
+              {merged.policyText?.trim() ||
+                (locale === "bn"
+                  ? "ডেলিভারি, পেমেন্ট ও রিটার্ন সম্পর্কিত প্রশ্নোত্তর।"
+                  : "Answers on delivery, payments, and returns.")}
+            </p>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
 
   return (
     <div
       className={cn(
         "mx-auto rounded-2xl border border-[#d6d3cb] bg-[#faf9f6] shadow-lg overflow-hidden transition-all",
-        isPhone ? "w-full max-w-[360px]" : "w-full"
+        isPhone ? "w-full max-w-[360px]" : "w-full",
+        fontStyleClass
       )}
     >
       {/* Mini storefront top bar */}
@@ -132,22 +303,26 @@ export function TemplatePreview({
         <button
           type="button"
           onClick={() => setTab("home")}
-          className="flex items-center gap-2 text-left cursor-pointer"
+          className="flex items-center gap-2 text-left cursor-pointer min-w-0"
         >
           {merged.logoUrl ? (
-            <img src={merged.logoUrl} alt={shopName} className="h-6 w-6 rounded object-contain bg-white p-0.5" />
+            <img
+              src={merged.logoUrl}
+              alt={shopName}
+              className="h-7 w-7 rounded object-contain bg-white p-0.5 shrink-0"
+            />
           ) : (
             <span
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-extrabold text-white"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-xs font-extrabold text-white shrink-0"
               style={{ backgroundColor: accent }}
             >
               {shopName.slice(0, 1)}
             </span>
           )}
-          <span className="text-sm font-extrabold truncate max-w-[160px]">{shopName}</span>
+          <span className="text-sm font-extrabold truncate">{shopName}</span>
         </button>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setTab("shop")}
@@ -191,121 +366,46 @@ export function TemplatePreview({
       <div className="p-4 space-y-4 max-h-[540px] overflow-y-auto">
         {tab === "home" ? (
           <>
-            {sections.includes("hero") ? (
-              <div
-                className="rounded-xl p-5 text-white space-y-2.5"
-                style={{ backgroundColor: primary }}
+            <div
+              className="rounded-xl p-5 text-white space-y-2.5 overflow-hidden relative"
+              style={{ background: heroBackground }}
+            >
+              {merged.heroImageUrl ? (
+                <img
+                  src={merged.heroImageUrl}
+                  alt={heroTitle}
+                  className="mb-3 h-28 w-full rounded-lg object-cover"
+                />
+              ) : null}
+              <span
+                className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
+                style={{ backgroundColor: accent }}
               >
-                <span
-                  className="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
-                  style={{ backgroundColor: accent }}
-                >
-                  {tagline}
-                </span>
-                <h4 className={cn("font-extrabold leading-snug", isPhone ? "text-lg" : "text-2xl")}>
-                  {heroTitle}
-                </h4>
-                <p className="text-xs text-white/80 leading-relaxed">{heroSubtitle}</p>
-                <button
-                  type="button"
-                  onClick={() => setTab("shop")}
-                  className="mt-1 min-h-[40px] inline-flex items-center rounded-xl px-4 text-xs font-bold text-white cursor-pointer"
-                  style={{ backgroundColor: accent }}
-                >
-                  {locale === "bn" ? "এখনই অর্ডার করুন" : "Shop collection"}
-                </button>
-              </div>
-            ) : null}
+                {tagline}
+              </span>
+              <h4 className={cn("font-extrabold leading-snug", isPhone ? "text-lg" : "text-2xl")}>
+                {heroTitle}
+              </h4>
+              <p className="text-xs text-white/85 leading-relaxed">{heroSubtitle}</p>
+              <button
+                type="button"
+                onClick={() => setTab("shop")}
+                className="mt-1 min-h-[40px] inline-flex items-center rounded-xl px-4 text-xs font-bold text-white cursor-pointer"
+                style={{ backgroundColor: accent }}
+              >
+                {locale === "bn" ? "এখনই অর্ডার করুন" : "Shop collection"}
+              </button>
+            </div>
 
-            {sections.includes("categories") ? (
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-[#121829]">
-                  {locale === "bn" ? "ক্যাটাগরি" : "Categories"}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {categories.map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setTab("shop")}
-                      className="rounded-full border border-[#d6d3cb] bg-white px-3 py-1 text-xs font-semibold text-[#121829] cursor-pointer hover:border-[#E8590C]"
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ) : null}
+            {orderedSections.map((sectionKey) => renderSection(sectionKey))}
 
-            {sections.includes("featured") ? (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold text-[#121829]">
-                    {locale === "bn" ? "জনপ্রিয় পণ্য" : "Featured products"}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setTab("shop")}
-                    className="text-xs font-semibold cursor-pointer"
-                    style={{ color: accent }}
-                  >
-                    {locale === "bn" ? "সব দেখুন →" : "View all →"}
-                  </button>
-                </div>
-                <div className={cn("grid gap-3", isPhone ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4")}>
-                  {products.slice(0, 4).map((p) => (
-                    <div
-                      key={p.id}
-                      className="rounded-xl bg-white p-2.5 border border-[#e5e2db] flex flex-col justify-between gap-2"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveProductId(p.id);
-                          setTab("product");
-                        }}
-                        className="text-left cursor-pointer space-y-2"
-                      >
-                        {p.customImage ? (
-                          <img
-                            src={p.customImage}
-                            alt={p.displayName}
-                            className="aspect-square w-full rounded-lg object-cover"
-                          />
-                        ) : (
-                          <ProductIllustration shape={p.shape} tint={p.tint} accent={accent} />
-                        )}
-                        <p className="text-xs font-bold text-[#121829] line-clamp-2">{p.displayName}</p>
-                      </button>
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-extrabold" style={{ color: accent }}>
-                          {formatPrice(p.price, locale)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => addToCart(p.id)}
-                          className="rounded-lg px-2 py-1 text-[11px] font-bold text-white cursor-pointer"
-                          style={{ backgroundColor: primary }}
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-
-            {sections.includes("offers") ? (
-              <div className="rounded-xl border border-dashed border-[#d6d3cb] bg-white p-3 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs text-[#121829]">
-                  <Truck className="h-4 w-4 shrink-0" style={{ color: accent }} aria-hidden="true" />
-                  <span>
-                    {locale === "bn"
-                      ? "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি সুবিধা"
-                      : "Cash on Delivery across Bangladesh"}
+            {merged.includedPages && merged.includedPages.length > 0 ? (
+              <div className="pt-2 border-t border-[#e5e2db] flex flex-wrap gap-2 text-[10px] text-[#5A6175]">
+                {merged.includedPages.slice(0, 6).map((pg) => (
+                  <span key={pg} className="uppercase font-semibold">
+                    {pg}
                   </span>
-                </div>
+                ))}
               </div>
             ) : null}
           </>
@@ -332,7 +432,11 @@ export function TemplatePreview({
                     className="text-left cursor-pointer space-y-2"
                   >
                     {p.customImage ? (
-                      <img src={p.customImage} alt={p.displayName} className="aspect-square w-full rounded-lg object-cover" />
+                      <img
+                        src={p.customImage}
+                        alt={p.displayName}
+                        className="aspect-square w-full rounded-lg object-cover"
+                      />
                     ) : (
                       <ProductIllustration shape={p.shape} tint={p.tint} accent={accent} />
                     )}
@@ -427,7 +531,10 @@ export function TemplatePreview({
                 {products
                   .filter((p) => (cart[p.id] ?? 0) > 0)
                   .map((p) => (
-                    <div key={p.id} className="flex items-center justify-between gap-2 text-xs border-b border-[#f0ede6] pb-2">
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between gap-2 text-xs border-b border-[#f0ede6] pb-2"
+                    >
                       <span className="font-semibold text-[#121829] truncate">{p.displayName}</span>
                       <div className="flex items-center gap-2 shrink-0">
                         <button
@@ -464,7 +571,9 @@ export function TemplatePreview({
                 onClick={() => setZone("dhaka")}
                 className={cn(
                   "flex-1 rounded-lg border px-2.5 py-2 text-xs font-semibold cursor-pointer",
-                  zone === "dhaka" ? "border-[#E8590C] bg-[#E8590C]/10 text-[#121829]" : "border-[#d6d3cb] text-[#5A6175]"
+                  zone === "dhaka"
+                    ? "border-[#E8590C] bg-[#E8590C]/10 text-[#121829]"
+                    : "border-[#d6d3cb] text-[#5A6175]"
                 )}
               >
                 {locale === "bn" ? "ঢাকার ভেতরে (৳৭০)" : "Inside Dhaka (৳70)"}
@@ -474,7 +583,9 @@ export function TemplatePreview({
                 onClick={() => setZone("outside")}
                 className={cn(
                   "flex-1 rounded-lg border px-2.5 py-2 text-xs font-semibold cursor-pointer",
-                  zone === "outside" ? "border-[#E8590C] bg-[#E8590C]/10 text-[#121829]" : "border-[#d6d3cb] text-[#5A6175]"
+                  zone === "outside"
+                    ? "border-[#E8590C] bg-[#E8590C]/10 text-[#121829]"
+                    : "border-[#d6d3cb] text-[#5A6175]"
                 )}
               >
                 {locale === "bn" ? "ঢাকার বাইরে (৳১৩০)" : "Outside Dhaka (৳130)"}
