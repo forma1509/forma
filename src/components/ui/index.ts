@@ -9,3 +9,4 @@ export { Modal, type ModalProps } from "./Modal";
 export { Toast, type ToastProps } from "./Toast";
 export { PriceTag, type PriceTagProps } from "./PriceTag";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
+export { Reveal } from "./Reveal";

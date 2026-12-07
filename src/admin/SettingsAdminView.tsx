@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Upload } from "lucide-react";
-import { Button, Card, Input, Toast, Toggle } from "@/components/ui";
+import { Button, Card, Input, Select, Toast, Toggle } from "@/components/ui";
 import type { PublicFaq, PublicPageDoc } from "@/lib/catalog";
 
 export interface AdminSettingsData {
@@ -24,6 +24,10 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
   const [logoPrimaryUrl, setLogoPrimaryUrl] = React.useState(str("logo_primary_url", "/brand/svg/forma-logo-primary.svg"));
   const [logoDarkUrl, setLogoDarkUrl] = React.useState(str("logo_dark_url", "/brand/svg/forma-logo-on-dark.svg"));
   const [faviconUrl, setFaviconUrl] = React.useState(str("favicon_url", "/favicon/favicon.svg"));
+  const [primaryColor, setPrimaryColor] = React.useState(str("primary_color", "#E8590C"));
+  const [inkColor, setInkColor] = React.useState(str("ink_color", "#121829"));
+  const [paperColor, setPaperColor] = React.useState(str("paper_color", "#F5F3F0"));
+  const [fontPreset, setFontPreset] = React.useState(str("font_preset", "agency"));
   const [phone, setPhone] = React.useState(str("phone", ""));
   const [whatsappNumber, setWhatsappNumber] = React.useState(str("whatsapp_number", ""));
   const [messengerUrl, setMessengerUrl] = React.useState(str("messenger_url", ""));
@@ -73,6 +77,10 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
           { key: "logo_primary_url", value: logoPrimaryUrl, is_public: true },
           { key: "logo_dark_url", value: logoDarkUrl, is_public: true },
           { key: "favicon_url", value: faviconUrl, is_public: true },
+          { key: "primary_color", value: primaryColor, is_public: true },
+          { key: "ink_color", value: inkColor, is_public: true },
+          { key: "paper_color", value: paperColor, is_public: true },
+          { key: "font_preset", value: fontPreset, is_public: true },
           { key: "phone", value: phone, is_public: true },
           { key: "whatsapp_number", value: whatsappNumber, is_public: true },
           { key: "messenger_url", value: messengerUrl, is_public: true },
@@ -169,6 +177,31 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
               <input type="file" accept="image/*" className="sr-only" onChange={(e) => e.target.files?.[0] && uploadBrandAsset(e.target.files[0], setFaviconUrl)} />
             </label>
           </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-4 pt-2 border-t border-[#e5e2db]">
+          <Select
+            label="Font Pairing"
+            value={fontPreset}
+            onChange={(e) => setFontPreset(e.target.value)}
+            options={[
+              { value: "agency", label: "Modern Agency (Bricolage + Anek Bangla)" },
+              { value: "tech", label: "Minimal Tech (Outfit + Noto Sans Bengali)" },
+              { value: "classic", label: "Classic (Plus Jakarta + Hind Siliguri)" },
+            ]}
+          />
+          <label className="flex items-center justify-between rounded-xl border border-[#d6d3cb] px-3 py-2 text-xs font-semibold">
+            <span>Primary Orange</span>
+            <input type="color" value={primaryColor} onChange={(e) => setPrimaryColor(e.target.value)} className="h-8 w-10 bg-transparent cursor-pointer" />
+          </label>
+          <label className="flex items-center justify-between rounded-xl border border-[#d6d3cb] px-3 py-2 text-xs font-semibold">
+            <span>Ink Navy</span>
+            <input type="color" value={inkColor} onChange={(e) => setInkColor(e.target.value)} className="h-8 w-10 bg-transparent cursor-pointer" />
+          </label>
+          <label className="flex items-center justify-between rounded-xl border border-[#d6d3cb] px-3 py-2 text-xs font-semibold">
+            <span>Paper Bg</span>
+            <input type="color" value={paperColor} onChange={(e) => setPaperColor(e.target.value)} className="h-8 w-10 bg-transparent cursor-pointer" />
+          </label>
         </div>
       </Card>
 

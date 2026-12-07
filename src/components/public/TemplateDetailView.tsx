@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Monitor, Smartphone } from "lucide-react";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { Badge, Card, PriceTag } from "@/components/ui";
+import { DeviceFrame } from "@/templates/DeviceFrame";
 import { TemplatePreview } from "@/templates/TemplatePreview";
 import { trackGaEvent, trackMetaEvent } from "@/lib/analytics";
 import type { PublicFeature, PublicTemplate } from "@/lib/catalog";
@@ -74,14 +75,19 @@ export function TemplateDetailView({
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Live Interactive Preview */}
+        {/* Live Interactive Preview inside Device Frame */}
         <div className="lg:col-span-7">
-          <TemplatePreview
-            template={template}
-            locale={locale}
-            mode="interactive"
-            viewport={viewport}
-          />
+          <DeviceFrame
+            mode={viewport === "phone" ? "phone" : "browser"}
+            urlLabel={`${template.slug.split("-")[0]}.com.bd`}
+          >
+            <TemplatePreview
+              template={template}
+              locale={locale}
+              mode="interactive"
+              viewport={viewport}
+            />
+          </DeviceFrame>
         </div>
 
         {/* Details & CTA */}

@@ -99,27 +99,31 @@ export function AdminLoginView({
   };
 
   return (
-    <main className="min-h-screen bg-[#F5F3F0] flex items-center justify-center px-4 py-12">
+    <main className="min-h-screen bg-[#F5F3F0] forma-grid-bg flex items-center justify-center px-4 py-12">
       {turnstileSiteKey ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js"
           strategy="afterInteractive"
         />
       ) : null}
-      <Card className="w-full max-w-md space-y-6">
-        <div className="flex items-center justify-between">
+      <Card
+        padded={false}
+        className="w-full max-w-md overflow-hidden animate-forma-enter shadow-[0_24px_60px_-24px_rgba(18,24,41,0.2)]"
+      >
+        <div className="bg-[#121829] px-6 py-5 flex items-center justify-between border-b border-white/10">
           <img
-            src="/brand/svg/forma-logo-primary.svg"
+            src="/brand/svg/forma-logo-on-dark.svg"
             alt="Forma"
             className="h-7 w-auto"
             width={103}
             height={28}
           />
-          <Badge variant="navy">
+          <Badge variant="orange">
             <Lock className="h-3 w-3" aria-hidden="true" />
             <span>Admin</span>
           </Badge>
         </div>
+        <div className="p-6 sm:p-7 space-y-6">
 
         {!supabaseConfigured ? (
           <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-1">
@@ -245,6 +249,7 @@ export function AdminLoginView({
             </button>
           </form>
         )}
+        </div>
       </Card>
     </main>
   );

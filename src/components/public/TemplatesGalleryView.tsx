@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Search, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { Badge, Button, Card, EmptyState, PriceTag } from "@/components/ui";
+import { DeviceFrame } from "@/templates/DeviceFrame";
 import { TemplatePreview } from "@/templates/TemplatePreview";
 import type { PublicTemplate } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
@@ -157,12 +158,20 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((template) => (
-            <Card key={template.id} padded={false} className="overflow-hidden flex flex-col">
+            <Card interactive key={template.id} padded={false} className="overflow-hidden flex flex-col">
               <Link
                 href={`/templates/${template.slug}`}
-                className="block p-3 bg-[#faf9f6] border-b border-[#e5e2db] hover:opacity-95 transition-opacity"
+                className="block p-3 bg-[#faf9f6] border-b border-[#e5e2db] group"
               >
-                <TemplatePreview template={template} locale={locale} mode="thumbnail" />
+                <DeviceFrame
+                  mode="browser"
+                  urlLabel={`${template.slug.split("-")[0]}.com.bd`}
+                  className="shadow-sm group-hover:shadow-md transition-shadow"
+                >
+                  <div className="p-2 bg-[#faf9f6]">
+                    <TemplatePreview template={template} locale={locale} mode="thumbnail" />
+                  </div>
+                </DeviceFrame>
               </Link>
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">

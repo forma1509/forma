@@ -16,13 +16,57 @@ html {
 body {
   background-color: var(--forma-paper);
   color: var(--forma-ink);
-  font-family: var(--font-bangla), var(--font-latin), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-active-body, var(--font-anek-bangla)), var(--font-active-display, var(--font-bricolage)), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
 h3,
-h4 {
-  font-family: var(--font-latin), var(--font-bangla), system-ui, -apple-system, sans-serif;
+h4,
+.font-display {
+  font-family: var(--font-active-display, var(--font-bricolage)), var(--font-active-body, var(--font-anek-bangla)), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.forma-grid-bg {
+  background-image: radial-gradient(rgba(18, 24, 41, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes formaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes formaFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-forma-enter {
+  animation: formaFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-forma-float {
+  animation: formaFloat 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-forma-enter,
+  .animate-forma-float {
+    animation: none !important;
+  }
 }

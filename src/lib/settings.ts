@@ -10,6 +10,7 @@ export interface PublicSiteSettings {
   primaryColor: string;
   inkColor: string;
   paperColor: string;
+  fontPreset: "agency" | "tech" | "classic";
   phone: string;
   whatsappNumber: string;
   messengerUrl: string;
@@ -41,6 +42,7 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSiteSettings = {
   primaryColor: "#E8590C",
   inkColor: "#121829",
   paperColor: "#F5F3F0",
+  fontPreset: "agency",
   phone: "+880 1700-000000",
   whatsappNumber: "8801700000000",
   messengerUrl: "https://m.me/forma",
@@ -126,6 +128,10 @@ export async function getPublicSiteSettings(): Promise<{
         primaryColor: str("primary_color", DEFAULT_PUBLIC_SETTINGS.primaryColor),
         inkColor: str("ink_color", DEFAULT_PUBLIC_SETTINGS.inkColor),
         paperColor: str("paper_color", DEFAULT_PUBLIC_SETTINGS.paperColor),
+        fontPreset: ((): "agency" | "tech" | "classic" => {
+          const fp = str("font_preset", "agency");
+          return fp === "tech" || fp === "classic" ? fp : "agency";
+        })(),
         phone: str("phone", DEFAULT_PUBLIC_SETTINGS.phone),
         whatsappNumber: str("whatsapp_number", DEFAULT_PUBLIC_SETTINGS.whatsappNumber),
         messengerUrl: str("messenger_url", DEFAULT_PUBLIC_SETTINGS.messengerUrl),
