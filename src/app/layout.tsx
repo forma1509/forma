@@ -91,11 +91,14 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     icons: {
       icon: [
-        { url: settings.faviconUrl || "/favicon/favicon.svg", type: "image/svg+xml" },
-        { url: "/favicon/favicon-32.png", sizes: "32x32", type: "image/png" },
-        { url: "/favicon/favicon-16.png", sizes: "16x16", type: "image/png" },
+        {
+          url: `${settings.faviconUrl || "/favicon/favicon.svg"}${(settings.faviconUrl || "").includes("?") ? "&" : "?"}v=2`,
+          type: "image/svg+xml",
+        },
+        { url: "/favicon/favicon-32.png?v=2", sizes: "32x32", type: "image/png" },
+        { url: "/favicon/favicon-16.png?v=2", sizes: "16x16", type: "image/png" },
       ],
-      apple: "/favicon/apple-touch-icon.png",
+      apple: "/favicon/apple-touch-icon.png?v=2",
     },
     openGraph: {
       type: "website",

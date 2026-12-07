@@ -17,14 +17,14 @@ export function SiteFooter({
   const address = locale === "bn" ? settings.addressBn : settings.addressEn;
 
   return (
-    <footer className="bg-[#121829] text-white border-t border-white/10">
+    <footer className="bg-[#0B101B] text-white border-t border-white/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
             {settings.logoDarkUrl &&
             settings.logoDarkUrl !== "/brand/svg/forma-logo-on-dark.svg" ? (
               <img
-                src={settings.logoDarkUrl}
+                src={`${settings.logoDarkUrl}${settings.logoDarkUrl.includes("?") ? "&" : "?"}v=2`}
                 alt={settings.businessName}
                 className="h-8 w-auto"
                 width={118}
@@ -33,7 +33,7 @@ export function SiteFooter({
             ) : (
               <div className="inline-flex items-center gap-2.5">
                 <img
-                  src="/brand/forma-logo-mark.png"
+                  src="/brand/forma-logo-mark.png?v=2"
                   alt=""
                   className="h-8 w-8 rounded-lg object-contain shrink-0 ring-1 ring-white/15"
                   width={32}

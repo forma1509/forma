@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { QuickCopyPromptButton, OrderPromptQuickModal } from "./OrderPromptQuickModal";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -222,8 +223,18 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
     URL.revokeObjectURL(url);
   };
 
+  const [promptModalOpen, setPromptModalOpen] = React.useState(false);
+
   return (
     <div className="space-y-6">
+      {promptModalOpen ? (
+        <OrderPromptQuickModal
+          orderId={order.id}
+          orderCode={order.order_code}
+          businessName={order.business_name}
+          onClose={() => setPromptModalOpen(false)}
+        />
+      ) : null}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <Link
@@ -306,9 +317,36 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
 
       {/* Tab 1: Overview & Payment */}
       {tab === "overview" ? (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7 space-y-6">
-            <Card className="space-y-4">
+        <div className="space-y-6">
+          {/* Ready-to-copy A-Z Build Prompt Command Banner */}
+          <div className="rounded-2xl bg-[#0B101B] text-white p-5 border border-white/10 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#FF7A45]">
+                <span>Ready-to-Copy Client Build Prompt (A–Z)</span>
+              </div>
+              <p className="text-sm font-semibold text-white">
+                Complete technical brief covering brand, template, custom features, domain, package & payment proof.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <QuickCopyPromptButton
+                orderId={order.id}
+                label="Copy A–Z Prompt"
+                className="!bg-[#FF5A1F] !text-white !border-[#FF5A1F] hover:!bg-[#E04810] !px-4 !py-2 !rounded-xl !text-xs !font-bold"
+              />
+              <button
+                type="button"
+                onClick={() => setPromptModalOpen(true)}
+                className="rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/15 transition cursor-pointer"
+              >
+                Preview / Regenerate A–Z
+              </button>
+            </div>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-6">
+              <Card className="space-y-4">
               <h2 className="text-base font-extrabold text-[#121829]">Customer & Selections</h2>
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 <div>
@@ -592,6 +630,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
                 ))}
               </ul>
             </Card>
+          </div>
           </div>
         </div>
       ) : null}

@@ -29,9 +29,9 @@ export function SiteHeader({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#121829]/10 bg-[#F5F3F0]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       {/* Studio Telemetry Top Bar */}
-      <div className="bg-[#121829] text-white text-[11px] font-medium">
+      <div className="bg-[#0B101B] text-white text-[11px] font-medium">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-7 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 truncate">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function SiteHeader({
           {settings.logoPrimaryUrl &&
           settings.logoPrimaryUrl !== "/brand/svg/forma-logo-primary.svg" ? (
             <img
-              src={settings.logoPrimaryUrl}
+              src={`${settings.logoPrimaryUrl}${settings.logoPrimaryUrl.includes("?") ? "&" : "?"}v=2`}
               alt={settings.businessName}
               className="h-8 w-auto"
               width={118}
@@ -66,13 +66,13 @@ export function SiteHeader({
           ) : (
             <>
               <img
-                src="/brand/forma-logo-mark.png"
+                src="/brand/forma-logo-mark.png?v=2"
                 alt=""
-                className="h-8 w-8 rounded-lg object-contain shrink-0"
+                className="h-8 w-8 rounded-lg object-contain shrink-0 shadow-xs"
                 width={32}
                 height={32}
               />
-              <span className="font-display text-xl font-extrabold tracking-tight text-[#121829]">
+              <span className="font-display text-xl font-extrabold tracking-tight text-[#0B101B]">
                 {settings.businessName}
               </span>
             </>

@@ -121,51 +121,58 @@ export function HomeView({
 
   return (
     <>
-      {/* 1. Compact Architectural Split Hero with Live Shop Name Tester */}
-      <section className="relative overflow-hidden border-b border-[#121829]/10 forma-grid-bg">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-4 pb-7 sm:pt-6 sm:pb-9">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5 min-w-0 space-y-3.5 animate-forma-enter">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#121829] px-3 py-1 text-[11px] font-bold text-white">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF7A33]" aria-hidden="true" />
+      {/* 1. Modern Crisp Studio Split Hero with Real-Time Storefront Builder */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9] forma-grid-bg">
+        <div
+          className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-[#FF5A1F]/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-6 pb-9 sm:pt-9 sm:pb-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5 min-w-0 space-y-4 animate-forma-enter">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#0B101B] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-xs">
+                <span className="h-2 w-2 rounded-full bg-[#FF5A1F]" aria-hidden="true" />
                 <span>{dict.hero.badge}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-[42px] font-extrabold text-[#121829] leading-[1.08]">
+              <h1 className="text-3xl sm:text-[44px] font-extrabold tracking-tight text-[#0B101B] leading-[1.06]">
                 {locale === "bn" ? (
                   <>
                     আপনার ফেসবুক পেজ থেকে{" "}
-                    <span className="font-editorial text-[#E8590C] font-normal">নিজস্ব ব্র্যান্ড</span>{" "}
+                    <span className="text-[#FF5A1F]">নিজস্ব ব্র্যান্ড</span>{" "}
                     ওয়েবসাইটে রূপান্তর করুন
                   </>
                 ) : (
                   <>
                     Turn Facebook inbox orders into a{" "}
-                    <span className="font-editorial text-[#E8590C] font-normal">custom store</span>{" "}
+                    <span className="text-[#FF5A1F]">custom store</span>{" "}
                     that sells 24/7
                   </>
                 )}
               </h1>
 
-              <p className="text-sm sm:text-base text-[#5A6175] leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {dict.hero.subtitle}
               </p>
 
               {/* Live Instant Shop Tester Right in Hero */}
-              <div className="rounded-2xl bg-white border border-[#121829]/12 p-3 shadow-xs space-y-2.5">
+              <div className="rounded-2xl bg-white border border-slate-200/90 p-3.5 shadow-sm space-y-2.5">
                 <label
                   htmlFor="hero-shop-name"
-                  className="flex items-center justify-between text-[11px] font-bold text-[#121829]"
+                  className="flex items-center justify-between text-[11px] font-bold text-[#0B101B]"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#E8590C]" aria-hidden="true" />
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#FF5A1F]" aria-hidden="true" />
                     <span>
                       {locale === "bn"
                         ? "এখানেই আপনার শপের নাম লিখে প্রিভিউ দেখুন"
                         : "Type your shop name to preview live"}
                     </span>
                   </span>
-                  <span className="font-mono text-[10px] text-[#5A6175]">LIVE TEST</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    LIVE TEST
+                  </span>
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
@@ -176,11 +183,11 @@ export function HomeView({
                     placeholder={
                       locale === "bn" ? "যেমন: রূপসী বুটিক / Dhaka Drops" : "e.g. Aarong Crafts / TechHub"
                     }
-                    className="min-h-[42px] flex-1 rounded-xl border border-[#d6d3cb] bg-[#faf9f6] px-3 text-sm font-semibold text-[#121829] placeholder:text-[#8b92a5] focus:border-[#E8590C] focus:bg-white focus:outline-none"
+                    className="min-h-[42px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-semibold text-[#0B101B] placeholder:text-slate-400 focus:border-[#FF5A1F] focus:bg-white focus:outline-none"
                   />
                   <Link
                     href={heroCustomizeHref}
-                    className="min-h-[42px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#E8590C] px-4 text-xs font-bold text-white hover:bg-[#cf4e08] transition-all active:scale-[0.98]"
+                    className="min-h-[42px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FF5A1F] px-4.5 text-xs font-bold text-white hover:bg-[#E04810] transition-all shadow-sm shadow-[#FF5A1F]/25 active:scale-[0.98]"
                   >
                     <span>{locale === "bn" ? "কাস্টমাইজ করুন" : "Launch Studio"}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -191,37 +198,37 @@ export function HomeView({
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   href="#templates-showcase"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#121829] px-5 text-xs sm:text-sm font-bold text-white hover:bg-[#1e2740] transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B101B] px-5 text-xs sm:text-sm font-bold text-white hover:bg-[#1E293B] transition-colors shadow-xs"
                 >
                   <span>{dict.hero.primaryCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/templates"
-                  className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-[#121829]/20 bg-white px-4 text-xs sm:text-sm font-bold text-[#121829] hover:bg-[#faf9f6] transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-xs sm:text-sm font-bold text-[#0B101B] hover:bg-slate-50 transition-colors"
                 >
-                  {locale === "bn" ? "সব ১২+ ক্যাটাগরি দেখুন" : "Explore 12+ categories"}
+                  {locale === "bn" ? "সব ১৪+ ক্যাটাগরি দেখুন" : "Explore 14+ categories"}
                 </Link>
               </div>
 
               {/* Compact Studio Telemetry Strip */}
-              <div className="grid grid-cols-3 gap-2 pt-1">
-                <div className="rounded-xl bg-white/90 border border-[#e5e2db] px-3 py-2">
-                  <p className="font-mono text-sm font-extrabold text-[#121829]">12+</p>
-                  <p className="text-[11px] text-[#5A6175] font-medium">
+              <div className="grid grid-cols-3 gap-2.5 pt-1">
+                <div className="rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 shadow-2xs">
+                  <p className="font-mono text-sm font-extrabold text-[#0B101B]">14+</p>
+                  <p className="text-[11px] text-slate-500 font-medium">
                     {locale === "bn" ? "ব্যবসার ক্যাটাগরি" : "Flexible niches"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white/90 border border-[#e5e2db] px-3 py-2">
-                  <p className="font-mono text-sm font-extrabold text-[#E8590C]">3–7d</p>
-                  <p className="text-[11px] text-[#5A6175] font-medium">
+                <div className="rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 shadow-2xs">
+                  <p className="font-mono text-sm font-extrabold text-[#FF5A1F]">3–7d</p>
+                  <p className="text-[11px] text-slate-500 font-medium">
                     {locale === "bn" ? "সাইট হ্যান্ডওভার" : "Live launch"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white/90 border border-[#e5e2db] px-3 py-2">
-                  <p className="font-mono text-sm font-extrabold text-[#121829]">৳0/mo</p>
-                  <p className="text-[11px] text-[#5A6175] font-medium">
-                    {locale === "bn" ? "মাসিক চার্জ নেই" : "No monthly fee"}
+                <div className="rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 shadow-2xs">
+                  <p className="font-mono text-sm font-extrabold text-[#0B101B]">৳3,999</p>
+                  <p className="text-[11px] text-slate-500 font-medium">
+                    {locale === "bn" ? "শুরু হচ্ছে" : "Starting price"}
                   </p>
                 </div>
               </div>

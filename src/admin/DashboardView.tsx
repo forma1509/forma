@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Badge, Card } from "@/components/ui";
+import * as React from "react";
 import { formatPrice } from "@/i18n/format";
+import { QuickCopyPromptButton, OrderPromptQuickModal } from "./OrderPromptQuickModal";
 
 export interface DashboardMetrics {
   newToday: number;
@@ -26,21 +28,48 @@ export interface DashboardMetrics {
 }
 
 export function DashboardView({ metrics }: { metrics: DashboardMetrics }) {
+  const [promptOrder, setPromptOrder] = React.useState<{
+    id: string;
+    orderCode: string;
+    businessName: string;
+  } | null>(null);
   const maxDayCount = Math.max(1, ...metrics.dailyCounts.map((d) => d.count));
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {promptOrder ? (
+        <OrderPromptQuickModal
+          orderId={promptOrder.id}
+          orderCode={promptOrder.orderCode}
+          businessName={promptOrder.businessName}
+          onClose={() => setPromptOrder(null)}
+        />
+      ) : null}
+
+      <div className="rounded-2xl bg-[#0B101B] text-white p-6 border border-white/10 shadow-lg flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Dashboard</h1>
-          <p className="text-sm text-[#5A6175]">Overview of orders, revenue, and active builds.</p>
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FF7A45]">
+            Forma Studio Control
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-2">Operations & Revenue</h1>
+          <p className="text-xs sm:text-sm text-slate-300 mt-1">
+            Monitor incoming storefront orders, verify bKash / Nagad TrxID proofs, and copy A–Z build prompts.
+          </p>
         </div>
-        <Link
-          href="/admin/orders"
-          className="min-h-[44px] inline-flex items-center rounded-xl bg-[#E8590C] px-4 text-sm font-bold text-white hover:bg-[#cf4e08]"
-        >
-          View all orders
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href="/admin/orders"
+            className="rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#E04810] transition shadow-sm shadow-[#FF5A1F]/25"
+          >
+            All Orders & A–Z Prompts
+          </Link>
+          <Link
+            href="/admin/coupons"
+            className="rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/15 transition"
+          >
+            Coupons & Discounts
+          </Link>
+        </div>
       </div>
 
       {/* KPI Cards */}
@@ -141,41 +170,68 @@ export function DashboardView({ metrics }: { metrics: DashboardMetrics }) {
       </div>
 
       {/* Latest 10 Orders */}
-      <Card className="space-y-4">
-        <h2 className="text-base font-extrabold text-[#121829]">Latest 10 orders</h2>
+      <Card className="space-y-4 !rounded-2xl !border-slate-200/80 !shadow-sm">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-extrabold text-[#0B101B]">Latest 10 orders & Quick A–Z Prompts</h2>
+            <p className="text-xs text-slate-500">One-click copy or preview full client build specification from any row.</p>
+          </div>
+          <Link href="/admin/orders" className="text-xs font-bold text-[#FF5A1F] hover:underline">
+            View all →
+          </Link>
+        </div>
         {metrics.latestOrders.length === 0 ? (
-          <p className="text-sm text-[#5A6175]">No orders placed yet.</p>
+          <p className="text-sm text-slate-500">No orders placed yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#e5e2db] text-xs uppercase text-[#5A6175]">
-                  <th className="py-2 pr-3">Code</th>
-                  <th className="py-2 pr-3">Business</th>
-                  <th className="py-2 pr-3">Customer</th>
-                  <th className="py-2 pr-3">Total</th>
-                  <th className="py-2 pr-3">Payment</th>
-                  <th className="py-2">Status</th>
+                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                  <th className="py-2.5 pr-3">Code</th>
+                  <th className="py-2.5 pr-3">Business</th>
+                  <th className="py-2.5 pr-3">Customer</th>
+                  <th className="py-2.5 pr-3">Total</th>
+                  <th className="py-2.5 pr-3">Payment</th>
+                  <th className="py-2.5 pr-3">Status</th>
+                  <th className="py-2.5 text-right">A–Z Prompt</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f0ede6]">
+              <tbody className="divide-y divide-slate-100">
                 {metrics.latestOrders.map((o) => (
-                  <tr key={o.id} className="hover:bg-[#faf9f6]">
-                    <td className="py-2.5 pr-3 font-bold">
-                      <Link href={`/admin/orders/${o.id}`} className="text-[#E8590C] hover:underline">
+                  <tr key={o.id} className="hover:bg-slate-50/80 transition-colors">
+                    <td className="py-3 pr-3 font-bold">
+                      <Link href={`/admin/orders/${o.id}`} className="text-[#FF5A1F] hover:underline">
                         {o.order_code}
                       </Link>
                     </td>
-                    <td className="py-2.5 pr-3 font-semibold">{o.business_name}</td>
-                    <td className="py-2.5 pr-3 text-[#5A6175]">{o.customer_name}</td>
-                    <td className="py-2.5 pr-3 font-bold">{formatPrice(o.total, "en")}</td>
-                    <td className="py-2.5 pr-3">
+                    <td className="py-3 pr-3 font-semibold text-[#0B101B]">{o.business_name}</td>
+                    <td className="py-3 pr-3 text-slate-600">{o.customer_name}</td>
+                    <td className="py-3 pr-3 font-bold text-[#0B101B]">{formatPrice(o.total, "en")}</td>
+                    <td className="py-3 pr-3">
                       <Badge variant={o.payment_status === "verified" ? "success" : "default"}>
                         {o.payment_status}
                       </Badge>
                     </td>
-                    <td className="py-2.5">
+                    <td className="py-3 pr-3">
                       <Badge variant="navy">{o.status}</Badge>
+                    </td>
+                    <td className="py-3 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        <QuickCopyPromptButton orderId={o.id} />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPromptOrder({
+                              id: o.id,
+                              orderCode: o.order_code,
+                              businessName: o.business_name,
+                            })
+                          }
+                          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                        >
+                          View
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

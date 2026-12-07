@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Download, Search } from "lucide-react";
 import { Badge, Card, Select } from "@/components/ui";
 import { formatPrice } from "@/i18n/format";
+import { QuickCopyPromptButton, OrderPromptQuickModal } from "./OrderPromptQuickModal";
 
 export interface AdminOrderRow {
   id: string;
@@ -34,6 +35,11 @@ export function OrdersListView({
   const [templateFilter, setTemplateFilter] = React.useState("all");
   const [dateFrom, setDateFrom] = React.useState("");
   const [dateTo, setDateTo] = React.useState("");
+  const [promptOrder, setPromptOrder] = React.useState<{
+    id: string;
+    orderCode: string;
+    businessName: string;
+  } | null>(null);
 
   const filtered = React.useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -55,16 +61,28 @@ export function OrdersListView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {promptOrder ? (
+        <OrderPromptQuickModal
+          orderId={promptOrder.id}
+          orderCode={promptOrder.orderCode}
+          businessName={promptOrder.businessName}
+          onClose={() => setPromptOrder(null)}
+        />
+      ) : null}
+
+      <div className="rounded-2xl bg-[#0B101B] text-white p-6 border border-white/10 shadow-lg flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Orders</h1>
-          <p className="text-sm text-[#5A6175]">
-            {filtered.length} of {orders.length} orders shown
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FF7A45]">
+            Client Builds & A–Z Prompts
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-2">Orders & Prompt Queue</h1>
+          <p className="text-xs sm:text-sm text-slate-300 mt-1">
+            Showing {filtered.length} of {orders.length} client builds · Copy A–Z prompts directly from any row.
           </p>
         </div>
         <a
           href="/api/admin/orders/export"
-          className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#121829] px-4 text-sm font-bold text-white hover:bg-[#1e2740]"
+          className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/20 px-4 text-xs font-bold text-white hover:bg-white/15 transition"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           <span>Export CSV</span>
@@ -154,32 +172,33 @@ export function OrdersListView({
                 <th className="py-2 pr-3">Template / Pkg</th>
                 <th className="py-2 pr-3">Total / Adv</th>
                 <th className="py-2 pr-3">Payment</th>
-                <th className="py-2">Status</th>
+                <th className="py-2 pr-3">Status</th>
+                <th className="py-2 text-right">A–Z Prompt</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f0ede6]">
+            <tbody className="divide-y divide-slate-100">
               {filtered.map((o) => (
-                <tr key={o.id} className="hover:bg-[#faf9f6]">
+                <tr key={o.id} className="hover:bg-slate-50/80 transition-colors">
                   <td className="py-3 pr-3 font-extrabold">
-                    <Link href={`/admin/orders/${o.id}`} className="text-[#E8590C] hover:underline">
+                    <Link href={`/admin/orders/${o.id}`} className="text-[#FF5A1F] hover:underline">
                       {o.order_code}
                     </Link>
                   </td>
-                  <td className="py-3 pr-3 text-xs text-[#5A6175]">
+                  <td className="py-3 pr-3 text-xs text-slate-500">
                     {o.created_at.slice(0, 10)}
                   </td>
                   <td className="py-3 pr-3">
-                    <p className="font-semibold text-[#121829]">{o.customer_name}</p>
-                    <p className="text-xs text-[#5A6175]">{o.phone}</p>
+                    <p className="font-semibold text-[#0B101B]">{o.customer_name}</p>
+                    <p className="text-xs text-slate-500">{o.phone}</p>
                   </td>
-                  <td className="py-3 pr-3 font-semibold">{o.business_name}</td>
+                  <td className="py-3 pr-3 font-semibold text-[#0B101B]">{o.business_name}</td>
                   <td className="py-3 pr-3 text-xs">
-                    <p className="font-semibold">{o.template_name}</p>
-                    <p className="text-[#5A6175]">{o.package_name}</p>
+                    <p className="font-semibold text-[#0B101B]">{o.template_name}</p>
+                    <p className="text-slate-500">{o.package_name}</p>
                   </td>
                   <td className="py-3 pr-3 text-xs">
-                    <p className="font-bold">{formatPrice(o.total, "en")}</p>
-                    <p className="text-[#5A6175]">Adv: {formatPrice(o.advance_amount, "en")}</p>
+                    <p className="font-bold text-[#0B101B]">{formatPrice(o.total, "en")}</p>
+                    <p className="text-slate-500">Adv: {formatPrice(o.advance_amount, "en")}</p>
                   </td>
                   <td className="py-3 pr-3">
                     <Badge
@@ -194,8 +213,26 @@ export function OrdersListView({
                       {o.payment_status}
                     </Badge>
                   </td>
-                  <td className="py-3">
+                  <td className="py-3 pr-3">
                     <Badge variant="navy">{o.status}</Badge>
+                  </td>
+                  <td className="py-3 text-right">
+                    <div className="inline-flex items-center gap-1.5">
+                      <QuickCopyPromptButton orderId={o.id} />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPromptOrder({
+                            id: o.id,
+                            orderCode: o.order_code,
+                            businessName: o.business_name,
+                          })
+                        }
+                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                      >
+                        View
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -206,26 +243,49 @@ export function OrdersListView({
         {/* Mobile Cards */}
         <div className="md:hidden space-y-3">
           {filtered.map((o) => (
-            <Link
+            <div
               key={o.id}
-              href={`/admin/orders/${o.id}`}
-              className="block rounded-xl border border-[#e5e2db] p-4 space-y-2 bg-white hover:border-[#E8590C]"
+              className="rounded-xl border border-slate-200 p-4 space-y-2.5 bg-white shadow-2xs"
             >
               <div className="flex items-center justify-between">
-                <span className="font-extrabold text-[#E8590C]">{o.order_code}</span>
+                <Link href={`/admin/orders/${o.id}`} className="font-extrabold text-[#FF5A1F] hover:underline">
+                  {o.order_code}
+                </Link>
                 <Badge variant="navy">{o.status}</Badge>
               </div>
-              <p className="font-bold text-[#121829]">{o.business_name}</p>
-              <p className="text-xs text-[#5A6175]">
+              <p className="font-bold text-[#0B101B]">{o.business_name}</p>
+              <p className="text-xs text-slate-500">
                 {o.customer_name} · {o.phone}
               </p>
-              <div className="flex items-center justify-between text-xs pt-1 border-t border-[#f0ede6]">
-                <span className="font-bold">{formatPrice(o.total, "en")}</span>
+              <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+                <span className="font-bold text-[#0B101B]">{formatPrice(o.total, "en")}</span>
                 <Badge variant={o.payment_status === "verified" ? "success" : "orange"}>
                   {o.payment_status}
                 </Badge>
               </div>
-            </Link>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <QuickCopyPromptButton orderId={o.id} />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPromptOrder({
+                      id: o.id,
+                      orderCode: o.order_code,
+                      businessName: o.business_name,
+                    })
+                  }
+                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                >
+                  View A–Z
+                </button>
+                <Link
+                  href={`/admin/orders/${o.id}`}
+                  className="ml-auto text-xs font-bold text-[#0B101B] hover:text-[#FF5A1F]"
+                >
+                  Open Order →
+                </Link>
+              </div>
+            </div>
           ))}
         </div>
       </Card>

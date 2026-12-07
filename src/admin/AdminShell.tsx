@@ -70,21 +70,26 @@ export function AdminShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F3F0] text-[#121829] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F6F8FB] text-[#0B101B] flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#121829] text-white border-r border-white/10">
-        <div className="p-5 border-b border-white/10 flex items-center justify-between">
-          <Link href="/admin" className="inline-flex items-center gap-2.5">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#0B101B] text-white border-r border-white/10">
+        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+          <Link href="/admin" className="inline-flex items-center gap-2.5 group">
             <img
-              src="/brand/forma-logo-mark.png"
+              src="/brand/forma-logo-mark.png?v=2"
               alt="Forma"
               className="h-8 w-8 rounded-lg object-contain ring-1 ring-white/15"
               width={32}
               height={32}
             />
-            <span className="font-display text-lg font-extrabold tracking-tight text-white">
-              Forma
-            </span>
+            <div className="leading-tight">
+              <span className="font-display text-base font-extrabold tracking-tight text-white block">
+                Forma Studio
+              </span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
+                Admin Control
+              </span>
+            </div>
           </Link>
           <span className="rounded-full bg-[#FF7A33]/20 px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#FF7A33]">
             {admin.role}
@@ -147,9 +152,35 @@ export function AdminShell({
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 lg:pl-64 pb-20 lg:pb-8 flex flex-col min-w-0">
+      <div className="flex-1 lg:pl-64 pb-20 lg:pb-10 flex flex-col min-w-0">
+        {/* Desktop Top Studio Bar */}
+        <div className="hidden lg:flex sticky top-0 z-20 h-14 bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-6 items-center justify-between">
+          <div className="flex items-center gap-3 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-semibold text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Live Workspace
+            </span>
+            <span className="font-mono text-[11px] text-slate-400">{pathname}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/admin/orders"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+            >
+              Client Orders & Prompts
+            </Link>
+            <Link
+              href="/"
+              target="_blank"
+              className="rounded-lg bg-[#0B101B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E293B] transition"
+            >
+              Open Live Site ↗
+            </Link>
+          </div>
+        </div>
+
         {/* Mobile Top Bar */}
-        <header className="lg:hidden sticky top-0 z-30 h-14 bg-[#121829] text-white px-4 flex items-center justify-between">
+        <header className="lg:hidden sticky top-0 z-30 h-14 bg-[#0B101B] text-white px-4 flex items-center justify-between border-b border-white/10">
           <Link href="/admin" className="inline-flex items-center gap-2">
             <img
               src="/brand/forma-logo-mark.png"

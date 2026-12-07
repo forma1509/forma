@@ -15,64 +15,12 @@ const promptActionSchema = z.discriminatedUnion("action", [
   }),
 ]);
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> }
+async function generatePromptForOrder(
+  supabase: ReturnType<typeof createSupabaseAdminClient>,
+  orderId: string,
+  version: number,
+  actorUserId: string
 ) {
-  const auth = await requireAdminApi();
-  if (auth.errorResponse) return auth.errorResponse;
-  const { id } = await params;
-
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
-  }
-
-  const parsed = promptActionSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid prompt action" }, { status: 400 });
-  }
-
-  const supabase = createSupabaseAdminClient();
-  const { data: latest } = await supabase
-    .from("order_prompts")
-    .select("version")
-    .eq("order_id", id)
-    .order("version", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  const nextVersion = (latest?.version ?? 0) + 1;
-
-  if (parsed.data.action === "edit") {
-    const { data: inserted, error } = await supabase
-      .from("order_prompts")
-      .insert({
-        order_id: id,
-        version: nextVersion,
-        content: parsed.data.content,
-        source: "edited",
-        created_by: auth.admin.userId,
-      })
-      .select("*")
-      .single();
-
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-    await logAdminActivity({
-      actorId: auth.admin.userId,
-      action: "order_prompt_edited",
-      entity: "order_prompts",
-      entityId: inserted.id,
-      details: { orderId: id, version: nextVersion },
-    });
-
-    return NextResponse.json({ prompt: inserted });
-  }
-
-  // Regenerate A-to-Z build prompt from complete client selections, custom features, package, domain, coupon & payment
   const [
     { data: order },
     { data: orderFeatures },
@@ -83,14 +31,14 @@ export async function POST(
     supabase
       .from("orders")
       .select("*, templates(name_en, prompt_snippet), packages(name_en, price, includes_domain, after_service_months)")
-      .eq("id", id)
+      .eq("id", orderId)
       .single(),
-    supabase.from("order_features").select("features(name_en, slug, prompt_snippet)").eq("order_id", id),
-    supabase.from("order_uploads").select("kind, file_name, storage_path").eq("order_id", id),
+    supabase.from("order_features").select("features(name_en, slug, prompt_snippet)").eq("order_id", orderId),
+    supabase.from("order_uploads").select("kind, file_name, storage_path").eq("order_id", orderId),
     supabase
       .from("order_payments")
       .select("trxid, sender_number, payment_methods(name)")
-      .eq("order_id", id)
+      .eq("order_id", orderId)
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle(),
@@ -98,7 +46,7 @@ export async function POST(
   ]);
 
   if (!order) {
-    return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    return { error: "Order not found", status: 404 as const };
   }
 
   const templateObj = Array.isArray(order.templates) ? order.templates[0] : order.templates;
@@ -163,24 +111,120 @@ export async function POST(
   const { data: inserted, error } = await supabase
     .from("order_prompts")
     .insert({
-      order_id: id,
-      version: nextVersion,
+      order_id: orderId,
+      version,
       content,
       source: "generated",
-      created_by: auth.admin.userId,
+      created_by: actorUserId,
     })
     .select("*")
     .single();
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) {
+    return { error: error.message, status: 500 as const };
+  }
+
+  return { prompt: inserted };
+}
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+  const { id } = await params;
+
+  const supabase = createSupabaseAdminClient();
+  const { data: latest } = await supabase
+    .from("order_prompts")
+    .select("*")
+    .eq("order_id", id)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (latest?.content) {
+    return NextResponse.json({ prompt: latest });
+  }
+
+  const generated = await generatePromptForOrder(supabase, id, (latest?.version ?? 0) + 1, auth.admin.userId);
+  if ("error" in generated) {
+    return NextResponse.json({ error: generated.error }, { status: generated.status });
+  }
+
+  return NextResponse.json({ prompt: generated.prompt });
+}
+
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireAdminApi();
+  if (auth.errorResponse) return auth.errorResponse;
+  const { id } = await params;
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const parsed = promptActionSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid prompt action" }, { status: 400 });
+  }
+
+  const supabase = createSupabaseAdminClient();
+  const { data: latest } = await supabase
+    .from("order_prompts")
+    .select("version")
+    .eq("order_id", id)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const nextVersion = (latest?.version ?? 0) + 1;
+
+  if (parsed.data.action === "edit") {
+    const { data: inserted, error } = await supabase
+      .from("order_prompts")
+      .insert({
+        order_id: id,
+        version: nextVersion,
+        content: parsed.data.content,
+        source: "edited",
+        created_by: auth.admin.userId,
+      })
+      .select("*")
+      .single();
+
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+    await logAdminActivity({
+      actorId: auth.admin.userId,
+      action: "order_prompt_edited",
+      entity: "order_prompts",
+      entityId: inserted.id,
+      details: { orderId: id, version: nextVersion },
+    });
+
+    return NextResponse.json({ prompt: inserted });
+  }
+
+  const generated = await generatePromptForOrder(supabase, id, nextVersion, auth.admin.userId);
+  if ("error" in generated) {
+    return NextResponse.json({ error: generated.error }, { status: generated.status });
+  }
 
   await logAdminActivity({
     actorId: auth.admin.userId,
     action: "order_prompt_regenerated",
     entity: "order_prompts",
-    entityId: inserted.id,
+    entityId: generated.prompt.id,
     details: { orderId: id, version: nextVersion },
   });
 
-  return NextResponse.json({ prompt: inserted });
+  return NextResponse.json({ prompt: generated.prompt });
 }

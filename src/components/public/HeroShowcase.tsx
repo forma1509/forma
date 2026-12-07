@@ -69,9 +69,9 @@ export function HeroShowcase({
         aria-hidden="true"
       />
 
-      <div className="relative space-y-2">
+      <div className="relative space-y-2.5">
         {/* Compact Sleek Studio Control Bar (Single Tight Header Above Frame) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#121829] px-2.5 py-2 text-white shadow-md border border-white/10">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#0B101B] px-3 py-2 text-white shadow-lg border border-white/10">
           <div className="flex items-center gap-1 min-w-0">
             {featured.slice(0, 3).map((tpl, idx) => (
               <button
@@ -81,7 +81,7 @@ export function HeroShowcase({
                 className={cn(
                   "min-h-[30px] rounded-lg px-2.5 text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer",
                   idx === activeIndex
-                    ? "bg-[#E8590C] text-white"
+                    ? "bg-[#FF5A1F] text-white shadow-xs"
                     : "text-white/75 hover:bg-white/10 hover:text-white"
                 )}
               >
@@ -96,7 +96,7 @@ export function HeroShowcase({
               className="min-h-[30px] rounded-lg bg-white/10 border border-white/15 px-2 text-[11px] font-bold text-white cursor-pointer focus:outline-none"
             >
               {featured.map((tpl, idx) => (
-                <option key={tpl.id} value={idx} className="bg-[#121829] text-white">
+                <option key={tpl.id} value={idx} className="bg-[#0B101B] text-white">
                   {shopTypeLabels[tpl.shop_type] ?? tpl.name_en}
                 </option>
               ))}
@@ -114,7 +114,7 @@ export function HeroShowcase({
                   className={cn(
                     "h-4.5 w-4.5 rounded-full border transition-transform cursor-pointer",
                     idx === colorIndex
-                      ? "scale-115 border-white ring-2 ring-[#FF7A33]"
+                      ? "scale-115 border-white ring-2 ring-[#FF7A45]"
                       : "border-white/40 hover:scale-105"
                   )}
                   style={{ backgroundColor: c.accent }}
@@ -129,7 +129,7 @@ export function HeroShowcase({
                 aria-label="Desktop preview"
                 className={cn(
                   "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold cursor-pointer transition-colors",
-                  frameMode === "browser" ? "bg-white text-[#121829]" : "text-white/75"
+                  frameMode === "browser" ? "bg-white text-[#0B101B]" : "text-white/75"
                 )}
               >
                 <Monitor className="h-3 w-3" aria-hidden="true" />
@@ -140,7 +140,7 @@ export function HeroShowcase({
                 aria-label="Mobile preview"
                 className={cn(
                   "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold cursor-pointer transition-colors",
-                  frameMode === "phone" ? "bg-white text-[#121829]" : "text-white/75"
+                  frameMode === "phone" ? "bg-white text-[#0B101B]" : "text-white/75"
                 )}
               >
                 <Smartphone className="h-3 w-3" aria-hidden="true" />
@@ -153,9 +153,9 @@ export function HeroShowcase({
         <DeviceFrame
           mode={frameMode}
           urlLabel={`${urlSlug}.com.bd`}
-          className="shadow-[0_24px_56px_-18px_rgba(18,24,41,0.28)] border-[#121829]/15"
+          className="shadow-[0_28px_64px_-18px_rgba(11,16,27,0.22)] border-slate-200"
         >
-          <div className="p-2 bg-[#f5f3f0]">
+          <div className="p-2 bg-[#F8FAFC]">
             <TemplatePreview
               template={activeTemplate}
               locale={locale}
