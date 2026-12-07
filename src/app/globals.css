@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-active-body, var(--font-dm-sans)), var(--font-hind-siliguri), system-ui, sans-serif;
-  --font-display: var(--font-active-display, var(--font-syne)), var(--font-hind-siliguri), system-ui, sans-serif;
-  --font-serif: var(--font-active-serif, var(--font-instrument-serif)), var(--font-tiro-bangla), Georgia, serif;
+  --font-sans: var(--font-active-body, var(--font-manrope)), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-display: var(--font-active-display, var(--font-manrope)), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-serif: var(--font-active-serif, var(--font-manrope)), var(--font-hind-siliguri), system-ui, sans-serif;
   --font-mono: var(--font-active-mono, var(--font-jetbrains-mono)), ui-monospace, monospace;
 }
 
@@ -23,7 +23,7 @@ html {
 body {
   background-color: var(--forma-paper);
   color: var(--forma-ink);
-  font-family: var(--font-active-body, var(--font-dm-sans)), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-active-body, var(--font-manrope)), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -33,15 +33,15 @@ h2,
 h3,
 h4,
 .font-display {
-  font-family: var(--font-active-display, var(--font-syne)), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.025em;
+  font-family: var(--font-active-display, var(--font-manrope)), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .font-editorial {
-  font-family: var(--font-active-serif, var(--font-instrument-serif)), var(--font-tiro-bangla), Georgia, serif;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0em;
+  font-family: var(--font-active-display, var(--font-manrope)), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: -0.02em;
 }
 
 .forma-grid-bg {

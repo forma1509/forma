@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import {
-  DM_Sans,
   Hind_Siliguri,
   Instrument_Serif,
   JetBrains_Mono,
+  Manrope,
   Noto_Sans_Bengali,
   Space_Grotesk,
-  Syne,
   Tiro_Bangla,
 } from "next/font/google";
 import { LanguageProvider } from "@/components/layout/LanguageProvider";
@@ -16,10 +15,10 @@ import { getPublicEnv } from "@/lib/env";
 import { getPublicSiteSettings } from "@/lib/settings";
 import "./globals.css";
 
-const syne = Syne({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -28,13 +27,6 @@ const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -131,21 +123,21 @@ export default async function RootLayout({
     settings.fontPreset === "tech"
       ? {
           "--font-active-display": "var(--font-space-grotesk)",
-          "--font-active-body": "var(--font-dm-sans), var(--font-noto-bengali)",
+          "--font-active-body": "var(--font-manrope), var(--font-noto-bengali)",
           "--font-active-serif": "var(--font-instrument-serif)",
           "--font-active-mono": "var(--font-jetbrains-mono)",
         }
       : settings.fontPreset === "classic"
         ? {
             "--font-active-display": "var(--font-instrument-serif), var(--font-tiro-bangla)",
-            "--font-active-body": "var(--font-dm-sans), var(--font-hind-siliguri)",
+            "--font-active-body": "var(--font-manrope), var(--font-hind-siliguri)",
             "--font-active-serif": "var(--font-instrument-serif)",
             "--font-active-mono": "var(--font-jetbrains-mono)",
           }
         : {
-            "--font-active-display": "var(--font-syne)",
-            "--font-active-body": "var(--font-dm-sans), var(--font-hind-siliguri)",
-            "--font-active-serif": "var(--font-instrument-serif)",
+            "--font-active-display": "var(--font-manrope)",
+            "--font-active-body": "var(--font-manrope), var(--font-hind-siliguri)",
+            "--font-active-serif": "var(--font-manrope), var(--font-hind-siliguri)",
             "--font-active-mono": "var(--font-jetbrains-mono)",
           };
 
@@ -160,7 +152,7 @@ export default async function RootLayout({
     <html
       lang={initialLocale}
       style={themeStyle}
-      className={`${syne.variable} ${instrumentSerif.variable} ${dmSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${hindSiliguri.variable} ${tiroBangla.variable} ${notoBengali.variable}`}
+      className={`${manrope.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${hindSiliguri.variable} ${tiroBangla.variable} ${notoBengali.variable}`}
     >
       <body className="min-h-screen antialiased">
         <LanguageProvider initialLocale={initialLocale}>{children}</LanguageProvider>
