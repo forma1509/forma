@@ -114,13 +114,18 @@ export function AdminLoginView({
           aria-hidden="true"
         />
         <div className="relative z-10 flex items-center justify-between">
-          <img
-            src="/brand/svg/forma-logo-on-dark.svg"
-            alt="Forma"
-            className="h-8 w-auto"
-            width={118}
-            height={32}
-          />
+          <div className="inline-flex items-center gap-2.5">
+            <img
+              src="/brand/forma-logo-mark.png"
+              alt="Forma"
+              className="h-9 w-9 rounded-xl object-contain ring-1 ring-white/15"
+              width={36}
+              height={36}
+            />
+            <span className="font-display text-2xl font-extrabold tracking-tight text-white">
+              Forma
+            </span>
+          </div>
           <Badge variant="orange">
             <Lock className="h-3 w-3" aria-hidden="true" />
             <span>Studio Control</span>
@@ -158,13 +163,18 @@ export function AdminLoginView({
         className="w-full max-w-md overflow-hidden animate-forma-enter shadow-[0_24px_60px_-24px_rgba(18,24,41,0.2)]"
       >
         <div className="bg-[#121829] px-6 py-4 flex items-center justify-between border-b border-white/10 lg:hidden">
-          <img
-            src="/brand/svg/forma-logo-on-dark.svg"
-            alt="Forma"
-            className="h-7 w-auto"
-            width={103}
-            height={28}
-          />
+          <div className="inline-flex items-center gap-2">
+            <img
+              src="/brand/forma-logo-mark.png"
+              alt="Forma"
+              className="h-7 w-7 rounded-lg object-contain ring-1 ring-white/15"
+              width={28}
+              height={28}
+            />
+            <span className="font-display text-lg font-extrabold tracking-tight text-white">
+              Forma
+            </span>
+          </div>
           <Badge variant="orange">
             <Lock className="h-3 w-3" aria-hidden="true" />
             <span>Admin</span>

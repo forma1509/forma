@@ -74,14 +74,17 @@ export function AdminShell({
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#121829] text-white border-r border-white/10">
         <div className="p-5 border-b border-white/10 flex items-center justify-between">
-          <Link href="/admin" className="inline-flex items-center gap-2">
+          <Link href="/admin" className="inline-flex items-center gap-2.5">
             <img
-              src="/brand/svg/forma-logo-on-dark.svg"
+              src="/brand/forma-logo-mark.png"
               alt="Forma"
-              className="h-7 w-auto"
-              width={103}
-              height={28}
+              className="h-8 w-8 rounded-lg object-contain ring-1 ring-white/15"
+              width={32}
+              height={32}
             />
+            <span className="font-display text-lg font-extrabold tracking-tight text-white">
+              Forma
+            </span>
           </Link>
           <span className="rounded-full bg-[#FF7A33]/20 px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#FF7A33]">
             {admin.role}
@@ -149,12 +152,15 @@ export function AdminShell({
         <header className="lg:hidden sticky top-0 z-30 h-14 bg-[#121829] text-white px-4 flex items-center justify-between">
           <Link href="/admin" className="inline-flex items-center gap-2">
             <img
-              src="/brand/svg/forma-logo-on-dark.svg"
+              src="/brand/forma-logo-mark.png"
               alt="Forma"
-              className="h-6 w-auto"
-              width={88}
-              height={24}
+              className="h-7 w-7 rounded-lg object-contain ring-1 ring-white/15"
+              width={28}
+              height={28}
             />
+            <span className="font-display text-base font-extrabold tracking-tight text-white">
+              Forma
+            </span>
           </Link>
           <div className="flex items-center gap-2">
             <span className="text-xs text-white/75 capitalize">{admin.role}</span>

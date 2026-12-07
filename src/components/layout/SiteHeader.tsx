@@ -51,16 +51,32 @@ export function SiteHeader({
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8590C] rounded-lg transition-transform hover:scale-[1.02]"
+          className="inline-flex min-h-[44px] items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8590C] rounded-lg transition-transform hover:scale-[1.02]"
           aria-label={settings.businessName}
         >
-          <img
-            src={settings.logoPrimaryUrl}
-            alt={settings.businessName}
-            className="h-7 w-auto"
-            width={104}
-            height={28}
-          />
+          {settings.logoPrimaryUrl &&
+          settings.logoPrimaryUrl !== "/brand/svg/forma-logo-primary.svg" ? (
+            <img
+              src={settings.logoPrimaryUrl}
+              alt={settings.businessName}
+              className="h-8 w-auto"
+              width={118}
+              height={32}
+            />
+          ) : (
+            <>
+              <img
+                src="/brand/forma-logo-mark.png"
+                alt=""
+                className="h-8 w-8 rounded-lg object-contain shrink-0"
+                width={32}
+                height={32}
+              />
+              <span className="font-display text-xl font-extrabold tracking-tight text-[#121829]">
+                {settings.businessName}
+              </span>
+            </>
+          )}
         </Link>
 
         <nav className="hidden md:flex items-center gap-1 rounded-full bg-white border border-[#121829]/10 px-1.5 py-1 shadow-2xs" aria-label="Main navigation">

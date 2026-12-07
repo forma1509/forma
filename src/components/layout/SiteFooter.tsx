@@ -21,13 +21,29 @@ export function SiteFooter({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <img
-              src={settings.logoDarkUrl}
-              alt={settings.businessName}
-              className="h-8 w-auto"
-              width={118}
-              height={32}
-            />
+            {settings.logoDarkUrl &&
+            settings.logoDarkUrl !== "/brand/svg/forma-logo-on-dark.svg" ? (
+              <img
+                src={settings.logoDarkUrl}
+                alt={settings.businessName}
+                className="h-8 w-auto"
+                width={118}
+                height={32}
+              />
+            ) : (
+              <div className="inline-flex items-center gap-2.5">
+                <img
+                  src="/brand/forma-logo-mark.png"
+                  alt=""
+                  className="h-8 w-8 rounded-lg object-contain shrink-0 ring-1 ring-white/15"
+                  width={32}
+                  height={32}
+                />
+                <span className="font-display text-xl font-extrabold tracking-tight text-white">
+                  {settings.businessName}
+                </span>
+              </div>
+            )}
             <p className="text-sm text-white/75 leading-relaxed">{dict.footer.tagline}</p>
           </div>
 
