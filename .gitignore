@@ -1,6 +1,11 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+dist/
+out/
 .env
 .env.*
 !.env.example
-.wrangler/
-node_modules/
-dist/
+*.tsbuildinfo
+next-env.d.ts

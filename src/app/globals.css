@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --forma-ink: #121829;
+  --forma-orange: #e8590c;
+  --forma-orange-bright: #ff7a33;
+  --forma-paper: #f5f3f0;
+  --forma-slate: #5a6175;
+  --forma-white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--forma-paper);
+  color: var(--forma-ink);
+  font-family: var(--font-bangla), var(--font-latin), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-latin), var(--font-bangla), system-ui, -apple-system, sans-serif;
+}
