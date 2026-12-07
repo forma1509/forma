@@ -16,6 +16,8 @@ export interface PublicSiteSettings {
   email: string;
   addressBn: string;
   addressEn: string;
+  officeHoursBn: string;
+  officeHoursEn: string;
   facebookUrl: string;
   instagramUrl: string;
   advancePercent: number;
@@ -41,6 +43,8 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSiteSettings = {
   email: "hello@forma.com.bd",
   addressBn: "ঢাকা, বাংলাদেশ",
   addressEn: "Dhaka, Bangladesh",
+  officeHoursBn: "শনি – বৃহস্পতি, সকাল ১০টা – রাত ৮টা",
+  officeHoursEn: "Sat – Thu, 10:00 AM – 8:00 PM",
   facebookUrl: "https://facebook.com",
   instagramUrl: "https://instagram.com",
   advancePercent: 50,
@@ -118,6 +122,8 @@ export async function getPublicSiteSettings(): Promise<{
         email: str("email", DEFAULT_PUBLIC_SETTINGS.email),
         addressBn: str("address_bn", DEFAULT_PUBLIC_SETTINGS.addressBn),
         addressEn: str("address_en", DEFAULT_PUBLIC_SETTINGS.addressEn),
+        officeHoursBn: str("office_hours_bn", DEFAULT_PUBLIC_SETTINGS.officeHoursBn),
+        officeHoursEn: str("office_hours_en", DEFAULT_PUBLIC_SETTINGS.officeHoursEn),
         facebookUrl: str("facebook_url", DEFAULT_PUBLIC_SETTINGS.facebookUrl),
         instagramUrl: str("instagram_url", DEFAULT_PUBLIC_SETTINGS.instagramUrl),
         advancePercent: num("advance_percent", DEFAULT_PUBLIC_SETTINGS.advancePercent),
