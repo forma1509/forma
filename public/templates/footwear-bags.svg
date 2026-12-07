@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="f-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3EF"/>
+      <stop offset="100%" stop-color="#E7E2D8"/>
+    </linearGradient>
+    <linearGradient id="f-leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9A4E24"/>
+      <stop offset="100%" stop-color="#5C2B10"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#f-bg)"/>
+  <ellipse cx="410" cy="488" rx="290" ry="28" fill="#0F172A" opacity="0.1"/>
+  <!-- Minimalist Leather Satchel -->
+  <g transform="translate(415 150)">
+    <path d="M58 55 C58 10 172 10 172 55" stroke="#5C2B10" stroke-width="14" stroke-linecap="round"/>
+    <rect x="14" y="52" width="202" height="218" rx="26" fill="url(#f-leather)"/>
+    <path d="M14 115 Q115 152 216 115 L216 78 Q216 52 190 52 L40 52 Q14 52 14 78 Z" fill="#B45E2E"/>
+    <rect x="98" y="126" width="34" height="22" rx="6" fill="#F59E0B"/>
+    <rect x="28" y="68" width="174" height="186" rx="18" stroke="#D97706" stroke-opacity="0.3" stroke-dasharray="6 5" stroke-width="2"/>
+  </g>
+  <!-- Clean White Court Sneaker -->
+  <g transform="translate(110 310)">
+    <path d="M18 118 Q10 158 50 162 H305 Q332 162 332 135 Q332 110 278 96 L186 44 Q146 28 118 66 L36 86 Q18 92 18 118 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <path d="M16 135 H332 L326 160 H42 Q18 160 16 135 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M145 78 L220 96 L208 110 L135 90 Z" fill="#FF5A1F"/>
+    <line x1="158" y1="54" x2="188" y2="66" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="176" y1="68" x2="206" y2="80" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+    <line x1="194" y1="82" x2="224" y2="94" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

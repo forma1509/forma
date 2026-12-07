@@ -36,7 +36,9 @@ export function TemplatePreview({
   const accent = merged.accentColor || "#E8590C";
   const shopName = merged.shopName?.trim() || (locale === "bn" ? demo.shopNameBn : demo.shopNameEn);
   const tagline = merged.tagline?.trim() || (locale === "bn" ? demo.taglineBn : demo.taglineEn);
-  const heroTitle = merged.heroTitle?.trim() || template.default_config.heroTitle;
+  const heroTitle =
+    config?.heroTitle?.trim() ||
+    (locale === "en" ? demo.heroTitleEn : demo.heroTitleBn || template.default_config.heroTitle);
   const heroSubtitle = merged.heroSubtitle?.trim() || template.default_config.heroSubtitle;
   const resolvedHeroImg = merged.heroImageUrl || demo.heroImageUrl;
   const categories =

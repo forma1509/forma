@@ -28,6 +28,7 @@ import { DeviceFrame } from "@/templates/DeviceFrame";
 import { TemplatePreview } from "@/templates/TemplatePreview";
 import { EXTRA_FLEXIBLE_NICHES } from "@/templates/demoCatalog";
 import { HERO_COLOR_OPTIONS, HeroShowcase } from "./HeroShowcase";
+import { TemplateQuickPreviewModal } from "./TemplateQuickPreviewModal";
 import type {
   PublicFaq,
   PublicFeature,
@@ -66,6 +67,7 @@ export function HomeView({
   const [customShopName, setCustomShopName] = React.useState("");
   const [customNicheQuery, setCustomNicheQuery] = React.useState("");
   const [demoDeliveryZone, setDemoDeliveryZone] = React.useState<"dhaka" | "outside">("dhaka");
+  const [previewTemplate, setPreviewTemplate] = React.useState<PublicTemplate | null>(null);
 
   const featureById = React.useMemo(
     () => new Map(features.map((f) => [f.id, f])),
@@ -121,6 +123,13 @@ export function HomeView({
 
   return (
     <>
+      {previewTemplate ? (
+        <TemplateQuickPreviewModal
+          template={previewTemplate}
+          locale={locale}
+          onClose={() => setPreviewTemplate(null)}
+        />
+      ) : null}
       {/* 1. Modern Crisp Studio Split Hero with Real-Time Storefront Builder */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9] forma-grid-bg">
         <div
@@ -329,72 +338,78 @@ export function HomeView({
 
         {/* Rich Multi-Storefront Grid */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {showcaseTemplates.map((template, idx) => (
-            <Reveal key={template.id} delayMs={idx * 50}>
-              <Card interactive padded={false} className="overflow-hidden flex flex-col h-full">
-                <Link
-                  href={`/templates/${template.slug}`}
-                  className="block p-2.5 bg-[#f0ede6] border-b border-[#e5e2db] group"
+          {showcaseTemplates.map((template) => (
+            <Card
+              key={template.id}
+              interactive
+              padded={false}
+              className="overflow-hidden flex flex-col h-full !border-slate-200/90 !bg-white !shadow-xs hover:!shadow-md transition-shadow"
+            >
+              <button
+                type="button"
+                onClick={() => setPreviewTemplate(template)}
+                className="block w-full text-left p-2.5 bg-slate-100/80 border-b border-slate-200/80 group cursor-pointer"
+                aria-label={`Live preview ${locale === "bn" ? template.name_bn : template.name_en}`}
+              >
+                <DeviceFrame
+                  mode="browser"
+                  urlLabel={`${template.slug.split("-")[0]}.com.bd`}
+                  className="shadow-xs group-hover:shadow-md transition-shadow"
                 >
-                  <DeviceFrame
-                    mode="browser"
-                    urlLabel={`${template.slug.split("-")[0]}.com.bd`}
-                    className="shadow-xs group-hover:shadow-md transition-shadow"
-                  >
-                    <div className="p-1.5 bg-[#faf9f6]">
-                      <TemplatePreview template={template} locale={locale} mode="thumbnail" />
-                    </div>
-                  </DeviceFrame>
-                </Link>
-                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5A6175]">
-                        {dict.templates.shopTypes[template.shop_type] ?? template.shop_type}
-                      </span>
-                      <div className="flex gap-1.5">
-                        {template.is_featured ? (
-                          <Badge variant="orange">{dict.templates.popularBadge}</Badge>
-                        ) : null}
-                        {template.is_new ? (
-                          <Badge variant="navy">{dict.templates.newBadge}</Badge>
-                        ) : null}
-                      </div>
-                    </div>
-                    <h3 className="text-base font-extrabold text-[#121829]">
-                      {locale === "bn" ? template.name_bn : template.name_en}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#5A6175] line-clamp-2">
-                      {locale === "bn" ? template.description_bn : template.description_en}
-                    </p>
+                  <div className="p-1.5 bg-[#F8FAFC]">
+                    <TemplatePreview template={template} locale={locale} mode="thumbnail" />
                   </div>
-
-                  <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#e5e2db]">
-                    <PriceTag
-                      amount={template.base_price}
-                      locale={locale}
-                      prefix={dict.common.startingFrom}
-                      size="sm"
-                    />
-                    <div className="flex items-center gap-1.5">
-                      <Link
-                        href={`/templates/${template.slug}`}
-                        className="min-h-[38px] inline-flex items-center rounded-xl border border-[#d6d3cb] px-3 text-xs font-bold text-[#121829] hover:bg-[#F5F3F0] transition-colors"
-                      >
-                        {locale === "bn" ? "প্রিভিউ" : "Preview"}
-                      </Link>
-                      <Link
-                        href={`/customize/${template.slug}`}
-                        className="min-h-[38px] inline-flex items-center gap-1 rounded-xl bg-[#E8590C] px-3.5 text-xs font-bold text-white hover:bg-[#cf4e08] transition-colors"
-                      >
-                        <span>{dict.templates.customizeCta}</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
+                </DeviceFrame>
+              </button>
+              <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      {dict.templates.shopTypes[template.shop_type] ?? template.shop_type}
+                    </span>
+                    <div className="flex gap-1.5">
+                      {template.is_featured ? (
+                        <Badge variant="orange">{dict.templates.popularBadge}</Badge>
+                      ) : null}
+                      {template.is_new ? (
+                        <Badge variant="navy">{dict.templates.newBadge}</Badge>
+                      ) : null}
                     </div>
+                  </div>
+                  <h3 className="text-base font-extrabold text-[#0B101B]">
+                    {locale === "bn" ? template.name_bn : template.name_en}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 line-clamp-2">
+                    {locale === "bn" ? template.description_bn : template.description_en}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+                  <PriceTag
+                    amount={template.base_price}
+                    locale={locale}
+                    prefix={dict.common.startingFrom}
+                    size="sm"
+                  />
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTemplate(template)}
+                      className="min-h-[38px] inline-flex items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-[#0B101B] hover:bg-slate-50 transition-colors cursor-pointer"
+                    >
+                      {locale === "bn" ? "প্রিভিউ" : "Preview"}
+                    </button>
+                    <Link
+                      href={`/customize/${template.slug}`}
+                      className="min-h-[38px] inline-flex items-center gap-1 rounded-xl bg-[#FF5A1F] px-3.5 text-xs font-bold text-white hover:bg-[#E04810] transition-colors shadow-2xs"
+                    >
+                      <span>{dict.templates.customizeCta}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
-              </Card>
-            </Reveal>
+              </div>
+            </Card>
           ))}
         </div>
 

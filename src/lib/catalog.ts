@@ -210,7 +210,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Sharp specification-first storefront for earbuds, smartwatches, and mobile accessories.",
     shop_type: "gadgets",
     style_tags: ["tech", "bold", "spec-ready"],
-    thumbnail: "",
+    thumbnail: "/templates/gadgets-tech.svg",
     default_config: {
       primaryColor: "#0F172A",
       accentColor: "#E8590C",
@@ -306,7 +306,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Story-driven storefront for custom gift hampers, crafts, and handmade decor.",
     shop_type: "gifts",
     style_tags: ["craft", "story", "custom-gift"],
-    thumbnail: "/templates/food-cake.jpg",
+    thumbnail: "/templates/gifts-craft.svg",
     default_config: {
       primaryColor: "#3B0764",
       accentColor: "#DB2777",
@@ -330,7 +330,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Bold urban storefront built for sneakers, leather shoes, and everyday bags.",
     shop_type: "footwear",
     style_tags: ["bold", "urban", "sizes"],
-    thumbnail: "/templates/fashion-kurti.jpg",
+    thumbnail: "/templates/footwear-bags.svg",
     default_config: {
       primaryColor: "#18181B",
       accentColor: "#E8590C",
@@ -354,7 +354,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Architectural showroom for bedsheets, curtains, lighting, and modern home decor.",
     shop_type: "homedecor",
     style_tags: ["editorial", "clean", "showroom"],
-    thumbnail: "/templates/kids-toys.jpg",
+    thumbnail: "/templates/homedecor-living.svg",
     default_config: {
       primaryColor: "#1E293B",
       accentColor: "#D97706",
@@ -378,7 +378,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Sleek luxury grid for wristwatches, sunglasses, and personal lifestyle gear.",
     shop_type: "watches",
     style_tags: ["luxury", "dark", "minimal"],
-    thumbnail: "/templates/jewelry-set.jpg",
+    thumbnail: "/templates/watches-eyewear.svg",
     default_config: {
       primaryColor: "#0F172A",
       accentColor: "#0D9488",
@@ -402,7 +402,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Reader-friendly catalog for books, notebooks, planners, and stationery sets.",
     shop_type: "books",
     style_tags: ["organized", "catalog", "search"],
-    thumbnail: "/templates/grocery-honey.jpg",
+    thumbnail: "/templates/books-stationery.svg",
     default_config: {
       primaryColor: "#121829",
       accentColor: "#2563EB",
@@ -426,7 +426,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "High-trust pharmacy & wellness storefront with prescription upload and quick reorder.",
     shop_type: "pharmacy",
     style_tags: ["trusted", "clean", "catalog"],
-    thumbnail: "/templates/cosmetics-serum.jpg",
+    thumbnail: "/templates/pharmacy-wellness.svg",
     default_config: {
       primaryColor: "#064E3B",
       accentColor: "#10B981",
@@ -691,6 +691,7 @@ export function normalizePackageRow(raw: Record<string, unknown>, featureIds: st
 }
 
 export async function getPublicTemplates(): Promise<PublicTemplate[]> {
+  const fallbackBySlug = new Map(FALLBACK_TEMPLATES.map((t) => [t.slug, t]));
   try {
     const supabase = await createSupabaseServerClient();
     if (!supabase) return FALLBACK_TEMPLATES;
@@ -699,7 +700,17 @@ export async function getPublicTemplates(): Promise<PublicTemplate[]> {
       .select("*")
       .order("sort_order", { ascending: true });
     if (error || !data || data.length === 0) return FALLBACK_TEMPLATES;
-    return data as PublicTemplate[];
+
+    const dbRows = (data as PublicTemplate[]).map((row) => {
+      const fb = fallbackBySlug.get(row.slug);
+      return {
+        ...row,
+        thumbnail: row.thumbnail || fb?.thumbnail || "",
+      };
+    });
+    const seen = new Set(dbRows.map((r) => r.slug));
+    const missingFallbacks = FALLBACK_TEMPLATES.filter((f) => !seen.has(f.slug));
+    return [...dbRows, ...missingFallbacks].sort((a, b) => a.sort_order - b.sort_order);
   } catch {
     return FALLBACK_TEMPLATES;
   }

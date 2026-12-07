@@ -30,17 +30,17 @@ export function DeviceFrame({
   return (
     <div
       className={cn(
-        "rounded-2xl bg-white border border-[#d6d3cb] shadow-[0_20px_50px_rgba(18,24,41,0.12)] overflow-hidden",
+        "rounded-2xl bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(11,16,27,0.10)] overflow-hidden",
         className
       )}
     >
-      <div className="flex items-center justify-between gap-3 bg-[#F5F3F0] border-b border-[#e5e2db] px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-3 bg-slate-50 border-b border-slate-200/80 px-3.5 py-2.5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ef4444]/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#f59e0b]/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e]/80" />
         </div>
-        <div className="flex-1 max-w-[220px] mx-auto flex items-center justify-center gap-1.5 rounded-lg bg-white border border-[#e5e2db] px-2.5 py-1 text-[11px] font-medium text-[#5A6175] truncate">
+        <div className="flex-1 max-w-[220px] mx-auto flex items-center justify-center gap-1.5 rounded-lg bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-medium text-slate-600 truncate">
           <Lock className="h-3 w-3 text-emerald-600 shrink-0" aria-hidden="true" />
           <span className="truncate">{urlLabel}</span>
         </div>

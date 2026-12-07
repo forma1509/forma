@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="gi-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="100%" stop-color="#F5E1EB"/>
+    </linearGradient>
+    <linearGradient id="gi-box" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#gi-bg)"/>
+  <ellipse cx="400" cy="490" rx="280" ry="26" fill="#4C1D95" opacity="0.1"/>
+  <!-- Curated Gift Hamper Box -->
+  <g transform="translate(175 180)">
+    <rect x="20" y="75" width="320" height="215" rx="18" fill="url(#gi-box)" stroke="#E2E8F0" stroke-width="3"/>
+    <rect x="8" y="45" width="344" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <!-- Satin Ribbon -->
+    <rect x="158" y="45" width="44" height="245" fill="#DB2777"/>
+    <rect x="20" y="162" width="320" height="32" fill="#DB2777"/>
+    <!-- Bow -->
+    <path d="M180 46 C145 -5 100 18 135 46 Z" fill="#EC4899"/>
+    <path d="M180 46 C215 -5 260 18 225 46 Z" fill="#BE185D"/>
+    <circle cx="180" cy="44" r="12" fill="#9D174D"/>
+  </g>
+  <!-- Ceramic Mug & Craft Vase -->
+  <g transform="translate(530 245)">
+    <path d="M98 62 C132 62 132 128 98 128" stroke="#3B0764" stroke-width="14" stroke-linecap="round"/>
+    <rect x="8" y="34" width="96" height="128" rx="18" fill="#3B0764"/>
+    <ellipse cx="56" cy="34" rx="48" ry="12" fill="#581C87"/>
+  </g>
+</svg>

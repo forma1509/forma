@@ -8,6 +8,7 @@ import { Badge, Button, Card, EmptyState, PriceTag } from "@/components/ui";
 import { DeviceFrame } from "@/templates/DeviceFrame";
 import { TemplatePreview } from "@/templates/TemplatePreview";
 import { EXTRA_FLEXIBLE_NICHES } from "@/templates/demoCatalog";
+import { TemplateQuickPreviewModal } from "./TemplateQuickPreviewModal";
 import type { PublicTemplate } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
   const [selectedType, setSelectedType] = React.useState<string>("all");
   const [selectedTag, setSelectedTag] = React.useState<string>("all");
   const [query, setQuery] = React.useState("");
+  const [previewTemplate, setPreviewTemplate] = React.useState<PublicTemplate | null>(null);
 
   const shopTypes = React.useMemo(
     () => Array.from(new Set(templates.map((t) => t.shop_type))),
@@ -56,6 +58,13 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
 
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+      {previewTemplate ? (
+        <TemplateQuickPreviewModal
+          template={previewTemplate}
+          locale={locale}
+          onClose={() => setPreviewTemplate(null)}
+        />
+      ) : null}
       <div className="space-y-2 max-w-2xl">
         <Badge variant="orange">{dict.templates.badge}</Badge>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-[#121829]">
@@ -159,25 +168,27 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((template) => (
-            <Card interactive key={template.id} padded={false} className="overflow-hidden flex flex-col">
-              <Link
-                href={`/templates/${template.slug}`}
-                className="block p-3 bg-[#faf9f6] border-b border-[#e5e2db] group"
+            <Card interactive key={template.id} padded={false} className="overflow-hidden flex flex-col !border-slate-200/90 !bg-white !shadow-xs hover:!shadow-md transition-shadow">
+              <button
+                type="button"
+                onClick={() => setPreviewTemplate(template)}
+                className="block w-full text-left p-3 bg-slate-100/80 border-b border-slate-200/80 group cursor-pointer"
+                aria-label={`Live preview ${locale === "bn" ? template.name_bn : template.name_en}`}
               >
                 <DeviceFrame
                   mode="browser"
                   urlLabel={`${template.slug.split("-")[0]}.com.bd`}
                   className="shadow-sm group-hover:shadow-md transition-shadow"
                 >
-                  <div className="p-2 bg-[#faf9f6]">
+                  <div className="p-2 bg-[#F8FAFC]">
                     <TemplatePreview template={template} locale={locale} mode="thumbnail" />
                   </div>
                 </DeviceFrame>
-              </Link>
+              </button>
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-xs font-semibold text-[#5A6175]">
+                    <span className="text-xs font-semibold text-slate-500">
                       {dict.templates.shopTypes[template.shop_type] ?? template.shop_type}
                     </span>
                     <div className="flex gap-1.5">
@@ -189,15 +200,15 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
                       ) : null}
                     </div>
                   </div>
-                  <h2 className="text-lg font-extrabold text-[#121829]">
+                  <h2 className="text-lg font-extrabold text-[#0B101B]">
                     {locale === "bn" ? template.name_bn : template.name_en}
                   </h2>
-                  <p className="text-sm text-[#5A6175]">
+                  <p className="text-sm text-slate-600">
                     {locale === "bn" ? template.description_bn : template.description_en}
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-2 border-t border-[#e5e2db]">
+                <div className="space-y-3 pt-2 border-t border-slate-100">
                   <div className="flex items-center justify-between">
                     <PriceTag
                       amount={template.base_price}
@@ -207,15 +218,16 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <Link
-                      href={`/templates/${template.slug}`}
-                      className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-[#d6d3cb] bg-white px-3 text-xs font-bold text-[#121829] hover:bg-[#F5F3F0]"
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTemplate(template)}
+                      className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-[#0B101B] hover:bg-slate-50 cursor-pointer transition-colors"
                     >
                       {dict.templates.previewCta}
-                    </Link>
+                    </button>
                     <Link
                       href={`/customize/${template.slug}`}
-                      className="min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl bg-[#E8590C] px-3 text-xs font-bold text-white hover:bg-[#cf4e08]"
+                      className="min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl bg-[#FF5A1F] px-3 text-xs font-bold text-white hover:bg-[#E04810] transition-colors"
                     >
                       <span>{dict.templates.customizeCta}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
