@@ -2,7 +2,7 @@ import { bn } from "./bn";
 import { en } from "./en";
 import type { Dictionary, Locale } from "./types";
 
-export const DEFAULT_LOCALE: Locale = "bn";
+export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_COOKIE = "forma_locale";
 
 export function isValidLocale(value: unknown): value is Locale {
