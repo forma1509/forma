@@ -19,6 +19,7 @@ import {
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { Badge, Button, Card, Input, PriceTag, Select, Stepper, Toast } from "@/components/ui";
 import { TemplatePreview } from "@/templates/TemplatePreview";
+import { DeviceFrame } from "@/templates/DeviceFrame";
 import type { PublicFeature, PublicTemplate } from "@/lib/catalog";
 import {
   ALL_HOME_SECTIONS,
@@ -69,7 +70,7 @@ export function CustomizerWorkspace({
   const logoAddonPrice = logoFeature?.addon_price ?? 500;
 
   const [step, setStep] = React.useState(0);
-  const [viewport, setViewport] = React.useState<"desktop" | "phone">("phone");
+  const [viewport, setViewport] = React.useState<"desktop" | "phone">("desktop");
   const [state, setState] = React.useState<CustomizerState>(() =>
     createInitialCustomizerState(template, "draft-init")
   );
@@ -402,8 +403,9 @@ export function CustomizerWorkspace({
         {/* Live Preview (order-1 on mobile, order-2 on desktop) */}
         <div className="order-1 lg:order-2 lg:col-span-6 lg:sticky lg:top-20 min-w-0 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#5A6175]">
-              {locale === "bn" ? "লাইভ প্রিভিউ" : "Live preview"}
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#121829]">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+              <span>{locale === "bn" ? "রিয়েল-টাইম লাইভ বিল্ড" : "Real-time live site preview"}</span>
             </span>
             <div className="inline-flex rounded-xl border border-[#d6d3cb] bg-white p-1">
               <button
@@ -431,38 +433,51 @@ export function CustomizerWorkspace({
             </div>
           </div>
 
-          <TemplatePreview
-            template={template}
-            locale={locale}
-            mode="interactive"
-            viewport={viewport}
-            sampleProducts={
-              state.sampleProducts.length > 0
-                ? state.sampleProducts.map((p) => ({
-                    name: p.name,
-                    price: p.price,
-                    imageUrl: p.imageUrl,
-                  }))
-                : undefined
-            }
-            config={{
-              shopName: state.shopName,
-              tagline: state.tagline,
-              logoUrl: state.logoUrl,
-              primaryColor: state.primaryColor,
-              accentColor: state.accentColor,
-              fontPair: state.fontPair,
-              heroPreset: state.heroPreset,
-              heroImageUrl: state.heroImageUrl,
-              heroTitle: state.heroTitle,
-              heroSubtitle: state.heroSubtitle,
-              homeSections: state.homeSections,
-              categories: state.categories,
-              aboutText: state.aboutText,
-              policyText: state.policyText,
-              includedPages: state.includedPages,
-            }}
-          />
+          <DeviceFrame
+            mode={viewport === "phone" ? "phone" : "browser"}
+            urlLabel={`${
+              (state.shopName || template.slug.split("-")[0])
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "")
+                .slice(0, 18) || "myshop"
+            }.com.bd`}
+          >
+            <div className="p-2 bg-[#f5f3f0]">
+              <TemplatePreview
+                template={template}
+                locale={locale}
+                mode="interactive"
+                viewport={viewport}
+                shopTypeOverride={state.businessType}
+                sampleProducts={
+                  state.sampleProducts.length > 0
+                    ? state.sampleProducts.map((p) => ({
+                        name: p.name,
+                        price: p.price,
+                        imageUrl: p.imageUrl,
+                      }))
+                    : undefined
+                }
+                config={{
+                  shopName: state.shopName,
+                  tagline: state.tagline,
+                  logoUrl: state.logoUrl,
+                  primaryColor: state.primaryColor,
+                  accentColor: state.accentColor,
+                  fontPair: state.fontPair,
+                  heroPreset: state.heroPreset,
+                  heroImageUrl: state.heroImageUrl,
+                  heroTitle: state.heroTitle,
+                  heroSubtitle: state.heroSubtitle,
+                  homeSections: state.homeSections,
+                  categories: state.categories,
+                  aboutText: state.aboutText,
+                  policyText: state.policyText,
+                  includedPages: state.includedPages,
+                }}
+              />
+            </div>
+          </DeviceFrame>
         </div>
 
         {/* Stepper Control Panel (order-2 on mobile, order-1 on desktop) */}

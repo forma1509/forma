@@ -93,6 +93,12 @@ export const bn: Dictionary = {
       kids: "কিডস ও বেবি",
       grocery: "গ্রোসারি ও অর্গানিক",
       gifts: "গিফট ও হস্তশিল্প",
+      footwear: "জুতা ও লেদার ব্যাগ",
+      homedecor: "হোম ডেকোর ও ফার্নিচার",
+      watches: "ঘড়ি ও চশমা",
+      books: "বই ও স্টেশনারি",
+      pharmacy: "ফার্মেসি ও হেলথ",
+      custom: "কাস্টম ব্যবসা",
     },
     detail: {
       backToGallery: "সব টেমপ্লেটে ফিরুন",

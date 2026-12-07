@@ -18,6 +18,7 @@ export interface TemplatePreviewProps {
   sampleProducts?: Array<{ name: string; price: number; imageUrl?: string }>;
   mode?: "thumbnail" | "interactive";
   viewport?: "desktop" | "phone";
+  shopTypeOverride?: string;
 }
 
 export function TemplatePreview({
@@ -27,8 +28,9 @@ export function TemplatePreview({
   sampleProducts,
   mode = "thumbnail",
   viewport = "desktop",
+  shopTypeOverride,
 }: TemplatePreviewProps) {
-  const demo = getShopDemoData(template.shop_type);
+  const demo = getShopDemoData(shopTypeOverride || template.shop_type);
   const merged = { ...template.default_config, ...config };
   const primary = merged.primaryColor || "#121829";
   const accent = merged.accentColor || "#E8590C";

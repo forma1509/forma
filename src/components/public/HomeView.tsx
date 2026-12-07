@@ -731,9 +731,22 @@ export function HomeView({
                     </p>
                     <div>
                       <PriceTag amount={pkg.price} locale={locale} size="lg" />
+                      <p className="mt-1 text-xs font-bold text-[#E8590C]">
+                        {pkg.includes_domain
+                          ? locale === "bn"
+                            ? `ডোমেইন ফ্রি + ${pkg.after_service_months} মাস ফ্রি সার্ভিস`
+                            : `Domain included + ${pkg.after_service_months} months service`
+                          : locale === "bn"
+                            ? `ডোমেইন ছাড়া (ডোমেইনসহ ৳৪,৯৯৯)`
+                            : `Without domain (৳4,999 with domain)`}
+                      </p>
                       <p className="mt-1 font-mono text-[11px] font-semibold text-[#5A6175]">
-                        {dict.pricing.deliveryDays}: {formatNumber(pkg.delivery_days, locale)}{" "}
-                        {dict.common.days}
+                        {pkg.included_feature_limit}{" "}
+                        {locale === "bn" ? "টি ফিচার" : "features"}
+                        {pkg.custom_feature_limit > 0
+                          ? ` + ${pkg.custom_feature_limit} ${locale === "bn" ? "কাস্টম" : "custom"}`
+                          : ""}{" "}
+                        · {formatNumber(pkg.delivery_days, locale)} {dict.common.days}
                       </p>
                     </div>
 

@@ -1,4 +1,5 @@
 import { PackagesAdminView } from "@/admin/PackagesAdminView";
+import { normalizePackageRow } from "@/lib/catalog";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +21,10 @@ export default async function AdminPackagesPage() {
 
   return (
     <PackagesAdminView
-      packages={(pkgs ?? []).map((p) => ({ ...p, featureIds: map.get(p.id) ?? [] }))}
+      packages={(pkgs ?? []).map((p: Record<string, unknown>) => ({
+        ...normalizePackageRow(p, map.get(String(p.id)) ?? []),
+        is_active: Boolean(p.is_active ?? true),
+      }))}
       features={features ?? []}
     />
   );

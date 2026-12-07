@@ -11,6 +11,7 @@ const paymentMethodSchema = z.object({
   logo_url: z.string().trim().nullable().optional(),
   account_number: z.string().trim().max(120).default(""),
   account_type: z.string().trim().max(60).default("Personal"),
+  brand_color: z.string().trim().max(20).default("#121829"),
   instructions_bn: z.string().trim().max(800).default(""),
   instructions_en: z.string().trim().max(800).default(""),
   require_trxid: z.boolean().default(true),
@@ -26,7 +27,10 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const parsed = paymentMethodSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid payment method" }, { status: 400 });
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message ?? "Invalid payment method" },
+      { status: 400 }
+    );
   }
 
   const supabase = createSupabaseAdminClient();

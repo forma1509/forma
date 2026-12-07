@@ -67,9 +67,22 @@ export function PricingView({
                 </p>
                 <div>
                   <PriceTag amount={pkg.price} locale={locale} size="lg" />
+                  <p className="mt-1 text-xs font-semibold text-[#E8590C]">
+                    {pkg.includes_domain
+                      ? locale === "bn"
+                        ? `ডোমেইন ফ্রি + ${pkg.after_service_months} মাস আফটার-সার্ভিস`
+                        : `Domain included + ${pkg.after_service_months} months service`
+                      : locale === "bn"
+                        ? `ডোমেইন ছাড়া (${formatPrice(pkg.price + pkg.domain_addon_price, locale)} ডোমেইনসহ)`
+                        : `Without domain (${formatPrice(pkg.price + pkg.domain_addon_price, locale)} with domain)`}
+                  </p>
                   <p className="mt-1 text-xs font-medium text-[#5A6175]">
                     {dict.pricing.deliveryDays}: {formatNumber(pkg.delivery_days, locale)}{" "}
-                    {dict.common.days}
+                    {dict.common.days} · {pkg.included_feature_limit}{" "}
+                    {locale === "bn" ? "টি ফিচার" : "features"}
+                    {pkg.custom_feature_limit > 0
+                      ? ` + ${pkg.custom_feature_limit} ${locale === "bn" ? "কাস্টম" : "custom"}`
+                      : ""}
                   </p>
                 </div>
 

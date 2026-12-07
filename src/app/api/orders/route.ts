@@ -3,7 +3,10 @@ import { createOrderSchema } from "@/lib/schemas";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { isSupabaseConfigured, getPublicEnv } from "@/lib/env";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { calculateOrderPricing } from "@/lib/pricing";
+import { normalizePackageRow } from "@/lib/catalog";
+import { calculateOrderPricing, type CouponSpec } from "@/lib/pricing";
+import { getCurrentClientSession } from "@/lib/clientAuth";
+import { tryVerifyOrderPaymentFromSms } from "@/lib/smsParser";
 import { buildOrderPrompt } from "@/lib/promptGenerator";
 import { sendTeamEmail } from "@/lib/email";
 import { verifyTurnstileToken } from "@/lib/turnstile";
@@ -136,7 +139,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // 2. Recalculate prices strictly on server
+    // 2. Recalculate prices strictly on server (package quota + domain fee + custom features + coupon)
     const packageFeatureIds = (pkgFeatures ?? [])
       .filter((pf: { package_id: string }) => pf.package_id === packageRow.id)
       .map((pf: { feature_id: string }) => pf.feature_id);
@@ -148,16 +151,55 @@ export async function POST(request: Request) {
       .map((slug) => featureBySlug.get(slug))
       .filter((f): f is (typeof allFeatures)[number] => Boolean(f));
 
+    let appliedCoupon: CouponSpec | null = null;
+    let appliedCouponId: string | null = null;
+    if (input.couponCode && input.couponCode.trim().length >= 2) {
+      const { data: couponRow } = await admin
+        .from("coupons")
+        .select("*")
+        .ilike("code", input.couponCode.trim())
+        .eq("is_active", true)
+        .maybeSingle();
+
+      const notExpired =
+        !couponRow?.expires_at || new Date(couponRow.expires_at).getTime() >= Date.now();
+      const underUses =
+        couponRow?.max_uses === null ||
+        couponRow?.max_uses === undefined ||
+        couponRow.used_count < couponRow.max_uses;
+
+      if (couponRow && notExpired && underUses) {
+        appliedCouponId = couponRow.id;
+        appliedCoupon = {
+          code: String(couponRow.code).toUpperCase(),
+          discount_type: couponRow.discount_type,
+          discount_value: couponRow.discount_value,
+          applies_to: couponRow.applies_to,
+          min_order_amount: couponRow.min_order_amount ?? 0,
+        };
+      }
+    }
+
+    const normalizedPkg = normalizePackageRow(
+      packageRow as Record<string, unknown>,
+      packageFeatureIds
+    );
+    const customFeatures = (input.customFeatures ?? []).map((cf) => ({
+      title: cf.title,
+      description: cf.description ?? "",
+    }));
+
     const pricing = calculateOrderPricing({
-      selectedPackage: {
-        ...packageRow,
-        featureIds: packageFeatureIds,
-      },
+      selectedPackage: normalizedPkg,
       selectedFeatureIds: chosenFeatureRows.map((f) => f.id),
       allFeatures,
+      customFeaturesCount: customFeatures.length,
+      domainChoice: input.domainChoice,
+      coupon: appliedCoupon,
       advancePercent,
     });
 
+    const clientSession = await getCurrentClientSession();
     const eventId = input.tracking?.event_id || crypto.randomUUID();
     const paymentStatus = input.payLater ? "pay_later" : "submitted";
     const orderStatus = input.payLater ? "new" : "payment_pending";
@@ -166,6 +208,7 @@ export async function POST(request: Request) {
     const { data: createdOrder, error: orderError } = await admin
       .from("orders")
       .insert({
+        client_user_id: clientSession?.userId ?? null,
         customer_name: input.customerName,
         phone: input.phone,
         whatsapp: input.whatsapp,
@@ -181,6 +224,9 @@ export async function POST(request: Request) {
         domain_name: input.domainChoice === "has_domain" ? input.domainName || null : null,
         domain_suggestions:
           input.domainChoice === "need_domain" ? input.domainSuggestions.filter(Boolean) : [],
+        domain_fee: pricing.domainFee,
+        coupon_code: appliedCoupon?.code ?? null,
+        custom_features: customFeatures,
         subtotal: pricing.packagePrice,
         addons_total: pricing.addonsTotal,
         discount_total: pricing.discountTotal,
@@ -206,6 +252,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Could not create order. Please try again." }, { status: 500 });
     }
 
+    const receiptNumber = createdOrder.order_code.replace(/^FM-/, "RCP-");
+    await admin.from("orders").update({ receipt_number: receiptNumber }).eq("id", createdOrder.id);
+
+    if (appliedCouponId) {
+      const { data: currCoupon } = await admin
+        .from("coupons")
+        .select("used_count")
+        .eq("id", appliedCouponId)
+        .single();
+      if (currCoupon) {
+        await admin
+          .from("coupons")
+          .update({ used_count: (currCoupon.used_count ?? 0) + 1 })
+          .eq("id", appliedCouponId);
+      }
+    }
+
     // 4. Insert order_features snapshot
     const chargedSet = new Set(pricing.chargedFeatureIds);
     const includedSet = new Set(packageFeatureIds);
@@ -224,7 +287,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 5. Insert order_payments record
+    // 5. Insert order_payments record & attempt automated SMS TrxID verification immediately
     if (!input.payLater && selectedMethod) {
       await admin.from("order_payments").insert({
         order_id: createdOrder.id,
@@ -234,6 +297,14 @@ export async function POST(request: Request) {
         amount: input.paidAmount || pricing.advanceAmount,
         screenshot_path: input.paymentScreenshotPath || null,
       });
+
+      if (input.trxid && input.trxid.trim().length >= 4) {
+        await tryVerifyOrderPaymentFromSms(admin, {
+          orderId: createdOrder.id,
+          trxid: input.trxid,
+          expectedAmount: input.paidAmount || pricing.advanceAmount,
+        });
+      }
     }
 
     // 6. Link/move uploaded customizer draft files into order_uploads

@@ -13,6 +13,13 @@ const packageSchema = z.object({
   description_en: z.string().trim().max(500).default(""),
   price: z.number().int().min(0),
   delivery_days: z.number().int().min(1),
+  includes_domain: z.boolean().default(false),
+  domain_addon_price: z.number().int().min(0).default(1000),
+  after_service_months: z.number().int().min(0).default(0),
+  included_feature_limit: z.number().int().min(0).default(20),
+  custom_feature_limit: z.number().int().min(0).default(0),
+  extra_feature_price: z.number().int().min(0).default(300),
+  custom_feature_price: z.number().int().min(0).default(500),
   is_highlighted: z.boolean().default(false),
   is_active: z.boolean().default(true),
   sort_order: z.number().int().default(0),
@@ -26,7 +33,10 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const parsed = packageSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid package" }, { status: 400 });
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message ?? "Invalid package" },
+      { status: 400 }
+    );
   }
 
   const supabase = createSupabaseAdminClient();

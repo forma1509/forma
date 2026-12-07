@@ -3,12 +3,20 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Globe, ArrowRight, Sparkles } from "lucide-react";
+import { Menu, X, Globe, ArrowRight, Sparkles, User } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import type { PublicSiteSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
+export function SiteHeader({
+  settings,
+  clientName = null,
+  isSignedIn = false,
+}: {
+  settings: PublicSiteSettings;
+  clientName?: string | null;
+  isSignedIn?: boolean;
+}) {
   const { locale, dict, setLocale } = useLanguage();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -107,6 +115,20 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
           </div>
 
           <Link
+            href={isSignedIn ? "/account" : "/login"}
+            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#121829]/15 bg-white px-3.5 py-1.5 text-xs font-bold text-[#121829] hover:bg-[#F5F3F0] transition-colors"
+          >
+            <User className="h-3.5 w-3.5 text-[#E8590C]" aria-hidden="true" />
+            <span className="max-w-[100px] truncate">
+              {isSignedIn
+                ? clientName || (locale === "bn" ? "প্রোফাইল" : "Profile")
+                : locale === "bn"
+                  ? "লগইন"
+                  : "Login"}
+            </span>
+          </Link>
+
+          <Link
             href="/templates"
             className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#E8590C] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#cf4e08] transition-all active:scale-[0.98] shadow-xs"
           >
@@ -138,6 +160,20 @@ export function SiteHeader({ settings }: { settings: PublicSiteSettings }) {
               {item.label}
             </Link>
           ))}
+          <Link
+            href={isSignedIn ? "/account" : "/login"}
+            onClick={() => setMobileOpen(false)}
+            className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-base font-semibold text-[#121829] hover:bg-[#F5F3F0]"
+          >
+            <User className="h-4 w-4 text-[#E8590C]" aria-hidden="true" />
+            <span>
+              {isSignedIn
+                ? clientName || (locale === "bn" ? "আমার প্রোফাইল" : "My Profile")
+                : locale === "bn"
+                  ? "ক্লায়েন্ট লগইন / প্রোফাইল"
+                  : "Client Login / Sign Up"}
+            </span>
+          </Link>
           <Link
             href="/templates"
             onClick={() => setMobileOpen(false)}

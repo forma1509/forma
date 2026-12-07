@@ -28,8 +28,15 @@ export function PackagesAdminView({
         name_en: "",
         description_bn: "",
         description_en: "",
-        price: 2999,
-        delivery_days: 5,
+        price: 3999,
+        delivery_days: 4,
+        includes_domain: false,
+        domain_addon_price: 1000,
+        after_service_months: 0,
+        included_feature_limit: 20,
+        custom_feature_limit: 0,
+        extra_feature_price: 300,
+        custom_feature_price: 500,
         is_highlighted: false,
         is_active: true,
         sort_order: packages.length + 1,
@@ -73,8 +80,10 @@ export function PackagesAdminView({
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Packages</h1>
-          <p className="text-sm text-[#5A6175]">Configure package prices, delivery days, and included features.</p>
+          <h1 className="text-2xl font-extrabold text-[#121829]">Packages &amp; Feature Quotas</h1>
+          <p className="text-sm text-[#5A6175]">
+            Configure package prices, domain inclusion, after-sales service months, feature quotas, and overage fees.
+          </p>
         </div>
         <Button variant="primary" onClick={() => openEditor()}>
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -84,16 +93,25 @@ export function PackagesAdminView({
 
       <div className="grid gap-4 md:grid-cols-3">
         {packages.map((p) => (
-          <Card key={p.id} className="space-y-3">
+          <Card key={p.id} className="space-y-2.5">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-extrabold text-[#121829]">{p.name_en}</h2>
               {p.is_highlighted ? <Badge variant="orange">Highlighted</Badge> : null}
             </div>
             <p className="text-xs text-[#5A6175]">{p.name_bn}</p>
-            <p className="text-xl font-extrabold text-[#121829]">৳{p.price}</p>
-            <p className="text-xs text-[#5A6175]">
-              {p.delivery_days} days · {p.featureIds.length} included features
-            </p>
+            <p className="text-xl font-extrabold font-mono text-[#121829]">৳{p.price}</p>
+            <div className="text-xs text-[#5A6175] space-y-0.5">
+              <p>
+                {p.includes_domain ? "Domain Included" : `Domain +৳${p.domain_addon_price}`} ·{" "}
+                {p.after_service_months}m Service
+              </p>
+              <p>
+                Quota: {p.included_feature_limit} catalog + {p.custom_feature_limit} custom
+              </p>
+              <p>
+                Overage: +৳{p.extra_feature_price} catalog / +৳{p.custom_feature_price} custom
+              </p>
+            </div>
             <Button variant="outline" size="sm" onClick={() => openEditor(p)}>
               Edit package
             </Button>
@@ -110,18 +128,20 @@ export function PackagesAdminView({
               onChange={(e) => setEditing({ ...editing, slug: e.target.value })}
               required
             />
-            <Input
-              label="Name (Bangla)"
-              value={editing.name_bn}
-              onChange={(e) => setEditing({ ...editing, name_bn: e.target.value })}
-              required
-            />
-            <Input
-              label="Name (English)"
-              value={editing.name_en}
-              onChange={(e) => setEditing({ ...editing, name_en: e.target.value })}
-              required
-            />
+            <div className="grid grid-cols-2 gap-3">
+              <Input
+                label="Name (Bangla)"
+                value={editing.name_bn}
+                onChange={(e) => setEditing({ ...editing, name_bn: e.target.value })}
+                required
+              />
+              <Input
+                label="Name (English)"
+                value={editing.name_en}
+                onChange={(e) => setEditing({ ...editing, name_en: e.target.value })}
+                required
+              />
+            </div>
             <div className="grid grid-cols-3 gap-2">
               <Input
                 label="Price (৳)"
@@ -136,20 +156,69 @@ export function PackagesAdminView({
                 onChange={(e) => setEditing({ ...editing, delivery_days: Number(e.target.value) || 1 })}
               />
               <Input
-                label="Sort"
+                label="Service (Months)"
                 type="number"
-                value={editing.sort_order}
-                onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) || 0 })}
+                value={editing.after_service_months}
+                onChange={(e) =>
+                  setEditing({ ...editing, after_service_months: Number(e.target.value) || 0 })
+                }
               />
             </div>
+            <div className="grid grid-cols-2 gap-3">
+              <Input
+                label="Catalog Feature Quota"
+                type="number"
+                value={editing.included_feature_limit}
+                onChange={(e) =>
+                  setEditing({ ...editing, included_feature_limit: Number(e.target.value) || 0 })
+                }
+              />
+              <Input
+                label="Custom Feature Quota"
+                type="number"
+                value={editing.custom_feature_limit}
+                onChange={(e) =>
+                  setEditing({ ...editing, custom_feature_limit: Number(e.target.value) || 0 })
+                }
+              />
+              <Input
+                label="Extra Feature Charge (৳)"
+                type="number"
+                value={editing.extra_feature_price}
+                onChange={(e) =>
+                  setEditing({ ...editing, extra_feature_price: Number(e.target.value) || 0 })
+                }
+              />
+              <Input
+                label="Extra Custom Charge (৳)"
+                type="number"
+                value={editing.custom_feature_price}
+                onChange={(e) =>
+                  setEditing({ ...editing, custom_feature_price: Number(e.target.value) || 0 })
+                }
+              />
+            </div>
+            <Input
+              label="Domain Add-on Price if excluded (৳)"
+              type="number"
+              value={editing.domain_addon_price}
+              onChange={(e) =>
+                setEditing({ ...editing, domain_addon_price: Number(e.target.value) || 0 })
+              }
+            />
+            <Toggle
+              label="Domain Included Free"
+              checked={editing.includes_domain}
+              onChange={(v) => setEditing({ ...editing, includes_domain: v })}
+            />
             <Toggle
               label="Highlighted (Popular)"
               checked={editing.is_highlighted}
               onChange={(v) => setEditing({ ...editing, is_highlighted: v })}
             />
             <div className="space-y-1.5 pt-2">
-              <p className="text-xs font-bold text-[#5A6175]">Included Features</p>
-              <div className="max-h-48 overflow-y-auto space-y-1 border border-[#e5e2db] rounded-xl p-2">
+              <p className="text-xs font-bold text-[#5A6175]">Default Pre-Selected Features</p>
+              <div className="max-h-36 overflow-y-auto space-y-1 border border-[#e5e2db] rounded-xl p-2">
                 {features.map((f) => (
                   <label key={f.id} className="flex items-center gap-2 text-xs py-1 cursor-pointer">
                     <input

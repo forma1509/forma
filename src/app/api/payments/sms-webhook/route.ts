@@ -1,0 +1,76 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { requireAdminApi } from "@/lib/adminAuth";
+import { ingestAndMatchSms } from "@/lib/smsParser";
+
+const smsPayloadSchema = z.object({
+  message: z.string().trim().min(6).max(1200).optional(),
+  messages: z.array(z.string().trim().min(6).max(1200)).max(25).optional(),
+  receivedAt: z.string().optional(),
+});
+
+export async function POST(request: Request) {
+  const adminClient = createSupabaseAdminClient();
+
+  // Check authentication: either valid Admin session OR matching x-forma-webhook-secret header
+  let authorized = false;
+  const authSession = await requireAdminApi();
+  if (!("error" in authSession)) {
+    authorized = true;
+  } else {
+    const providedSecret = request.headers.get("x-forma-webhook-secret")?.trim() ?? "";
+    const { data: settingRow } = await adminClient
+      .from("settings")
+      .select("value")
+      .eq("key", "payment_sms_webhook_secret")
+      .maybeSingle();
+
+    const configuredSecret =
+      (typeof settingRow?.value === "string" && settingRow.value.trim()) ||
+      process.env.PAYMENT_SMS_WEBHOOK_SECRET ||
+      "forma-sms-verify-2026";
+
+    if (providedSecret && providedSecret === configuredSecret) {
+      authorized = true;
+    }
+  }
+
+  if (!authorized) {
+    return NextResponse.json({ error: "Unauthorized webhook request" }, { status: 401 });
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  const parsed = smsPayloadSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Provide message or messages array." }, { status: 400 });
+  }
+
+  const rawList = [
+    ...(parsed.data.message ? [parsed.data.message] : []),
+    ...(parsed.data.messages ?? []),
+  ];
+
+  if (rawList.length === 0) {
+    return NextResponse.json({ error: "No SMS message provided." }, { status: 400 });
+  }
+
+  const results = [];
+  for (const msg of rawList) {
+    const outcome = await ingestAndMatchSms(adminClient, msg, parsed.data.receivedAt);
+    results.push(outcome);
+  }
+
+  return NextResponse.json({
+    ok: true,
+    processed: results.length,
+    matchedCount: results.filter((r) => r.status === "matched").length,
+    results,
+  });
+}

@@ -93,6 +93,12 @@ export const en: Dictionary = {
       kids: "Kids & Baby",
       grocery: "Grocery & Daily Needs",
       gifts: "Gift & Handicraft",
+      footwear: "Footwear & Bags",
+      homedecor: "Home Decor & Furniture",
+      watches: "Watches & Eyewear",
+      books: "Books & Stationery",
+      pharmacy: "Pharmacy & Wellness",
+      custom: "Custom Business",
     },
     detail: {
       backToGallery: "Back to templates",

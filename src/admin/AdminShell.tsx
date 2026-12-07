@@ -15,6 +15,8 @@ import {
   Settings,
   ShoppingCart,
   Star,
+  Tag,
+  UserCheck,
   Users,
 } from "lucide-react";
 import type { AdminUser } from "@/lib/adminAuth";
@@ -45,7 +47,9 @@ export function AdminShell({
     { href: "/admin/templates", label: "Templates", icon: Layers, ownerOnly: false },
     { href: "/admin/features", label: "Features", icon: Box, ownerOnly: false },
     { href: "/admin/packages", label: "Packages", icon: Package, ownerOnly: false },
-    { href: "/admin/payments", label: "Payments", icon: CreditCard, ownerOnly: true },
+    { href: "/admin/coupons", label: "Coupons", icon: Tag, ownerOnly: false },
+    { href: "/admin/payments", label: "Payments & SMS", icon: CreditCard, ownerOnly: true },
+    { href: "/admin/clients", label: "Clients", icon: UserCheck, ownerOnly: false },
     { href: "/admin/reviews", label: "Reviews", icon: Star, ownerOnly: false },
     { href: "/admin/settings", label: "Settings", icon: Settings, ownerOnly: true },
     { href: "/admin/users", label: "Admin users", icon: Users, ownerOnly: true },

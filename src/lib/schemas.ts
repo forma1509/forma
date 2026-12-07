@@ -30,12 +30,19 @@ export const contactInquirySchema = z.object({
   message: z.string().trim().min(5).max(1500),
 });
 
+export const customFeatureItemSchema = z.object({
+  title: z.string().trim().min(2).max(120),
+  description: z.string().trim().max(300).optional().default(""),
+});
+
 export const createOrderSchema = z.object({
   idempotencyKey: z.string().trim().min(8).max(80),
   draftToken: z.string().trim().max(80).optional().default(""),
   templateSlug: z.string().trim().min(1).max(80),
   packageSlug: z.string().trim().min(1).max(80),
   featureSlugs: z.array(z.string().trim().min(1)).default([]),
+  customFeatures: z.array(customFeatureItemSchema).max(20).optional().default([]),
+  couponCode: z.string().trim().max(40).optional().default(""),
   config: z.record(z.string(), z.unknown()).default({}),
   customerName: z.string().trim().min(2, "আপনার নাম দিন").max(120),
   phone: bdPhoneSchema,
