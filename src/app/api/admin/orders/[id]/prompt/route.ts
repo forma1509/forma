@@ -72,16 +72,28 @@ export async function POST(
     return NextResponse.json({ prompt: inserted });
   }
 
-  // Regenerate from latest master template + template/feature snippets
+  // Regenerate A-to-Z build prompt from complete client selections, custom features, package, domain, coupon & payment
   const [
     { data: order },
     { data: orderFeatures },
     { data: uploads },
+    { data: paymentRow },
     { data: masterSetting },
   ] = await Promise.all([
-    supabase.from("orders").select("*, templates(name_en, prompt_snippet)").eq("id", id).single(),
+    supabase
+      .from("orders")
+      .select("*, templates(name_en, prompt_snippet), packages(name_en, price, includes_domain, after_service_months)")
+      .eq("id", id)
+      .single(),
     supabase.from("order_features").select("features(name_en, slug, prompt_snippet)").eq("order_id", id),
     supabase.from("order_uploads").select("kind, file_name, storage_path").eq("order_id", id),
+    supabase
+      .from("order_payments")
+      .select("trxid, sender_number, payment_methods(name)")
+      .eq("order_id", id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
     supabase.from("settings").select("value").eq("key", "master_build_prompt").maybeSingle(),
   ]);
 
@@ -90,11 +102,22 @@ export async function POST(
   }
 
   const templateObj = Array.isArray(order.templates) ? order.templates[0] : order.templates;
+  const packageObj = Array.isArray(order.packages) ? order.packages[0] : order.packages;
+  const pmObj = paymentRow?.payment_methods
+    ? Array.isArray(paymentRow.payment_methods)
+      ? paymentRow.payment_methods[0]
+      : paymentRow.payment_methods
+    : null;
+
   const featureList = (orderFeatures ?? [])
     .map((of: { features: { name_en: string; slug: string; prompt_snippet: string } | Array<{ name_en: string; slug: string; prompt_snippet: string }> | null }) =>
       Array.isArray(of.features) ? of.features[0] : of.features
     )
     .filter((f): f is { name_en: string; slug: string; prompt_snippet: string } => Boolean(f));
+
+  const customFeatures = Array.isArray(order.custom_features)
+    ? (order.custom_features as Array<{ title: string; description?: string }>)
+    : [];
 
   const masterText =
     typeof masterSetting?.value === "string" ? masterSetting.value : null;
@@ -102,18 +125,34 @@ export async function POST(
   const content = buildOrderPrompt({
     masterTemplate: masterText,
     orderCode: order.order_code,
+    receiptNumber: order.receipt_number,
     customerName: order.customer_name,
     phone: order.phone,
     whatsapp: order.whatsapp,
     email: order.email,
     district: order.district,
+    preferredContactTime: order.preferred_contact_time,
     businessName: order.business_name,
     businessType: order.business_type,
     templateName: templateObj?.name_en ?? "Custom Template",
     templateSnippet: templateObj?.prompt_snippet ?? "",
+    packageName: packageObj?.name_en ?? "Package",
+    packagePrice: packageObj?.price ?? order.subtotal,
+    afterServiceMonths: packageObj?.after_service_months ?? 0,
+    includesDomain: packageObj?.includes_domain ?? false,
+    domainFee: order.domain_fee ?? 0,
+    couponCode: order.coupon_code ?? null,
+    discountTotal: order.discount_total ?? 0,
+    totalAmount: order.total,
+    advanceAmount: order.advance_amount,
+    paymentStatus: order.payment_status,
+    paymentMethodName: (pmObj as { name?: string } | null)?.name ?? null,
+    trxid: paymentRow?.trxid ?? null,
+    senderNumber: paymentRow?.sender_number ?? null,
     config: (order.config ?? {}) as Partial<CustomizerState>,
     features: featureList,
-    paymentMethodsForSite: ["Cash on Delivery", "bKash/Nagad manual TrxID"],
+    customFeatures,
+    paymentMethodsForSite: ["Cash on Delivery", "bKash / Nagad TrxID + Auto Verification"],
     domainChoice: order.domain_choice,
     domainName: order.domain_name,
     domainSuggestions: order.domain_suggestions ?? [],

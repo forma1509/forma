@@ -6,20 +6,28 @@ import { ingestAndMatchSms } from "@/lib/smsParser";
 
 const smsPayloadSchema = z.object({
   message: z.string().trim().min(6).max(1200).optional(),
+  text: z.string().trim().min(6).max(1200).optional(),
+  body: z.string().trim().min(6).max(1200).optional(),
+  msg: z.string().trim().min(6).max(1200).optional(),
+  sms: z.string().trim().min(6).max(1200).optional(),
   messages: z.array(z.string().trim().min(6).max(1200)).max(25).optional(),
   receivedAt: z.string().optional(),
 });
 
 export async function POST(request: Request) {
   const adminClient = createSupabaseAdminClient();
+  const reqUrl = new URL(request.url);
 
-  // Check authentication: either valid Admin session OR matching x-forma-webhook-secret header
+  // Check authentication: valid Admin session OR x-forma-webhook-secret header OR ?secret=... query param
   let authorized = false;
   const authSession = await requireAdminApi();
   if (!("error" in authSession)) {
     authorized = true;
   } else {
-    const providedSecret = request.headers.get("x-forma-webhook-secret")?.trim() ?? "";
+    const providedSecret =
+      request.headers.get("x-forma-webhook-secret")?.trim() ||
+      reqUrl.searchParams.get("secret")?.trim() ||
+      "";
     const { data: settingRow } = await adminClient
       .from("settings")
       .select("value")
@@ -40,22 +48,32 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized webhook request" }, { status: 401 });
   }
 
-  let body: unknown;
+  let body: unknown = null;
+  const contentType = request.headers.get("content-type") ?? "";
   try {
-    body = await request.json();
+    if (contentType.includes("application/x-www-form-urlencoded")) {
+      const fd = await request.formData();
+      body = Object.fromEntries(fd.entries());
+    } else {
+      body = await request.json();
+    }
   } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid webhook payload" }, { status: 400 });
   }
 
   const parsed = smsPayloadSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Provide message or messages array." }, { status: 400 });
+    return NextResponse.json({ error: "Provide message/text or messages array." }, { status: 400 });
   }
 
-  const rawList = [
-    ...(parsed.data.message ? [parsed.data.message] : []),
-    ...(parsed.data.messages ?? []),
-  ];
+  const single =
+    parsed.data.message ||
+    parsed.data.text ||
+    parsed.data.body ||
+    parsed.data.msg ||
+    parsed.data.sms;
+
+  const rawList = [...(single ? [single] : []), ...(parsed.data.messages ?? [])];
 
   if (rawList.length === 0) {
     return NextResponse.json({ error: "No SMS message provided." }, { status: 400 });

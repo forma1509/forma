@@ -123,18 +123,18 @@ export function TemplatePreview({
         </div>
 
         {/* Full-bleed Photo Hero or Tech Spotlight */}
-        <div className="relative h-28 sm:h-32 overflow-hidden" style={{ backgroundColor: primary }}>
+        <div className="relative h-32 sm:h-36 overflow-hidden" style={{ backgroundColor: primary }}>
           {resolvedHeroImg ? (
             <>
               <img
                 src={resolvedHeroImg}
                 alt={shopName}
-                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
               <div
                 className="absolute inset-0"
                 style={{
-                  background: `linear-gradient(95deg, ${primary}eb 0%, ${primary}b8 52%, transparent 100%)`,
+                  background: `linear-gradient(95deg, ${primary}f2 0%, ${primary}cc 52%, ${primary}33 100%)`,
                 }}
               />
             </>
@@ -142,7 +142,7 @@ export function TemplatePreview({
             <div
               className="absolute inset-0"
               style={{
-                background: `radial-gradient(circle at 80% 35%, ${accent}45 0%, ${primary} 70%)`,
+                background: `radial-gradient(circle at 80% 35%, ${accent}55 0%, ${primary} 72%)`,
               }}
             />
           )}
@@ -150,21 +150,29 @@ export function TemplatePreview({
           <div className="relative z-10 h-full px-3.5 py-2.5 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
               <span
-                className="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white"
+                className="inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white shadow-2xs"
                 style={{ backgroundColor: accent }}
               >
                 {products[0]?.tagEn && (locale === "bn" ? products[0]?.tagBn : products[0]?.tagEn)}
               </span>
-              <span className="rounded-full bg-black/40 backdrop-blur-xs px-2 py-0.5 text-[9px] font-semibold text-white/90">
-                bKash & COD
+              <span className="rounded-full bg-black/45 backdrop-blur-xs px-2 py-0.5 text-[9px] font-semibold text-white/95">
+                bKash &amp; COD
               </span>
             </div>
 
-            <div className="max-w-[78%] space-y-1">
-              <p className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-1">
-                {heroTitle}
-              </p>
-              <p className="text-[10px] text-white/80 line-clamp-1">{tagline}</p>
+            <div className="flex items-end justify-between gap-2">
+              <div className="max-w-[72%] space-y-0.5">
+                <p className="text-xs sm:text-sm font-extrabold text-white leading-tight line-clamp-1">
+                  {heroTitle}
+                </p>
+                <p className="text-[10px] text-white/85 line-clamp-1">{tagline}</p>
+              </div>
+              <span
+                className="shrink-0 rounded-lg px-2 py-1 text-[9px] font-bold text-white shadow-xs"
+                style={{ backgroundColor: accent }}
+              >
+                {locale === "bn" ? "দেখুন →" : "Shop →"}
+              </span>
             </div>
           </div>
         </div>

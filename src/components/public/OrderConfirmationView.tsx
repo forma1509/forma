@@ -57,7 +57,7 @@ export function OrderConfirmationView({
       : `Hello Forma team, I placed a website order. Order code: ${order.orderCode} (${order.businessName})`
   );
 
-  const checkAutoVerification = async () => {
+  const checkAutoVerification = React.useCallback(async () => {
     setCheckingSms(true);
     try {
       const res = await fetch("/api/orders/verify-payment", {
@@ -70,7 +70,21 @@ export function OrderConfirmationView({
     } finally {
       setCheckingSms(false);
     }
-  };
+  }, [order.orderCode, order.trackToken]);
+
+  React.useEffect(() => {
+    if (paymentStatus !== "submitted" || !order.trxid) return;
+    let checks = 0;
+    const interval = window.setInterval(() => {
+      checks += 1;
+      if (checks > 24) {
+        window.clearInterval(interval);
+        return;
+      }
+      checkAutoVerification();
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, [paymentStatus, order.trxid, checkAutoVerification]);
 
   return (
     <section className="mx-auto max-w-3xl px-4 sm:px-6 py-10 space-y-6">

@@ -123,9 +123,9 @@ export function HomeView({
     <>
       {/* 1. Compact Architectural Split Hero with Live Shop Name Tester */}
       <section className="relative overflow-hidden border-b border-[#121829]/10 forma-grid-bg">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-5 pb-8 sm:pt-8 sm:pb-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-4 pb-7 sm:pt-6 sm:pb-9">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5 min-w-0 space-y-4 animate-forma-enter">
+            <div className="lg:col-span-5 min-w-0 space-y-3.5 animate-forma-enter">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#121829] px-3 py-1 text-[11px] font-bold text-white">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF7A33]" aria-hidden="true" />
                 <span>{dict.hero.badge}</span>

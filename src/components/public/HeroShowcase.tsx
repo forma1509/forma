@@ -41,7 +41,7 @@ export function HeroShowcase({
   onSelectColor: (idx: number) => void;
 }) {
   const [frameMode, setFrameMode] = React.useState<"browser" | "phone">("browser");
-  const featured = React.useMemo(() => templates.slice(0, 6), [templates]);
+  const featured = React.useMemo(() => templates.slice(0, 14), [templates]);
   const activeTemplate = featured[activeIndex] ?? templates[0];
   const activeColor = HERO_COLOR_OPTIONS[colorIndex] ?? HERO_COLOR_OPTIONS[0];
 
@@ -59,116 +59,135 @@ export function HeroShowcase({
   const customizeHref = `/customize/${activeTemplate.slug}?${customizeParams.toString()}`;
 
   return (
-    <div className="relative min-w-0 space-y-2.5 animate-forma-enter">
-      {/* Compact Wrapping Category Switcher + Viewport + Swatches (zero ugly scrollbar) */}
-      <div className="rounded-2xl bg-white border border-[#121829]/12 p-2 shadow-xs space-y-2 min-w-0">
-        <div className="flex flex-wrap items-center gap-1">
-          {featured.map((tpl, idx) => (
-            <button
-              key={tpl.id}
-              type="button"
-              onClick={() => onSelectIndex(idx)}
-              className={cn(
-                "min-h-[32px] rounded-lg px-2.5 text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer",
-                idx === activeIndex
-                  ? "bg-[#121829] text-white shadow-2xs"
-                  : "text-[#5A6175] hover:bg-[#F5F3F0] hover:text-[#121829]"
-              )}
-            >
-              {shopTypeLabels[tpl.shop_type] ?? tpl.name_en}
-            </button>
-          ))}
-        </div>
+    <div className="relative min-w-0 animate-forma-enter">
+      {/* Subtle Architectural Glow */}
+      <div
+        className="pointer-events-none absolute -inset-3 rounded-[28px] opacity-40 blur-2xl"
+        style={{
+          background: `radial-gradient(circle at 70% 25%, ${activeColor.accent}30 0%, #12182914 70%)`,
+        }}
+        aria-hidden="true"
+      />
 
-        <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#f0ede6]">
-          <div className="flex items-center gap-1.5" role="group" aria-label="Theme color">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#5A6175] mr-0.5">
-              {locale === "bn" ? "রঙ" : "Palette"}
-            </span>
-            {HERO_COLOR_OPTIONS.map((c, idx) => (
+      <div className="relative space-y-2">
+        {/* Compact Sleek Studio Control Bar (Single Tight Header Above Frame) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#121829] px-2.5 py-2 text-white shadow-md border border-white/10">
+          <div className="flex items-center gap-1 min-w-0">
+            {featured.slice(0, 3).map((tpl, idx) => (
               <button
-                key={c.name}
+                key={tpl.id}
                 type="button"
-                onClick={() => onSelectColor(idx)}
-                aria-label={c.name}
+                onClick={() => onSelectIndex(idx)}
                 className={cn(
-                  "h-5 w-5 rounded-full border-2 transition-transform cursor-pointer",
-                  idx === colorIndex
-                    ? "scale-110 border-[#121829] ring-2 ring-[#E8590C]/30"
-                    : "border-white hover:scale-105"
+                  "min-h-[30px] rounded-lg px-2.5 text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer",
+                  idx === activeIndex
+                    ? "bg-[#E8590C] text-white"
+                    : "text-white/75 hover:bg-white/10 hover:text-white"
                 )}
-                style={{ backgroundColor: c.accent }}
-              />
+              >
+                {(shopTypeLabels[tpl.shop_type] ?? tpl.name_en).split("&")[0].trim()}
+              </button>
             ))}
+
+            <select
+              aria-label="More business categories"
+              value={String(activeIndex)}
+              onChange={(e) => onSelectIndex(Number(e.target.value) || 0)}
+              className="min-h-[30px] rounded-lg bg-white/10 border border-white/15 px-2 text-[11px] font-bold text-white cursor-pointer focus:outline-none"
+            >
+              {featured.map((tpl, idx) => (
+                <option key={tpl.id} value={idx} className="bg-[#121829] text-white">
+                  {shopTypeLabels[tpl.shop_type] ?? tpl.name_en}
+                </option>
+              ))}
+            </select>
           </div>
 
-          <div className="inline-flex items-center rounded-lg bg-[#F5F3F0] p-0.5 border border-[#e5e2db]">
-            <button
-              type="button"
-              onClick={() => setFrameMode("browser")}
-              aria-label="Desktop preview"
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold cursor-pointer transition-colors",
-                frameMode === "browser" ? "bg-white text-[#121829] shadow-2xs" : "text-[#5A6175]"
-              )}
-            >
-              <Monitor className="h-3 w-3" aria-hidden="true" />
-              <span>Desktop</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setFrameMode("phone")}
-              aria-label="Mobile preview"
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold cursor-pointer transition-colors",
-                frameMode === "phone" ? "bg-white text-[#121829] shadow-2xs" : "text-[#5A6175]"
-              )}
-            >
-              <Smartphone className="h-3 w-3" aria-hidden="true" />
-              <span>Mobile</span>
-            </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1" role="group" aria-label="Theme color">
+              {HERO_COLOR_OPTIONS.map((c, idx) => (
+                <button
+                  key={c.name}
+                  type="button"
+                  onClick={() => onSelectColor(idx)}
+                  aria-label={c.name}
+                  className={cn(
+                    "h-4.5 w-4.5 rounded-full border transition-transform cursor-pointer",
+                    idx === colorIndex
+                      ? "scale-115 border-white ring-2 ring-[#FF7A33]"
+                      : "border-white/40 hover:scale-105"
+                  )}
+                  style={{ backgroundColor: c.accent }}
+                />
+              ))}
+            </div>
+
+            <div className="inline-flex items-center rounded-lg bg-white/10 p-0.5">
+              <button
+                type="button"
+                onClick={() => setFrameMode("browser")}
+                aria-label="Desktop preview"
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold cursor-pointer transition-colors",
+                  frameMode === "browser" ? "bg-white text-[#121829]" : "text-white/75"
+                )}
+              >
+                <Monitor className="h-3 w-3" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setFrameMode("phone")}
+                aria-label="Mobile preview"
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-bold cursor-pointer transition-colors",
+                  frameMode === "phone" ? "bg-white text-[#121829]" : "text-white/75"
+                )}
+              >
+                <Smartphone className="h-3 w-3" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
+
+        {/* Live Storefront Preview Frame */}
+        <DeviceFrame
+          mode={frameMode}
+          urlLabel={`${urlSlug}.com.bd`}
+          className="shadow-[0_24px_56px_-18px_rgba(18,24,41,0.28)] border-[#121829]/15"
+        >
+          <div className="p-2 bg-[#f5f3f0]">
+            <TemplatePreview
+              template={activeTemplate}
+              locale={locale}
+              mode="thumbnail"
+              config={{
+                shopName: trimmedShop || undefined,
+                primaryColor: activeColor.primary,
+                accentColor: activeColor.accent,
+              }}
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-2 bg-white px-3.5 py-2 border-t border-[#e5e2db] min-w-0">
+            <div className="min-w-0">
+              <p className="text-xs sm:text-sm font-extrabold text-[#121829] truncate">
+                {trimmedShop || (locale === "bn" ? activeTemplate.name_bn : activeTemplate.name_en)}
+              </p>
+              <p className="text-[11px] text-[#5A6175] font-mono">
+                {startingFromLabel}{" "}
+                <PriceTag amount={activeTemplate.base_price} locale={locale} size="sm" />
+              </p>
+            </div>
+            <Link
+              href={customizeHref}
+              className="min-h-[38px] shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#E8590C] px-3.5 text-xs font-bold text-white hover:bg-[#cf4e08] transition-all active:scale-[0.98]"
+            >
+              <span>{customizeLabel}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </DeviceFrame>
       </div>
-
-      {/* Live Storefront Frame (zero overlapping badges!) */}
-      <DeviceFrame
-        mode={frameMode}
-        urlLabel={`${urlSlug}.com.bd`}
-        className="transition-all duration-300"
-      >
-        <div className="p-2 bg-[#faf9f6]">
-          <TemplatePreview
-            template={activeTemplate}
-            locale={locale}
-            mode="thumbnail"
-            config={{
-              shopName: trimmedShop || undefined,
-              primaryColor: activeColor.primary,
-              accentColor: activeColor.accent,
-            }}
-          />
-        </div>
-
-        <div className="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 border-t border-[#e5e2db] min-w-0">
-          <div className="min-w-0">
-            <p className="text-xs sm:text-sm font-extrabold text-[#121829] truncate">
-              {trimmedShop || (locale === "bn" ? activeTemplate.name_bn : activeTemplate.name_en)}
-            </p>
-            <p className="text-[11px] text-[#5A6175] font-mono">
-              {startingFromLabel}{" "}
-              <PriceTag amount={activeTemplate.base_price} locale={locale} size="sm" />
-            </p>
-          </div>
-          <Link
-            href={customizeHref}
-            className="min-h-[40px] shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#E8590C] px-3.5 text-xs font-bold text-white hover:bg-[#cf4e08] transition-all active:scale-[0.98]"
-          >
-            <span>{customizeLabel}</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-      </DeviceFrame>
     </div>
   );
 }

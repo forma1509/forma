@@ -38,6 +38,10 @@ export interface OrderDetailData {
     domain_choice: string;
     domain_name: string | null;
     domain_suggestions: string[];
+    domain_fee?: number;
+    coupon_code?: string | null;
+    receipt_number?: string | null;
+    custom_features?: Array<{ title: string; description?: string }>;
     subtotal: number;
     addons_total: number;
     discount_total: number;
@@ -268,6 +272,9 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
               <span>Email</span>
             </a>
           ) : null}
+          <Button variant="dark" size="sm" onClick={() => setTab("prompt")}>
+            <span>A–Z Build Prompt</span>
+          </Button>
         </div>
       </div>
 
@@ -277,7 +284,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
           [
             { id: "overview", label: "Overview & Payment" },
             { id: "preview", label: "Live Design Preview" },
-            { id: "prompt", label: `AI Build Prompt (${prompts.length})` },
+            { id: "prompt", label: `A–Z Build Prompt (${prompts.length})` },
             { id: "delivery", label: "Delivery & Notes" },
           ] as const
         ).map((t) => (
@@ -335,11 +342,15 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#5A6175]">Pricing</dt>
+                  <dt className="text-xs text-[#5A6175]">Pricing &amp; Receipt</dt>
                   <dd className="font-bold">
                     Total {formatPrice(order.total, "en")} (Advance{" "}
                     {formatPrice(order.advance_amount, "en")})
+                    {order.coupon_code ? ` · Coupon ${order.coupon_code}` : ""}
                   </dd>
+                  {order.receipt_number ? (
+                    <dd className="text-xs font-mono text-[#E8590C]">{order.receipt_number}</dd>
+                  ) : null}
                 </div>
                 {order.utm_source || order.fbclid ? (
                   <div className="col-span-2">
@@ -362,6 +373,22 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
                   ))}
                 </div>
               </div>
+
+              {Array.isArray(order.custom_features) && order.custom_features.length > 0 ? (
+                <div className="pt-3 border-t border-[#e5e2db] space-y-2">
+                  <p className="text-xs font-bold text-[#5A6175]">
+                    Customer Custom Features ({order.custom_features.length})
+                  </p>
+                  <ul className="space-y-1 text-xs text-[#121829]">
+                    {order.custom_features.map((cf, i) => (
+                      <li key={`${cf.title}-${i}`} className="rounded-lg bg-[#faf9f6] border border-[#e5e2db] px-3 py-2">
+                        <strong>{cf.title}</strong>
+                        {cf.description ? <span className="text-[#5A6175]"> — {cf.description}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
               {order.customer_notes ? (
                 <div className="rounded-xl bg-[#F5F3F0] p-3 text-xs">
@@ -455,7 +482,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
                       </a>
                     ) : null}
 
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <Button
                         variant="primary"
                         size="sm"
@@ -468,6 +495,27 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
                       >
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Mark verified</span>
+                      </Button>
+                      <Button
+                        variant="dark"
+                        size="sm"
+                        onClick={async () => {
+                          const r = await fetch("/api/admin/payments/auto-verify", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ orderId: order.id }),
+                          });
+                          const d = (await r.json()) as { matchedCount?: number };
+                          if (d.matchedCount && d.matchedCount > 0) {
+                            setToast({ open: true, message: "Auto-verified from SMS log!", variant: "success" });
+                            router.refresh();
+                          } else {
+                            setToast({ open: true, message: "No matching SMS log found yet for this TrxID.", variant: "info" });
+                          }
+                        }}
+                      >
+                        <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Auto-Verify SMS</span>
                       </Button>
                       <Button
                         variant="outline"

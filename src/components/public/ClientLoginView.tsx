@@ -13,7 +13,7 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
   const { locale } = useLanguage();
   const router = useRouter();
 
-  const [authMethod, setAuthMethod] = React.useState<"phone" | "email">("phone");
+  const [authMethod, setAuthMethod] = React.useState<"phone" | "otp" | "email">("phone");
   const [isSignup, setIsSignup] = React.useState(false);
 
   const [fullName, setFullName] = React.useState("");
@@ -21,6 +21,8 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
   const [phone, setPhone] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
+  const [otpSent, setOtpSent] = React.useState(false);
+  const [otpCode, setOtpCode] = React.useState("");
 
   const [loading, setLoading] = React.useState(false);
   const [googleLoading, setGoogleLoading] = React.useState(false);
@@ -56,6 +58,42 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
     e.preventDefault();
     setErrorMsg("");
     setLoading(true);
+
+    if (authMethod === "otp") {
+      try {
+        const supabase = createSupabaseBrowserClient();
+        const cleanDigits = phone.replace(/[^\d]/g, "").replace(/^88/, "");
+        const formattedE164 = `+88${cleanDigits.startsWith("01") ? cleanDigits : `0${cleanDigits}`}`;
+        if (!otpSent) {
+          const { error } = await supabase.auth.signInWithOtp({ phone: formattedE164 });
+          if (error) {
+            setErrorMsg(error.message);
+            return;
+          }
+          setOtpSent(true);
+          return;
+        } else {
+          const { error } = await supabase.auth.verifyOtp({
+            phone: formattedE164,
+            token: otpCode.trim(),
+            type: "sms",
+          });
+          if (error) {
+            setErrorMsg(error.message);
+            return;
+          }
+          await fetch("/api/client/profile");
+          router.push(nextUrl);
+          router.refresh();
+          return;
+        }
+      } catch {
+        setErrorMsg("MessageBird / SMS OTP failed. Ensure MessageBird is enabled in Supabase Phone Auth.");
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
 
     const mode =
       authMethod === "phone"
@@ -200,7 +238,7 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
           </div>
 
           {/* Method Switcher Tabs */}
-          <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F5F3F0] p-1 border border-[#e5e2db]">
+          <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-[#F5F3F0] p-1 border border-[#e5e2db]">
             <button
               type="button"
               onClick={() => {
@@ -208,12 +246,27 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
                 setErrorMsg("");
               }}
               className={cn(
-                "min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors",
+                "min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg text-[11px] sm:text-xs font-bold cursor-pointer transition-colors",
                 authMethod === "phone" ? "bg-[#121829] text-white" : "text-[#5A6175]"
               )}
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{locale === "bn" ? "ফোন নম্বর" : "Phone number"}</span>
+              <span>Phone + PIN</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMethod("otp");
+                setOtpSent(false);
+                setErrorMsg("");
+              }}
+              className={cn(
+                "min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg text-[11px] sm:text-xs font-bold cursor-pointer transition-colors",
+                authMethod === "otp" ? "bg-[#121829] text-white" : "text-[#5A6175]"
+              )}
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>SMS OTP</span>
             </button>
             <button
               type="button"
@@ -222,17 +275,17 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
                 setErrorMsg("");
               }}
               className={cn(
-                "min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors",
+                "min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg text-[11px] sm:text-xs font-bold cursor-pointer transition-colors",
                 authMethod === "email" ? "bg-[#121829] text-white" : "text-[#5A6175]"
               )}
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{locale === "bn" ? "ইমেইল" : "Email"}</span>
+              <span>Email</span>
             </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {isSignup ? (
+            {isSignup && authMethod !== "otp" ? (
               <div className="grid gap-3 sm:grid-cols-2">
                 <Input
                   label={locale === "bn" ? "আপনার নাম *" : "Full name *"}
@@ -248,7 +301,30 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
               </div>
             ) : null}
 
-            {authMethod === "phone" ? (
+            {authMethod === "otp" ? (
+              <>
+                <Input
+                  label="Mobile Number (MessageBird SMS OTP) *"
+                  type="tel"
+                  inputMode="tel"
+                  placeholder="01XXXXXXXXX"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  disabled={otpSent}
+                  required
+                />
+                {otpSent ? (
+                  <Input
+                    label="6-Digit SMS OTP Code *"
+                    inputMode="numeric"
+                    placeholder="123456"
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value)}
+                    required
+                  />
+                ) : null}
+              </>
+            ) : authMethod === "phone" ? (
               <Input
                 label={locale === "bn" ? "মোবাইল নম্বর *" : "Phone number *"}
                 type="tel"
@@ -280,22 +356,24 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
               />
             ) : null}
 
-            <Input
-              label={
-                authMethod === "phone"
-                  ? locale === "bn"
-                    ? "৬-সংখ্যার পিন / পাসওয়ার্ড *"
-                    : "6+ character PIN / Password *"
-                  : locale === "bn"
-                    ? "পাসওয়ার্ড *"
-                    : "Password *"
-              }
-              type="password"
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            {authMethod !== "otp" ? (
+              <Input
+                label={
+                  authMethod === "phone"
+                    ? locale === "bn"
+                      ? "৬-সংখ্যার পিন / পাসওয়ার্ড *"
+                      : "6+ character PIN / Password *"
+                    : locale === "bn"
+                      ? "পাসওয়ার্ড *"
+                      : "Password *"
+                }
+                type="password"
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            ) : null}
 
             {errorMsg ? (
               <p className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-semibold text-red-700" role="alert">
@@ -309,13 +387,17 @@ export function ClientLoginView({ nextUrl = "/account" }: { nextUrl?: string }) 
                   ? locale === "bn"
                     ? "অপেক্ষা করুন..."
                     : "Please wait..."
-                  : isSignup
-                    ? locale === "bn"
-                      ? "প্রোফাইল তৈরি করুন"
-                      : "Create Client Profile"
-                    : locale === "bn"
-                      ? "লগইন করুন"
-                      : "Sign In"}
+                  : authMethod === "otp"
+                    ? otpSent
+                      ? "Verify SMS OTP & Sign In"
+                      : "Send SMS OTP"
+                    : isSignup
+                      ? locale === "bn"
+                        ? "প্রোফাইল তৈরি করুন"
+                        : "Create Client Profile"
+                      : locale === "bn"
+                        ? "লগইন করুন"
+                        : "Sign In"}
               </span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>

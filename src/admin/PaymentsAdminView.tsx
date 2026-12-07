@@ -34,6 +34,7 @@ export function PaymentsAdminView({
   const [saving, setSaving] = React.useState(false);
   const [smsText, setSmsText] = React.useState("");
   const [verifyingSms, setVerifyingSms] = React.useState(false);
+  const [sweeping, setSweeping] = React.useState(false);
   const [smsResult, setSmsResult] = React.useState("");
   const [toast, setToast] = React.useState({ open: false, message: "" });
 
@@ -197,7 +198,7 @@ export function PaymentsAdminView({
               </button>
             </div>
             <p className="text-white/75 break-all">
-              Header: x-forma-webhook-secret: {webhookSecret}
+              Header: x-forma-webhook-secret: {webhookSecret} (or ?secret={webhookSecret})
             </p>
           </div>
 
@@ -215,9 +216,35 @@ export function PaymentsAdminView({
                 <span>{smsResult}</span>
               </p>
             ) : null}
-            <Button type="submit" variant="primary" disabled={verifyingSms}>
-              {verifyingSms ? "Parsing & Matching..." : "Parse SMS & Auto-Verify Orders"}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              <Button type="submit" variant="primary" disabled={verifyingSms}>
+                {verifyingSms ? "Parsing & Matching..." : "Parse SMS & Auto-Verify"}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={sweeping}
+                onClick={async () => {
+                  setSweeping(true);
+                  try {
+                    const r = await fetch("/api/admin/payments/auto-verify", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({}),
+                    });
+                    const d = (await r.json()) as { checkedCount?: number; matchedCount?: number };
+                    setSmsResult(
+                      `Checked ${d.checkedCount ?? 0} pending order(s) — Matched ${d.matchedCount ?? 0}.`
+                    );
+                    router.refresh();
+                  } finally {
+                    setSweeping(false);
+                  }
+                }}
+              >
+                {sweeping ? "Checking..." : "Sweep All Pending Orders"}
+              </Button>
+            </div>
           </form>
         </Card>
 
