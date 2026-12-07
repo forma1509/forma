@@ -92,6 +92,20 @@ export interface PublicPageDoc {
   body_en: string;
 }
 
+export interface PublicPaymentMethod {
+  id: string;
+  slug: string;
+  name: string;
+  logo_url: string | null;
+  account_number: string;
+  account_type: string;
+  instructions_bn: string;
+  instructions_en: string;
+  require_trxid: boolean;
+  require_screenshot: boolean;
+  sort_order: number;
+}
+
 const DEFAULT_PAGES_LIST = [
   "home",
   "shop",
@@ -563,5 +577,69 @@ export async function getPublicPageBySlug(slug: string): Promise<PublicPageDoc |
     return data as PublicPageDoc;
   } catch {
     return FALLBACK_PAGES[slug] ?? null;
+  }
+}
+
+export const FALLBACK_PAYMENT_METHODS: PublicPaymentMethod[] = [
+  {
+    id: "pm-bkash",
+    slug: "bkash",
+    name: "bKash",
+    logo_url: null,
+    account_number: "01700-000000",
+    account_type: "Personal",
+    instructions_bn:
+      'বিকাশ অ্যাপ থেকে "Send Money" সিলেক্ট করে উপরের নম্বরে অগ্রিম টাকা পাঠান, এরপর আপনার নম্বর ও TrxID দিন।',
+    instructions_en:
+      "Open bKash app -> Send Money to the number above, then enter your sender number and TrxID.",
+    require_trxid: true,
+    require_screenshot: false,
+    sort_order: 1,
+  },
+  {
+    id: "pm-nagad",
+    slug: "nagad",
+    name: "Nagad",
+    logo_url: null,
+    account_number: "01700-000000",
+    account_type: "Personal",
+    instructions_bn:
+      'নগদ অ্যাপ থেকে "Send Money" করে নিচের ফর্মে আপনার নগদ নম্বর ও TrxID লিখুন।',
+    instructions_en:
+      "Send Money via Nagad app to the number above, then submit your sender number and TrxID.",
+    require_trxid: true,
+    require_screenshot: false,
+    sort_order: 2,
+  },
+  {
+    id: "pm-rocket",
+    slug: "rocket",
+    name: "Rocket",
+    logo_url: null,
+    account_number: "01700-000000-0",
+    account_type: "Personal",
+    instructions_bn: "রকেট থেকে Send Money করে TrxID ও আপনার নম্বর দিন।",
+    instructions_en: "Send Money via Rocket and submit your sender number and TrxID.",
+    require_trxid: true,
+    require_screenshot: false,
+    sort_order: 3,
+  },
+];
+
+export async function getPublicPaymentMethods(): Promise<PublicPaymentMethod[]> {
+  try {
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) return FALLBACK_PAYMENT_METHODS;
+    const { data, error } = await supabase
+      .from("payment_methods")
+      .select(
+        "id, slug, name, logo_url, account_number, account_type, instructions_bn, instructions_en, require_trxid, require_screenshot, sort_order"
+      )
+      .eq("is_active", true)
+      .order("sort_order", { ascending: true });
+    if (error || !data || data.length === 0) return FALLBACK_PAYMENT_METHODS;
+    return data as PublicPaymentMethod[];
+  } catch {
+    return FALLBACK_PAYMENT_METHODS;
   }
 }

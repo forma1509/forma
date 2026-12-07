@@ -1,0 +1,244 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Lock } from "lucide-react";
+import { Badge, Button, Card, Input } from "@/components/ui";
+
+export function AdminLoginView({
+  supabaseConfigured,
+  turnstileSiteKey,
+}: {
+  supabaseConfigured: boolean;
+  turnstileSiteKey: string;
+}) {
+  const router = useRouter();
+  const [mode, setMode] = React.useState<"login" | "forgot">("login");
+  const [email, setEmail] = React.useState("");
+  const [password, setPassword] = React.useState("");
+  const [totpCode, setTotpCode] = React.useState("");
+  const [requiresTotp, setRequiresTotp] = React.useState(false);
+  const [turnstileToken, setTurnstileToken] = React.useState("");
+  const [loading, setLoading] = React.useState(false);
+  const [message, setMessage] = React.useState("");
+  const [errorMsg, setErrorMsg] = React.useState("");
+
+  React.useEffect(() => {
+    if (!turnstileSiteKey) return;
+    const win = window as unknown as {
+      onFormaAdminTurnstile?: (token: string) => void;
+    };
+    win.onFormaAdminTurnstile = (token: string) => setTurnstileToken(token);
+  }, [turnstileSiteKey]);
+
+  const onLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg("");
+    setMessage("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          password,
+          totpCode: requiresTotp ? totpCode : undefined,
+          turnstileToken,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        requiresTotp?: boolean;
+        error?: string;
+      };
+
+      if (data.requiresTotp) {
+        setRequiresTotp(true);
+        setMessage("Enter the 6-digit code from your authenticator app.");
+        return;
+      }
+
+      if (!res.ok || !data.ok) {
+        setErrorMsg(data.error ?? "Invalid email or password.");
+        return;
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setErrorMsg("Unable to sign in right now.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onForgot = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg("");
+    setLoading(true);
+    try {
+      await fetch("/api/admin/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      setMessage(
+        "If an admin account matches this email, a password reset link has been sent."
+      );
+    } catch {
+      setMessage(
+        "If an admin account matches this email, a password reset link has been sent."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-[#F5F3F0] flex items-center justify-center px-4 py-12">
+      <Card className="w-full max-w-md space-y-6">
+        <div className="flex items-center justify-between">
+          <img
+            src="/brand/svg/forma-logo-primary.svg"
+            alt="Forma"
+            className="h-7 w-auto"
+            width={103}
+            height={28}
+          />
+          <Badge variant="navy">
+            <Lock className="h-3 w-3" aria-hidden="true" />
+            <span>Admin</span>
+          </Badge>
+        </div>
+
+        {!supabaseConfigured ? (
+          <div className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-1">
+            <p className="font-bold">Supabase setup required</p>
+            <p>
+              Set <code>NEXT_PUBLIC_SUPABASE_URL</code>,{" "}
+              <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code>, and{" "}
+              <code>SUPABASE_SECRET_KEY</code> in <code>.env.local</code>, apply migrations, and
+              run <code>npm run seed</code> to create your owner login.
+            </p>
+          </div>
+        ) : null}
+
+        {mode === "login" ? (
+          <form onSubmit={onLogin} className="space-y-4">
+            <div>
+              <h1 className="text-xl font-extrabold text-[#121829]">Sign in to Forma Admin</h1>
+              <p className="text-sm text-[#5A6175] mt-1">
+                Restricted to authorized Forma Owner and Staff accounts.
+              </p>
+            </div>
+
+            <Input
+              label="Email"
+              type="email"
+              autoComplete="username"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <Input
+              label="Password"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+
+            {requiresTotp ? (
+              <Input
+                label="2FA Authenticator Code"
+                inputMode="numeric"
+                placeholder="123456"
+                value={totpCode}
+                onChange={(e) => setTotpCode(e.target.value)}
+                required
+              />
+            ) : null}
+
+            {turnstileSiteKey ? (
+              <div
+                className="cf-turnstile"
+                data-sitekey={turnstileSiteKey}
+                data-callback="onFormaAdminTurnstile"
+              />
+            ) : null}
+
+            {errorMsg ? (
+              <p className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-semibold text-red-700" role="alert">
+                {errorMsg}
+              </p>
+            ) : null}
+            {message ? (
+              <p className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-semibold text-emerald-800" role="status">
+                {message}
+              </p>
+            ) : null}
+
+            <Button type="submit" variant="primary" fullWidth disabled={loading}>
+              {loading ? "Signing in..." : requiresTotp ? "Verify 2FA & Sign in" : "Sign in"}
+            </Button>
+
+            <div className="flex items-center justify-between text-xs pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("forgot");
+                  setErrorMsg("");
+                  setMessage("");
+                }}
+                className="font-semibold text-[#5A6175] hover:text-[#121829] underline cursor-pointer"
+              >
+                Forgot password?
+              </button>
+              <Link href="/" className="font-semibold text-[#5A6175] hover:text-[#121829]">
+                ← Back to website
+              </Link>
+            </div>
+          </form>
+        ) : (
+          <form onSubmit={onForgot} className="space-y-4">
+            <div>
+              <h1 className="text-xl font-extrabold text-[#121829]">Reset password</h1>
+              <p className="text-sm text-[#5A6175] mt-1">
+                Enter your admin email to receive a password reset link.
+              </p>
+            </div>
+            <Input
+              label="Email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            {message ? (
+              <p className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-semibold text-emerald-800" role="status">
+                {message}
+              </p>
+            ) : null}
+            <Button type="submit" variant="dark" fullWidth disabled={loading}>
+              {loading ? "Sending..." : "Send reset link"}
+            </Button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("login");
+                setMessage("");
+              }}
+              className="text-xs font-semibold text-[#5A6175] hover:text-[#121829] underline cursor-pointer"
+            >
+              ← Back to login
+            </button>
+          </form>
+        )}
+      </Card>
+    </main>
+  );
+}
