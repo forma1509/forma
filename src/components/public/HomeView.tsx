@@ -27,6 +27,7 @@ import type {
 } from "@/lib/catalog";
 import type { PublicSiteSettings } from "@/lib/settings";
 import { formatNumber } from "@/i18n/format";
+import { trackContactClick } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export interface HomeViewProps {
@@ -439,6 +440,7 @@ export function HomeView({
                 href={`https://wa.me/${cleanWa}`}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackContactClick("whatsapp")}
                 className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#E8590C] px-4 text-sm font-bold text-white hover:bg-[#cf4e08]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -450,6 +452,7 @@ export function HomeView({
                 href={settings.messengerUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackContactClick("messenger")}
                 className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-[#d6d3cb] bg-white px-4 text-sm font-bold text-[#121829] hover:bg-[#F5F3F0]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
@@ -458,6 +461,7 @@ export function HomeView({
             ) : null}
             <a
               href={`tel:${settings.phone.replace(/\s+/g, "")}`}
+              onClick={() => trackContactClick("phone")}
               className="min-h-[44px] inline-flex items-center gap-2 rounded-xl border border-[#d6d3cb] bg-white px-4 text-sm font-bold text-[#121829] hover:bg-[#F5F3F0]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />

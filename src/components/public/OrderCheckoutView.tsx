@@ -16,6 +16,7 @@ import type { PublicSiteSettings } from "@/lib/settings";
 import type { CustomizerState } from "@/customizer/types";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { formatNumber, formatPrice } from "@/i18n/format";
+import { trackGaEvent, trackMetaEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export function OrderCheckoutView({
@@ -77,6 +78,8 @@ export function OrderCheckoutView({
   });
 
   const idempotencyKeyRef = React.useRef<string>("");
+  const initiatedRef = React.useRef(false);
+  const paymentTrackedRef = React.useRef(false);
 
   React.useEffect(() => {
     idempotencyKeyRef.current =
@@ -154,7 +157,27 @@ export function OrderCheckoutView({
     if (breakdown.advanceAmount > 0 && paidAmount === 0) {
       setPaidAmount(breakdown.advanceAmount);
     }
-  }, [breakdown.advanceAmount, paidAmount]);
+    if (loaded && !initiatedRef.current && breakdown.total > 0) {
+      initiatedRef.current = true;
+      trackMetaEvent("InitiateCheckout", { value: breakdown.total, currency: "BDT" });
+      trackGaEvent("begin_checkout", { value: breakdown.total, currency: "BDT" });
+    }
+  }, [breakdown.advanceAmount, breakdown.total, loaded, paidAmount]);
+
+  React.useEffect(() => {
+    if (!paymentTrackedRef.current && (trxid.trim().length >= 4 || payLater)) {
+      paymentTrackedRef.current = true;
+      trackMetaEvent("AddPaymentInfo", {
+        value: breakdown.advanceAmount,
+        currency: "BDT",
+      });
+      trackGaEvent("add_payment_info", {
+        value: breakdown.advanceAmount,
+        currency: "BDT",
+        payment_type: payLater ? "pay_later" : paymentMethodSlug,
+      });
+    }
+  }, [trxid, payLater, breakdown.advanceAmount, paymentMethodSlug]);
 
   React.useEffect(() => {
     if (!turnstileSiteKey) return;
@@ -252,12 +275,36 @@ export function OrderCheckoutView({
         error?: string;
         orderCode?: string;
         trackToken?: string;
+        total?: number;
+        eventId?: string;
       };
 
       if (!res.ok || !data.orderCode) {
         setErrorMsg(data.error ?? "Order submission failed");
         return;
       }
+
+      const evId = data.eventId ?? idempotencyKeyRef.current;
+      const orderVal = data.total ?? breakdown.total;
+      trackMetaEvent(
+        "Purchase",
+        { value: orderVal, currency: "BDT", order_id: data.orderCode },
+        evId
+      );
+      trackMetaEvent(
+        "Lead",
+        { value: orderVal, currency: "BDT", order_id: data.orderCode },
+        `${evId}_lead`
+      );
+      trackGaEvent("purchase", {
+        transaction_id: data.orderCode,
+        value: orderVal,
+        currency: "BDT",
+      });
+      trackGaEvent("generate_lead", {
+        value: orderVal,
+        currency: "BDT",
+      });
 
       router.push(
         `/order/${encodeURIComponent(data.orderCode)}?t=${encodeURIComponent(data.trackToken ?? "")}`

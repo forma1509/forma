@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Check, Monitor, Smartphone } from "lucide-react"
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { Badge, Card, PriceTag } from "@/components/ui";
 import { TemplatePreview } from "@/templates/TemplatePreview";
+import { trackGaEvent, trackMetaEvent } from "@/lib/analytics";
 import type { PublicFeature, PublicTemplate } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,20 @@ export function TemplateDetailView({
 }) {
   const { locale, dict } = useLanguage();
   const [viewport, setViewport] = React.useState<"desktop" | "phone">("phone");
+
+  React.useEffect(() => {
+    trackMetaEvent("ViewContent", {
+      content_name: template.slug,
+      content_category: template.shop_type,
+      value: template.base_price,
+      currency: "BDT",
+    });
+    trackGaEvent("view_item", {
+      currency: "BDT",
+      value: template.base_price,
+      items: [{ item_id: template.slug, item_name: template.name_en, item_category: template.shop_type }],
+    });
+  }, [template.slug, template.shop_type, template.base_price, template.name_en]);
 
   const coreFeatures = features.filter((f) => f.addon_price === 0).slice(0, 8);
 

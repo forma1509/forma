@@ -6,6 +6,7 @@ import { CheckCircle2, MessageCircle, Search } from "lucide-react";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { Badge, Card, PriceTag } from "@/components/ui";
 import { formatNumber } from "@/i18n/format";
+import { trackContactClick } from "@/lib/analytics";
 
 export interface SafeOrderConfirmation {
   orderCode: string;
@@ -113,6 +114,7 @@ export function OrderConfirmationView({
               href={`https://wa.me/${cleanWa}?text=${waText}`}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackContactClick("whatsapp")}
               className="min-h-[48px] flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#E8590C] px-4 text-sm font-bold text-white hover:bg-[#cf4e08]"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />

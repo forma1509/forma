@@ -23,6 +23,10 @@ export interface PublicSiteSettings {
   advancePercent: number;
   defaultDeliveryDays: number;
   payLaterEnabled: boolean;
+  seoTitleBn: string;
+  seoTitleEn: string;
+  seoDescriptionBn: string;
+  seoDescriptionEn: string;
   metaPixelId: string;
   ga4Id: string;
 }
@@ -50,6 +54,12 @@ export const DEFAULT_PUBLIC_SETTINGS: PublicSiteSettings = {
   advancePercent: 50,
   defaultDeliveryDays: 4,
   payLaterEnabled: true,
+  seoTitleBn: "Forma — আপনার ফেসবুক পেজের অর্ডার এখন নিজের ওয়েবসাইটে",
+  seoTitleEn: "Forma — Design yours. We build it.",
+  seoDescriptionBn:
+    "পছন্দের টেমপ্লেট কাস্টমাইজ করুন, ফিচার বেছে নিন — আমরাই আপনার ব্যবসার সম্পূর্ণ ই-কমার্স ওয়েবসাইট তৈরি করে দেব।",
+  seoDescriptionEn:
+    "Customize a ready-made store template in minutes and let Forma build your complete e-commerce website.",
   metaPixelId: "",
   ga4Id: "",
 };
@@ -129,6 +139,10 @@ export async function getPublicSiteSettings(): Promise<{
         advancePercent: num("advance_percent", DEFAULT_PUBLIC_SETTINGS.advancePercent),
         defaultDeliveryDays: num("default_delivery_days", DEFAULT_PUBLIC_SETTINGS.defaultDeliveryDays),
         payLaterEnabled: bool("pay_later_enabled", DEFAULT_PUBLIC_SETTINGS.payLaterEnabled),
+        seoTitleBn: str("seo_title_bn", DEFAULT_PUBLIC_SETTINGS.seoTitleBn),
+        seoTitleEn: str("seo_title_en", DEFAULT_PUBLIC_SETTINGS.seoTitleEn),
+        seoDescriptionBn: str("seo_description_bn", DEFAULT_PUBLIC_SETTINGS.seoDescriptionBn),
+        seoDescriptionEn: str("seo_description_en", DEFAULT_PUBLIC_SETTINGS.seoDescriptionEn),
         metaPixelId: str("meta_pixel_id", ""),
         ga4Id: str("ga4_id", ""),
       },

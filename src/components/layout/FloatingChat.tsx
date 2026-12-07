@@ -4,6 +4,7 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 import { MessageCircle, Send } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
+import { trackContactClick } from "@/lib/analytics";
 import type { PublicSiteSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +27,7 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
           href={settings.messengerUrl}
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackContactClick("messenger")}
           aria-label={dict.chat.messenger}
           title={dict.chat.messenger}
           className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#121829] text-white shadow-lg hover:bg-[#1e2740] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8590C]"
@@ -38,6 +40,7 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
           href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackContactClick("whatsapp")}
           aria-label={dict.chat.whatsapp}
           title={dict.chat.whatsapp}
           className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#E8590C] text-white shadow-lg hover:bg-[#cf4e08] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121829]"

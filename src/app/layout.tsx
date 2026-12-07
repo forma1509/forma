@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
 import { LanguageProvider } from "@/components/layout/LanguageProvider";
 import { DEFAULT_LOCALE, isValidLocale, LOCALE_COOKIE } from "@/i18n";
 import { getPublicEnv } from "@/lib/env";
+import { getPublicSiteSettings } from "@/lib/settings";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -26,19 +27,26 @@ export const viewport: Viewport = {
   themeColor: "#121829",
 };
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
   const { siteUrl } = getPublicEnv();
+  const cookieStore = await cookies();
+  const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value;
+  const locale = isValidLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE;
+  const { settings } = await getPublicSiteSettings();
+
+  const title = locale === "bn" ? settings.seoTitleBn : settings.seoTitleEn;
+  const description = locale === "bn" ? settings.seoDescriptionBn : settings.seoDescriptionEn;
+
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default: "Forma — Design yours. We build it.",
-      template: "%s | Forma",
+      default: title,
+      template: `%s | ${settings.businessName}`,
     },
-    description:
-      "আপনার ফেসবুক পেজের অর্ডার এখন নিজের ওয়েবসাইটে। পছন্দের টেমপ্লেট কাস্টমাইজ করুন, আমরাই পুরো ওয়েবসাইট তৈরি করে দেব।",
+    description,
     icons: {
       icon: [
-        { url: "/favicon/favicon.svg", type: "image/svg+xml" },
+        { url: settings.faviconUrl || "/favicon/favicon.svg", type: "image/svg+xml" },
         { url: "/favicon/favicon-32.png", sizes: "32x32", type: "image/png" },
         { url: "/favicon/favicon-16.png", sizes: "16x16", type: "image/png" },
       ],
@@ -46,11 +54,10 @@ export function generateMetadata(): Metadata {
     },
     openGraph: {
       type: "website",
-      siteName: "Forma",
-      title: "Forma — Design yours. We build it.",
-      description:
-        "Complete e-commerce websites for Bangladeshi small online sellers.",
-      images: [{ url: "/og-image.png", width: 1600, height: 1200, alt: "Forma" }],
+      siteName: settings.businessName,
+      title,
+      description,
+      images: [{ url: "/og-image.png", width: 1600, height: 1200, alt: settings.businessName }],
     },
   };
 }

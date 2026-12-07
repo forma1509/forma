@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { Lock } from "lucide-react";
 import { Badge, Button, Card, Input } from "@/components/ui";
@@ -99,6 +100,12 @@ export function AdminLoginView({
 
   return (
     <main className="min-h-screen bg-[#F5F3F0] flex items-center justify-center px-4 py-12">
+      {turnstileSiteKey ? (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          strategy="afterInteractive"
+        />
+      ) : null}
       <Card className="w-full max-w-md space-y-6">
         <div className="flex items-center justify-between">
           <img

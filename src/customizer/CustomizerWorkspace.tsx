@@ -29,6 +29,7 @@ import {
 } from "./types";
 import { formatNumber, formatPrice } from "@/i18n/format";
 import { normalizeBdPhone } from "@/lib/schemas";
+import { trackGaEvent, trackMetaEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const DRAFT_STORAGE_KEY_PREFIX = "forma_customizer_";
@@ -75,8 +76,16 @@ export function CustomizerWorkspace({
     variant: "success" | "error" | "info";
   }>({ open: false, message: "", variant: "info" });
 
-  // Hydrate draft from localStorage on mount
+  // Hydrate draft from localStorage on mount & fire CustomizeProduct event
   React.useEffect(() => {
+    trackMetaEvent("CustomizeProduct", {
+      content_name: template.slug,
+      content_category: template.shop_type,
+    });
+    trackGaEvent("begin_customize", {
+      template_slug: template.slug,
+      template_category: template.shop_type,
+    });
     const key = `${DRAFT_STORAGE_KEY_PREFIX}${template.slug}`;
     try {
       const savedRaw = window.localStorage.getItem(key);
