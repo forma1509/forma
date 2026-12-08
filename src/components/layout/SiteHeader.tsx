@@ -64,7 +64,7 @@ export function SiteHeader({
             />
           ) : (
             <>
-              <img src="/brand/forma-logo-mark.png?v=2" alt="" className="h-9 w-9 rounded-[10px] object-contain shrink-0" width={36} height={36} />
+              <img src="/brand/forma-logo-mark.png?v=2" alt="" className={cn("h-9 w-9 rounded-[10px] object-contain shrink-0", dark && "ring-1 ring-white/25")} width={36} height={36} />
               <span className={cn("text-[21px] font-extrabold tracking-tight", dark ? "text-white" : "text-[#121829]")}>
                 {settings.businessName}
               </span>
@@ -84,7 +84,7 @@ export function SiteHeader({
                   dark
                     ? active
                       ? "bg-white/10 text-white"
-                      : "text-white/70 hover:text-white hover:bg-white/[.06]"
+                      : "text-white/90 hover:text-white hover:bg-white/10"
                     : active
                       ? "bg-[#121829]/[.06] text-[#121829]"
                       : "text-slate-600 hover:text-[#121829] hover:bg-[#121829]/[.04]"
@@ -98,7 +98,7 @@ export function SiteHeader({
 
         <div className="flex items-center gap-2">
           <div
-            className={cn("inline-flex items-center rounded-full p-0.5 border", dark ? "border-white/12 bg-white/[.04]" : "border-[#E7E6E1] bg-[#F5F4F0]")}
+            className={cn("inline-flex items-center rounded-full p-0.5 border", dark ? "border-white/25 bg-white/10" : "border-[#E7E6E1] bg-[#F5F4F0]")}
             role="group"
             aria-label={dict.nav.languageLabel}
           >
@@ -109,13 +109,13 @@ export function SiteHeader({
                 onClick={() => setLocale(l)}
                 aria-pressed={locale === l}
                 className={cn(
-                  "h-7 px-2.5 rounded-full text-[12px] font-bold transition-all cursor-pointer",
+                  "h-8 min-w-[40px] px-3 rounded-full text-[13px] font-bold transition-all cursor-pointer",
                   locale === l
                     ? dark
                       ? "bg-white text-[#121829]"
                       : "bg-white text-[#121829] shadow-sm"
                     : dark
-                      ? "text-white/60 hover:text-white"
+                      ? "text-white/90 hover:text-white hover:bg-white/10"
                       : "text-slate-500 hover:text-[#121829]"
                 )}
               >
@@ -128,7 +128,7 @@ export function SiteHeader({
             href={isSignedIn ? "/account" : "/login"}
             className={cn(
               "hidden sm:inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-semibold transition-colors",
-              dark ? "text-white/80 hover:text-white hover:bg-white/[.06]" : "text-[#121829] hover:bg-[#121829]/[.05]"
+              dark ? "text-white hover:bg-white/10" : "text-[#121829] hover:bg-[#121829]/[.05]"
             )}
           >
             <User className="h-4 w-4" aria-hidden="true" />
