@@ -57,7 +57,7 @@ export function AdminShell({
   ].filter((item) => !item.ownerOnly || admin.role === "owner");
 
   const isActive = (href: string) =>
-    href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+    href === "/admin" ? pathname === "/admin" : Boolean(pathname?.startsWith(href));
 
   const handleSignOut = async (everywhere = false) => {
     await fetch("/api/admin/logout", {
@@ -183,7 +183,7 @@ export function AdminShell({
         <header className="lg:hidden sticky top-0 z-30 h-14 bg-[#0B101B] text-white px-4 flex items-center justify-between border-b border-white/10">
           <Link href="/admin" className="inline-flex items-center gap-2">
             <img
-              src="/brand/forma-logo-mark.png"
+              src="/brand/forma-logo-mark.png?v=2"
               alt="Forma"
               className="h-7 w-7 rounded-lg object-contain ring-1 ring-white/15"
               width={28}

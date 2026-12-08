@@ -4,31 +4,56 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
-  const admin = createSupabaseAdminClient();
-
   const thirtyDaysAgo = new Date(Date.now() - 29 * 24 * 60 * 60 * 1000);
   const startOfToday = new Date();
   startOfToday.setHours(0, 0, 0, 0);
   const startOfMonth = new Date(startOfToday.getFullYear(), startOfToday.getMonth(), 1);
 
-  const [{ data: orders }, { data: templates }, { data: orderFeatures }] = await Promise.all([
-    admin
-      .from("orders")
-      .select(
-        "id, order_code, customer_name, business_name, template_id, total, advance_amount, payment_status, status, created_at"
-      )
-      .order("created_at", { ascending: false })
-      .limit(500),
-    admin.from("templates").select("id, name_en"),
-    admin
-      .from("order_features")
-      .select("price_at_order, features(name_en)")
-      .gt("price_at_order", 0)
-      .limit(500),
-  ]);
+  type OrderSummaryRow = {
+    id: string;
+    order_code: string;
+    customer_name: string;
+    business_name: string;
+    template_id: string | null;
+    total: number;
+    advance_amount: number;
+    payment_status: string;
+    status: string;
+    created_at: string;
+  };
 
-  const list = orders ?? [];
-  const tplNameById = new Map((templates ?? []).map((t: { id: string; name_en: string }) => [t.id, t.name_en]));
+  let orders: OrderSummaryRow[] = [];
+  let templates: Array<{ id: string; name_en: string }> = [];
+  let orderFeatures: Array<{ features: { name_en?: string } | Array<{ name_en?: string }> | null }> = [];
+
+  try {
+    const admin = createSupabaseAdminClient();
+    const [ordersRes, tplRes, featRes] = await Promise.all([
+      admin
+        .from("orders")
+        .select(
+          "id, order_code, customer_name, business_name, template_id, total, advance_amount, payment_status, status, created_at"
+        )
+        .order("created_at", { ascending: false })
+        .limit(500),
+      admin.from("templates").select("id, name_en"),
+      admin
+        .from("order_features")
+        .select("price_at_order, features(name_en)")
+        .gt("price_at_order", 0)
+        .limit(500),
+    ]);
+    orders = (ordersRes.data ?? []) as OrderSummaryRow[];
+    templates = (tplRes.data ?? []) as Array<{ id: string; name_en: string }>;
+    orderFeatures = (featRes.data ?? []) as Array<{
+      features: { name_en?: string } | Array<{ name_en?: string }> | null;
+    }>;
+  } catch (err) {
+    console.error("Admin dashboard data load fallback:", err);
+  }
+
+  const list = orders;
+  const tplNameById = new Map(templates.map((t) => [t.id, t.name_en]));
 
   let newToday = 0;
   let awaitingPayment = 0;
@@ -46,20 +71,23 @@ export default async function AdminDashboardPage() {
   const tplCounts = new Map<string, number>();
 
   for (const o of list) {
-    const created = new Date(o.created_at);
-    if (created >= startOfToday) newToday += 1;
+    const createdStr = typeof o.created_at === "string" ? o.created_at : "";
+    const created = createdStr ? new Date(createdStr) : new Date(0);
+    if (!Number.isNaN(created.getTime())) {
+      if (created >= startOfToday) newToday += 1;
+      if (o.status === "delivered" && created >= startOfMonth) deliveredThisMonth += 1;
+    }
     if (o.payment_status === "submitted") awaitingPayment += 1;
     if (o.status === "in_progress" || o.status === "review") inProgress += 1;
-    if (o.status === "delivered" && created >= startOfMonth) deliveredThisMonth += 1;
     if (o.status !== "cancelled") {
-      totalRevenue += o.total ?? 0;
+      totalRevenue += Number(o.total ?? 0);
       if (o.payment_status === "verified") {
-        advanceRevenue += o.advance_amount ?? 0;
+        advanceRevenue += Number(o.advance_amount ?? 0);
       }
     }
 
-    const dayKey = o.created_at.slice(0, 10);
-    if (dayMap.has(dayKey)) {
+    const dayKey = createdStr.slice(0, 10);
+    if (dayKey && dayMap.has(dayKey)) {
       dayMap.set(dayKey, (dayMap.get(dayKey) ?? 0) + 1);
     }
 
@@ -70,7 +98,7 @@ export default async function AdminDashboardPage() {
   }
 
   const addonCounts = new Map<string, number>();
-  (orderFeatures ?? []).forEach((row: { features: { name_en?: string } | Array<{ name_en?: string }> | null }) => {
+  orderFeatures.forEach((row) => {
     const featObj = Array.isArray(row.features) ? row.features[0] : row.features;
     const name = featObj?.name_en;
     if (name) {

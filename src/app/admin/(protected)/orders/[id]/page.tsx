@@ -13,48 +13,69 @@ export default async function AdminOrderDetailPage({
   const { id } = await params;
   const supabase = createSupabaseAdminClient();
 
-  const [
-    { data: order },
-    { data: orderFeatures },
-    { data: payments },
-    { data: uploads },
-    { data: prompts },
-    { data: history },
-    { data: notes },
-    { data: profiles },
-  ] = await Promise.all([
-    supabase
-      .from("orders")
-      .select("*, templates(*), packages(name_en)")
-      .eq("id", id)
-      .maybeSingle(),
-    supabase
-      .from("order_features")
-      .select("id, price_at_order, features(name_en)")
-      .eq("order_id", id),
-    supabase
-      .from("order_payments")
-      .select("*, payment_methods(name)")
-      .eq("order_id", id)
-      .order("created_at", { ascending: false }),
-    supabase.from("order_uploads").select("*").eq("order_id", id),
-    supabase
-      .from("order_prompts")
-      .select("*")
-      .eq("order_id", id)
-      .order("version", { ascending: false }),
-    supabase
-      .from("order_status_history")
-      .select("*")
-      .eq("order_id", id)
-      .order("created_at", { ascending: false }),
-    supabase
-      .from("order_notes")
-      .select("*")
-      .eq("order_id", id)
-      .order("created_at", { ascending: false }),
-    supabase.from("profiles").select("user_id, full_name"),
-  ]);
+  let order: any = null;
+  let orderFeatures: any[] = [];
+  let payments: any[] = [];
+  let uploads: any[] = [];
+  let prompts: any[] = [];
+  let history: any[] = [];
+  let notes: any[] = [];
+  let profiles: any[] = [];
+
+  try {
+    const [
+      orderRes,
+      featRes,
+      payRes,
+      upRes,
+      prRes,
+      histRes,
+      noteRes,
+      profRes,
+    ] = await Promise.all([
+      supabase
+        .from("orders")
+        .select("*, templates(*), packages(name_en)")
+        .eq("id", id)
+        .maybeSingle(),
+      supabase
+        .from("order_features")
+        .select("id, price_at_order, features(name_en)")
+        .eq("order_id", id),
+      supabase
+        .from("order_payments")
+        .select("*, payment_methods(name)")
+        .eq("order_id", id)
+        .order("created_at", { ascending: false }),
+      supabase.from("order_uploads").select("*").eq("order_id", id),
+      supabase
+        .from("order_prompts")
+        .select("*")
+        .eq("order_id", id)
+        .order("version", { ascending: false }),
+      supabase
+        .from("order_status_history")
+        .select("*")
+        .eq("order_id", id)
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("order_notes")
+        .select("*")
+        .eq("order_id", id)
+        .order("created_at", { ascending: false }),
+      supabase.from("profiles").select("user_id, full_name"),
+    ]);
+    order = orderRes.data;
+    orderFeatures = featRes.data ?? [];
+    payments = payRes.data ?? [];
+    uploads = upRes.data ?? [];
+    prompts = prRes.data ?? [];
+    history = histRes.data ?? [];
+    notes = noteRes.data ?? [];
+    profiles = profRes.data ?? [];
+  } catch (err) {
+    console.error("Admin order detail load error:", err);
+  }
 
   if (!order) notFound();
 

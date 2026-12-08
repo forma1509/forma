@@ -30,5 +30,6 @@ export function getServerEnv() {
     resendFromEmail: process.env.RESEND_FROM_EMAIL ?? "Forma <orders@forma.example>",
     orderAlertEmail: process.env.ORDER_ALERT_EMAIL ?? "",
     metaCapiToken: process.env.META_CAPI_ACCESS_TOKEN ?? "",
+    geminiApiKey: process.env.GEMINI_API_KEY ?? "",
   };
 }

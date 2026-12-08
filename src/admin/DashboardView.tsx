@@ -1,6 +1,8 @@
+"use client";
+
+import * as React from "react";
 import Link from "next/link";
 import { Badge, Card } from "@/components/ui";
-import * as React from "react";
 import { formatPrice } from "@/i18n/format";
 import { QuickCopyPromptButton, OrderPromptQuickModal } from "./OrderPromptQuickModal";
 

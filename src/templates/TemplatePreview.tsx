@@ -39,7 +39,9 @@ export function TemplatePreview({
   const heroTitle =
     config?.heroTitle?.trim() ||
     (locale === "en" ? demo.heroTitleEn : demo.heroTitleBn || template.default_config.heroTitle);
-  const heroSubtitle = merged.heroSubtitle?.trim() || template.default_config.heroSubtitle;
+  const heroSubtitle =
+    config?.heroSubtitle?.trim() ||
+    (locale === "en" ? demo.taglineEn : template.default_config.heroSubtitle);
   const resolvedHeroImg = merged.heroImageUrl || demo.heroImageUrl;
   const categories =
     merged.categories && merged.categories.length > 0
