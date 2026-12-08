@@ -80,7 +80,7 @@ export function PackagesAdminView({
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Packages &amp; Feature Quotas</h1>
+          <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Packages &amp; Feature Quotas</h1>
           <p className="text-sm text-[#5A6175]">
             Configure package prices, domain inclusion, after-sales service months, feature quotas, and overage fees.
           </p>

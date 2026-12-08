@@ -71,7 +71,7 @@ export function FeaturesAdminView({ features }: { features: AdminFeatureRow[] })
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Features & Add-ons</h1>
+          <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Features & Add-ons</h1>
           <p className="text-sm text-[#5A6175]">Edit feature prices, Bangla/English copy, and prompt snippets.</p>
         </div>
         <Button variant="primary" onClick={() => openEditor()}>

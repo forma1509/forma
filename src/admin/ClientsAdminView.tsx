@@ -5,7 +5,7 @@ export function ClientsAdminView({ clients }: { clients: ClientProfileRow[] }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#121829]">Client Profiles</h1>
+        <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Client Profiles</h1>
         <p className="text-sm text-[#5A6175]">
           Registered clients signed up via Email, Google, or Phone Number ({clients.length}).
         </p>

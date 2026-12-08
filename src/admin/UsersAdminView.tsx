@@ -79,7 +79,7 @@ export function UsersAdminView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#121829]">Admin Users</h1>
+        <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Admin Users</h1>
         <p className="text-sm text-[#5A6175]">
           Only Owners can edit settings, payment methods, and admin users. Staff can manage orders, templates, and prompts.
         </p>

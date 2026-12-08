@@ -23,8 +23,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           className={cn(
-            "min-h-[44px] w-full rounded-xl border bg-white px-3.5 py-2.5 text-base text-[#121829] placeholder:text-[#5A6175]/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#E8590C]",
-            error ? "border-red-600" : "border-[#d6d3cb] hover:border-[#5A6175]",
+            "min-h-[48px] w-full rounded-xl border bg-white px-4 py-2.5 text-[15px] text-[#121829] placeholder:text-slate-400 transition focus:outline-none focus:border-[#FF7A30] focus:ring-4 focus:ring-[#FF7A30]/15",
+            error ? "border-red-600" : "border-[#E7E6E1] hover:border-[#cfcec8]",
             className
           )}
           aria-invalid={Boolean(error)}

@@ -47,7 +47,7 @@ export function QuickCopyPromptButton({
       className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer disabled:opacity-60 ${
         copied
           ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-          : "border-[#FF5A1F]/30 bg-[#FFF3EE] text-[#CC3D0B] hover:bg-[#FFE5DA]"
+          : "border-[#FF7A30]/30 bg-[#FFF3EE] text-[#CC3D0B] hover:bg-[#FFE5DA]"
       } ${className}`}
     >
       {copied ? (
@@ -150,7 +150,7 @@ export function OrderPromptQuickModal({
         {/* Header */}
         <div className="bg-[#0B101B] text-white px-5 py-4 flex items-center justify-between gap-4 border-b border-white/10">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF7A45]">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF7A30]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Ready-to-Copy Client Build Prompt (A–Z)</span>
             </div>
@@ -178,7 +178,7 @@ export function OrderPromptQuickModal({
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer disabled:opacity-50 ${
                 copied
                   ? "bg-emerald-600 text-white"
-                  : "bg-[#FF5A1F] text-white hover:bg-[#E04810] shadow-sm shadow-[#FF5A1F]/25"
+                  : "bg-[#FF7A30] text-white hover:bg-[#E8590C] shadow-sm shadow-[#FF7A30]/25"
               }`}
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -214,7 +214,7 @@ export function OrderPromptQuickModal({
             ) : null}
             <Link
               href={`/admin/orders/${orderId}`}
-              className="inline-flex items-center gap-1 font-semibold text-[#0B101B] hover:text-[#FF5A1F]"
+              className="inline-flex items-center gap-1 font-semibold text-[#0B101B] hover:text-[#FF7A30]"
             >
               <span>Full Order Workspace</span>
               <ExternalLink className="h-3.5 w-3.5" />

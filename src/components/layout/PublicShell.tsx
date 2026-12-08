@@ -21,7 +21,7 @@ export async function PublicShell({
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0B101B]">
+    <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#121829]">
       <SiteHeader
         settings={settings}
         clientName={clientSession?.profile?.full_name || null}

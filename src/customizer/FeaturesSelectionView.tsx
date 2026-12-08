@@ -346,7 +346,7 @@ export function FeaturesSelectionView({
       {upgradeSuggestion ? (
         <Card className="bg-[#121829] text-white border-[#121829] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="h-10 w-10 rounded-xl bg-[#FF7A33]/20 text-[#FF7A33] flex items-center justify-center shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-[#FF7A30]/20 text-[#FF7A30] flex items-center justify-center shrink-0">
               <TrendingUp className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="space-y-1">

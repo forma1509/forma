@@ -138,7 +138,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Editorial lookbook store tailored for sarees, panjabis, modest wear, and apparel brands.",
     shop_type: "fashion",
     style_tags: ["editorial", "clean", "lookbook"],
-    thumbnail: "/templates/fashion-kurti.jpg",
+    thumbnail: "/templates/photos/fashion-hero.jpg",
     default_config: {
       primaryColor: "#121829",
       accentColor: "#E8590C",
@@ -162,7 +162,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Clean, high-trust storefront for skincare, makeup, and organic beauty brands.",
     shop_type: "cosmetics",
     style_tags: ["soft", "minimal", "trusted"],
-    thumbnail: "/templates/cosmetics-serum.jpg",
+    thumbnail: "/templates/photos/cosmetics-hero.jpg",
     default_config: {
       primaryColor: "#064E3B",
       accentColor: "#0D9488",
@@ -186,7 +186,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Warm, appetizing storefront for home kitchens, bakeries, pickles, and meal boxes.",
     shop_type: "food",
     style_tags: ["warm", "appetizing", "local"],
-    thumbnail: "/templates/food-cake.jpg",
+    thumbnail: "/templates/photos/food-hero.jpg",
     default_config: {
       primaryColor: "#78350F",
       accentColor: "#E8590C",
@@ -210,7 +210,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Sharp specification-first storefront for earbuds, smartwatches, and mobile accessories.",
     shop_type: "gadgets",
     style_tags: ["tech", "bold", "spec-ready"],
-    thumbnail: "/templates/gadgets-tech.svg",
+    thumbnail: "/templates/photos/gadgets-hero.jpg",
     default_config: {
       primaryColor: "#0F172A",
       accentColor: "#E8590C",
@@ -234,7 +234,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Refined boutique showcase for jewellery, watches, bags, and accessories.",
     shop_type: "jewellery",
     style_tags: ["elegant", "luxury", "refined"],
-    thumbnail: "/templates/jewelry-set.jpg",
+    thumbnail: "/templates/photos/jewellery-hero.jpg",
     default_config: {
       primaryColor: "#1C1917",
       accentColor: "#D97706",
@@ -258,7 +258,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Playful yet organized store for kids clothing, educational toys, and baby essentials.",
     shop_type: "kids",
     style_tags: ["friendly", "bright", "organized"],
-    thumbnail: "/templates/kids-toys.jpg",
+    thumbnail: "/templates/photos/kids-hero.jpg",
     default_config: {
       primaryColor: "#0369A1",
       accentColor: "#E8590C",
@@ -282,7 +282,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Fast-add catalog store for organic honey, ghee, spices, and everyday groceries.",
     shop_type: "grocery",
     style_tags: ["fast-add", "catalog", "practical"],
-    thumbnail: "/templates/grocery-honey.jpg",
+    thumbnail: "/templates/photos/grocery-hero.jpg",
     default_config: {
       primaryColor: "#14532D",
       accentColor: "#E8590C",
@@ -306,7 +306,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Story-driven storefront for custom gift hampers, crafts, and handmade decor.",
     shop_type: "gifts",
     style_tags: ["craft", "story", "custom-gift"],
-    thumbnail: "/templates/gifts-craft.svg",
+    thumbnail: "/templates/photos/gifts-hero.jpg",
     default_config: {
       primaryColor: "#3B0764",
       accentColor: "#DB2777",
@@ -330,7 +330,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Bold urban storefront built for sneakers, leather shoes, and everyday bags.",
     shop_type: "footwear",
     style_tags: ["bold", "urban", "sizes"],
-    thumbnail: "/templates/footwear-bags.svg",
+    thumbnail: "/templates/photos/footwear-hero.jpg",
     default_config: {
       primaryColor: "#18181B",
       accentColor: "#E8590C",
@@ -354,7 +354,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Architectural showroom for bedsheets, curtains, lighting, and modern home decor.",
     shop_type: "homedecor",
     style_tags: ["editorial", "clean", "showroom"],
-    thumbnail: "/templates/homedecor-living.svg",
+    thumbnail: "/templates/photos/homedecor-hero.jpg",
     default_config: {
       primaryColor: "#1E293B",
       accentColor: "#D97706",
@@ -378,7 +378,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Sleek luxury grid for wristwatches, sunglasses, and personal lifestyle gear.",
     shop_type: "watches",
     style_tags: ["luxury", "dark", "minimal"],
-    thumbnail: "/templates/watches-eyewear.svg",
+    thumbnail: "/templates/photos/watches-hero.jpg",
     default_config: {
       primaryColor: "#0F172A",
       accentColor: "#0D9488",
@@ -402,7 +402,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Reader-friendly catalog for books, notebooks, planners, and stationery sets.",
     shop_type: "books",
     style_tags: ["organized", "catalog", "search"],
-    thumbnail: "/templates/books-stationery.svg",
+    thumbnail: "/templates/photos/books-hero.jpg",
     default_config: {
       primaryColor: "#121829",
       accentColor: "#2563EB",
@@ -426,7 +426,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "High-trust pharmacy & wellness storefront with prescription upload and quick reorder.",
     shop_type: "pharmacy",
     style_tags: ["trusted", "clean", "catalog"],
-    thumbnail: "/templates/pharmacy-wellness.svg",
+    thumbnail: "/templates/photos/pharmacy-hero.jpg",
     default_config: {
       primaryColor: "#064E3B",
       accentColor: "#10B981",
@@ -450,7 +450,7 @@ export const FALLBACK_TEMPLATES: PublicTemplate[] = [
     description_en: "Ultra-flexible store architecture adaptable to pet supplies, digital goods, services, or any niche.",
     shop_type: "custom",
     style_tags: ["flexible", "modern", "custom"],
-    thumbnail: "/templates/fashion-kurti.jpg",
+    thumbnail: "/templates/photos/custom-hero.jpg",
     default_config: {
       primaryColor: "#121829",
       accentColor: "#E8590C",

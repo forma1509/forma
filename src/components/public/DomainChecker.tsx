@@ -24,7 +24,7 @@ export function DomainChecker({
   onSelectDomain,
   selectedDomain,
 }: {
-  variant?: "section" | "compact";
+  variant?: "section" | "compact" | "bare";
   initialQuery?: string;
   onSelectDomain?: (domain: string) => void;
   selectedDomain?: string;
@@ -92,7 +92,7 @@ export function DomainChecker({
       <div className="rounded-xl border border-slate-200/90 bg-slate-50/80 p-3.5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
-            <Globe className="h-3.5 w-3.5 text-[#0284C7]" aria-hidden="true" />
+            <Globe className="h-3.5 w-3.5 text-[#FF7A30]" aria-hidden="true" />
             <span>
               {locale === "bn" ? "লাইভ ডোমেইন অ্যাভেইলেবিলিটি চেক" : "Live domain availability checker"}
             </span>
@@ -112,7 +112,7 @@ export function DomainChecker({
               }
             }}
             placeholder={locale === "bn" ? "যেমন: myshop বা myshop.com" : "e.g. myshop or myshop.com"}
-            className="min-h-[38px] flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-[#0F172A] focus:border-[#0284C7] focus:outline-none"
+            className="min-h-[38px] flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-[#0F172A] focus:border-[#FF7A30] focus:outline-none"
           />
           <button
             type="button"
@@ -189,17 +189,18 @@ export function DomainChecker({
     );
   }
 
+  const bare = variant === "bare";
   return (
     <section
-      id="domain-checker"
-      className="relative py-12 sm:py-16 border-b border-slate-200/70 bg-gradient-to-b from-[#EEF4FA] via-[#F5F8FC] to-white"
+      id={bare ? undefined : "domain-checker"}
+      className={bare ? "relative" : "relative py-12 sm:py-16 border-b border-slate-200/70 bg-gradient-to-b from-[#EEF4FA] via-[#F5F8FC] to-white"}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="rounded-3xl border border-slate-200/80 bg-white/85 backdrop-blur-md p-6 sm:p-8 shadow-[0_20px_60px_-24px_rgba(15,23,42,0.12)] space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200/80 px-3 py-1 text-[11px] font-bold text-sky-800">
-                <Globe className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
+      <div className={bare ? "" : "mx-auto max-w-7xl px-4 sm:px-6"}>
+        <div className={bare ? "p-4 sm:p-6 space-y-5" : "rounded-3xl border border-slate-200/80 bg-white/85 backdrop-blur-md p-6 sm:p-8 shadow-[0_20px_60px_-24px_rgba(15,23,42,0.12)] space-y-6"}>
+          <div className={bare ? "flex flex-col gap-4" : "flex flex-col lg:flex-row lg:items-end justify-between gap-6"}>
+            <div className={bare ? "hidden" : "space-y-2 max-w-xl"}>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1E8] border border-[#FFD9C2] px-3 py-1 text-[11px] font-bold text-[#9A3412]">
+                <Globe className="h-3.5 w-3.5 text-[#FF7A30]" aria-hidden="true" />
                 <span>
                   {locale === "bn"
                     ? "লাইভ ডোমেইন চেকার • ফ্রি Pro/Ultra প্যাকেজে"
@@ -223,9 +224,9 @@ export function DomainChecker({
                 e.preventDefault();
                 void runCheck();
               }}
-              className="w-full lg:max-w-lg space-y-2.5"
+              className={bare ? "w-full space-y-3" : "w-full lg:max-w-lg space-y-2.5"}
             >
-              <div className="flex flex-col sm:flex-row gap-2 rounded-2xl border border-slate-200 bg-slate-50/90 p-1.5 focus-within:border-sky-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-sky-500/10 transition-all">
+              <div className="flex flex-col sm:flex-row gap-2 rounded-2xl border border-slate-200 bg-slate-50/90 p-1.5 focus-within:border-[#FF7A30] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#FF7A30]/15 transition-all">
                 <div className="relative flex-1 flex items-center">
                   <Search
                     className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400"
@@ -247,7 +248,7 @@ export function DomainChecker({
                 <button
                   type="submit"
                   disabled={loading || !query.trim()}
-                  className="min-h-[44px] shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-50 transition cursor-pointer"
+                  className="min-h-[44px] shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF7A30] px-5 text-sm font-bold text-white hover:bg-[#E8590C] disabled:opacity-50 transition cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -270,7 +271,7 @@ export function DomainChecker({
                     key={sample}
                     type="button"
                     onClick={() => void runCheck(sample)}
-                    className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700 hover:border-sky-400 hover:text-sky-700 transition cursor-pointer"
+                    className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700 hover:border-[#FF7A30] hover:text-[#C2410C] transition cursor-pointer"
                   >
                     {sample}
                   </button>
@@ -320,7 +321,7 @@ export function DomainChecker({
                       className={cn(
                         "rounded-2xl border p-4 transition-all flex flex-col justify-between gap-3",
                         isAvailable
-                          ? "border-emerald-200/90 bg-gradient-to-br from-emerald-50/55 via-white to-sky-50/40 shadow-xs hover:shadow-md"
+                          ? "border-emerald-200/90 bg-gradient-to-br from-emerald-50/55 via-white to-orange-50/40 shadow-xs hover:shadow-md"
                           : "border-slate-200/80 bg-slate-50/70 opacity-85"
                       )}
                     >
@@ -363,7 +364,7 @@ export function DomainChecker({
                           <Link
                             href={buildHref}
                             onClick={() => handleClaimDomain(item.domain)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#0284C7] transition-colors"
+                            className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#FF7A30] transition-colors"
                           >
                             <span>{locale === "bn" ? "স্টোর শুরু করুন" : "Use Domain"}</span>
                             <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -376,9 +377,9 @@ export function DomainChecker({
               </div>
 
               {alternatives.length > 0 ? (
-                <div className="rounded-2xl border border-sky-200/80 bg-sky-50/50 p-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 text-xs font-bold text-sky-950">
-                    <Sparkles className="h-4 w-4 text-sky-600 shrink-0" aria-hidden="true" />
+                <div className="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-orange-950">
+                    <Sparkles className="h-4 w-4 text-[#FF7A30] shrink-0" aria-hidden="true" />
                     <span>
                       {locale === "bn"
                         ? ".com নেওয়া হয়ে গেছে — খালি থাকা বিকল্প ডোমেইন:"

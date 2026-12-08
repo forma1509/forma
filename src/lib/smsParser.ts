@@ -37,12 +37,12 @@ export function parseMfsPaymentSms(rawMessage: string): ParsedMfsSms {
   const lower = normalized.toLowerCase();
 
   let provider: ParsedMfsSms["provider"] = "unknown";
-  if (lower.includes("bkash") || (lower.includes("trxid") && lower.includes("you have received"))) {
+  if (lower.includes("rocket") || lower.includes("dbbl") || /a\/c\s*:/.test(lower)) {
+    provider = "rocket";
+  } else if (lower.includes("bkash") || lower.includes("trxid")) {
     provider = "bkash";
   } else if (lower.includes("nagad") || lower.includes("txnid") || lower.includes("money received")) {
     provider = "nagad";
-  } else if (lower.includes("rocket") || lower.includes("dbbl")) {
-    provider = "rocket";
   }
 
   // Extract TrxID / TxnID / Transaction ID

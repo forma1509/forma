@@ -34,7 +34,7 @@ export function Toast({ open, message, variant = "info", onClose }: ToastProps) 
       {variant === "error" ? (
         <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
       ) : (
-        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FF7A33]" aria-hidden="true" />
+        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FF7A30]" aria-hidden="true" />
       )}
       <span className="flex-1">{message}</span>
       <button

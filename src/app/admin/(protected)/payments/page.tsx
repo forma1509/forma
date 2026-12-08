@@ -42,7 +42,7 @@ export default async function AdminPaymentsPage() {
   const webhookSecret =
     typeof secretRow?.value === "string" && secretRow.value
       ? secretRow.value
-      : "forma-sms-verify-2026";
+      : "";
 
   return (
     <PaymentsAdminView

@@ -167,7 +167,7 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
           <div className="bg-[#0B101B] text-white px-4 py-3 border-b border-white/10 shrink-0">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF5A1F] text-white font-extrabold text-sm shrink-0 shadow-sm">
+                <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF7A30] text-white font-extrabold text-sm shrink-0 shadow-sm">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   <span
                     className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0B101B]"
@@ -231,7 +231,7 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => trackContactClick("messenger")}
-                    className="inline-flex items-center gap-1 rounded-full bg-sky-500/20 border border-sky-400/30 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 hover:bg-sky-500/30 transition"
+                    className="inline-flex items-center gap-1 rounded-full bg-orange-500/20 border border-orange-400/30 px-2.5 py-0.5 text-[11px] font-bold text-orange-200 hover:bg-orange-500/30 transition"
                   >
                     <Send className="h-2.5 w-2.5" aria-hidden="true" />
                     <span>Messenger</span>
@@ -275,7 +275,7 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
                     key={promptText}
                     type="button"
                     onClick={() => sendMessage(promptText)}
-                    className="rounded-full border border-[#FF5A1F]/30 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#0B101B] hover:border-[#FF5A1F] hover:bg-[#FFF5F0] transition cursor-pointer text-left"
+                    className="rounded-full border border-[#FF7A30]/30 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#0B101B] hover:border-[#FF7A30] hover:bg-[#FFF5F0] transition cursor-pointer text-left"
                   >
                     {promptText}
                   </button>
@@ -326,13 +326,13 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
               }
               maxLength={1000}
               disabled={loading}
-              className="flex-1 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-[#0B101B] placeholder:text-slate-400 focus:border-[#FF5A1F] focus:bg-white focus:outline-none"
+              className="flex-1 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-[#0B101B] placeholder:text-slate-400 focus:border-[#FF7A30] focus:bg-white focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label={locale === "bn" ? "পাঠান" : "Send message"}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF5A1F] text-white hover:bg-[#E04810] disabled:opacity-50 transition cursor-pointer"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF7A30] text-white hover:bg-[#E8590C] disabled:opacity-50 transition cursor-pointer"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -355,7 +355,7 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
             onClick={() => trackContactClick("messenger")}
             aria-label={dict.chat.messenger}
             title={dict.chat.messenger}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 text-[#0F172A] shadow-md hover:border-sky-400 hover:text-sky-700 transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 text-[#0F172A] shadow-md hover:border-orange-400 hover:text-[#C2410C] transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -374,13 +374,13 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
                 ? "লাইভ চ্যাট চালু করুন"
                 : "Open Live Chat"
           }
-          className="relative inline-flex h-11 items-center gap-2 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-white/15 px-4 text-white font-bold text-xs shadow-xl shadow-slate-900/20 hover:bg-[#0284C7] transition-all hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 cursor-pointer"
+          className="relative inline-flex h-11 items-center gap-2 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-white/15 px-4 text-white font-bold text-xs shadow-xl shadow-slate-900/20 hover:bg-[#0284C7] transition-all hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 cursor-pointer"
         >
           {open ? (
             <X className="h-4 w-4" aria-hidden="true" />
           ) : (
             <>
-              <MessageCircle className="h-4 w-4 text-sky-300" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 text-orange-300" aria-hidden="true" />
               <span className="hidden sm:inline">
                 {locale === "bn" ? "লাইভ চ্যাট" : "Live Chat"}
               </span>

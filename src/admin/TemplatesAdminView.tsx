@@ -1,5 +1,8 @@
 "use client";
 
+import { TemplatePreview } from "@/templates/TemplatePreview";
+import type { PublicTemplate } from "@/lib/catalog";
+
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Copy, Plus } from "lucide-react";
@@ -112,7 +115,7 @@ export function TemplatesAdminView({ templates }: { templates: AdminTemplateRow[
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Templates</h1>
+          <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Templates</h1>
           <p className="text-sm text-[#5A6175]">Manage templates, pricing, config JSON, and prompt snippets.</p>
         </div>
         <Button variant="primary" onClick={() => openEditor()}>
@@ -121,10 +124,13 @@ export function TemplatesAdminView({ templates }: { templates: AdminTemplateRow[
         </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {templates.map((tpl) => (
-          <Card key={tpl.id} className="space-y-3">
-            <div className="flex items-start justify-between gap-2">
+          <Card key={tpl.id} className="space-y-3 sf-hover !p-3">
+            <div className="rounded-[14px] overflow-hidden ring-1 ring-black/5 bg-[#F3F2EE]">
+              <TemplatePreview template={tpl as unknown as PublicTemplate} locale="en" mode="thumbnail" thumbAspect={16 / 8} />
+            </div>
+            <div className="flex items-start justify-between gap-2 px-2">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h2 className="text-base font-extrabold text-[#121829]">{tpl.name_en}</h2>
@@ -139,7 +145,7 @@ export function TemplatesAdminView({ templates }: { templates: AdminTemplateRow[
               <span className="text-xs font-bold text-[#5A6175]">#{tpl.sort_order}</span>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#e5e2db]">
+            <div className="flex flex-wrap gap-2 pt-3 px-2 pb-1 border-t border-[#F1F0EC]">
               <Button variant="outline" size="sm" onClick={() => openEditor(tpl)}>
                 Edit
               </Button>
@@ -175,6 +181,12 @@ export function TemplatesAdminView({ templates }: { templates: AdminTemplateRow[
                   { value: "kids", label: "Kids" },
                   { value: "grocery", label: "Grocery" },
                   { value: "gifts", label: "Gifts" },
+                  { value: "footwear", label: "Footwear & Bags" },
+                  { value: "homedecor", label: "Home Decor" },
+                  { value: "watches", label: "Watches & Eyewear" },
+                  { value: "books", label: "Books & Stationery" },
+                  { value: "pharmacy", label: "Pharmacy & Wellness" },
+                  { value: "custom", label: "Custom / Other" },
                 ]}
               />
             </div>

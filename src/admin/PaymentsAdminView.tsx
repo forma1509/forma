@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Copy, MessageSquareText, Plus, Upload } from "lucide-react";
+import { SmsForwarderSetup } from "./SmsForwarderSetup";
 import { Badge, Button, Card, Input, Modal, Select, Toast, Toggle } from "@/components/ui";
 import type { PublicPaymentMethod } from "@/lib/catalog";
 
@@ -23,7 +24,7 @@ export interface AdminSmsLogRow {
 export function PaymentsAdminView({
   methods,
   smsLogs = [],
-  webhookSecret = "forma-sms-verify-2026",
+  webhookSecret = "",
 }: {
   methods: AdminPaymentRow[];
   smsLogs?: AdminSmsLogRow[];
@@ -134,7 +135,7 @@ export function PaymentsAdminView({
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#121829]">Payment Methods &amp; Auto SMS Verification</h1>
+            <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Payment Methods &amp; Auto SMS Verification</h1>
             <p className="text-sm text-[#5A6175]">
               Configure bKash, Nagad, Rocket accounts, brand colors, and automated TrxID SMS matching.
             </p>
@@ -180,28 +181,12 @@ export function PaymentsAdminView({
             </h2>
           </div>
           <p className="text-xs text-[#5A6175] leading-relaxed">
-            Paste incoming bKash or Nagad payment SMS notifications (one per line) to instantly parse TrxID &amp; amount and auto-verify matching orders — OR point an Android SMS Forwarder app directly to the webhook below:
+            Connect the phone that receives bKash/Nagad payment SMS. Every incoming payment SMS is matched to the order with the same TrxID and amount, and the order is verified automatically.
           </p>
 
-          <div className="rounded-xl bg-[#121829] text-white p-3.5 space-y-1.5 text-xs font-mono">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[#FF7A33]">POST /api/payments/sms-webhook</span>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard.writeText(`${window.location.origin}/api/payments/sms-webhook`);
-                  setToast({ open: true, message: "Webhook URL copied" });
-                }}
-                className="inline-flex items-center gap-1 text-white/80 hover:text-white cursor-pointer"
-              >
-                <Copy className="h-3 w-3" /> Copy URL
-              </button>
-            </div>
-            <p className="text-white/75 break-all">
-              Header: x-forma-webhook-secret: {webhookSecret} (or ?secret={webhookSecret})
-            </p>
-          </div>
+          <SmsForwarderSetup webhookSecret={webhookSecret} onToast={(m) => setToast({ open: true, message: m })} />
 
+          <p className="text-xs font-semibold text-[#5A6175] pt-2 border-t border-[#F1F0EC]">Or paste an SMS manually:</p>
           <form onSubmit={submitSmsBatch} className="space-y-3">
             <textarea
               rows={4}

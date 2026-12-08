@@ -18,7 +18,7 @@ export default function GlobalError({
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full rounded-2xl border border-slate-200 bg-white p-8 shadow-sm text-center space-y-5">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF5A1F]/10 text-[#FF5A1F]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF7A30]/10 text-[#FF7A30]">
           <AlertTriangle className="h-6 w-6" aria-hidden="true" />
         </div>
         <div className="space-y-1.5">
@@ -34,7 +34,7 @@ export default function GlobalError({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#E04810] transition cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FF7A30] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#E8590C] transition cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Try again

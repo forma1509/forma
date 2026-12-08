@@ -35,7 +35,7 @@ insert into public.settings (key, value, is_public, description) values
   ('meta_pixel_id', '""'::jsonb, true, 'Meta Pixel ID (optional)'),
   ('ga4_id', '""'::jsonb, true, 'Google Analytics 4 measurement ID (optional)'),
   ('capi_access_token', '""'::jsonb, false, 'Server-only Meta Conversions API token'),
-  ('payment_sms_webhook_secret', '"forma-sms-verify-2026"'::jsonb, false, 'Webhook secret header for automated bKash/Nagad SMS forwarding'),
+  ('payment_sms_webhook_secret', '""'::jsonb, false, 'Webhook secret header for automated bKash/Nagad SMS forwarding'),
   (
     'master_build_prompt',
     to_jsonb(

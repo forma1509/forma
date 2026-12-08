@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -12,7 +13,27 @@ const smsPayloadSchema = z.object({
   sms: z.string().trim().min(6).max(1200).optional(),
   messages: z.array(z.string().trim().min(6).max(1200)).max(25).optional(),
   receivedAt: z.string().optional(),
+  // Sender of the SMS, as forwarded by apps like "SMS to URL Forwarder" / "SMS Forwarder"
+  from: z.string().trim().max(60).optional(),
+  sender: z.string().trim().max(60).optional(),
+  sentStamp: z.union([z.string(), z.number()]).optional(),
+  receivedStamp: z.union([z.string(), z.number()]).optional(),
 });
+
+/** Official MFS sender IDs. Anything else (a normal phone number) could be a spoofed SMS. */
+const TRUSTED_SENDERS = ["bkash", "nagad", "16247", "16167", "rocket", "16216", "dbbl"];
+
+function isTrustedSender(raw: string | undefined): boolean {
+  if (!raw) return true; // forwarder did not send a sender — rely on the app-side filter
+  const s = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return TRUSTED_SENDERS.some((t) => s === t || s.includes(t));
+}
+
+function safeEqual(a: string, b: string): boolean {
+  const ab = Buffer.from(a);
+  const bb = Buffer.from(b);
+  return ab.length === bb.length && timingSafeEqual(ab, bb);
+}
 
 export async function POST(request: Request) {
   const adminClient = createSupabaseAdminClient();
@@ -21,7 +42,7 @@ export async function POST(request: Request) {
   // Check authentication: valid Admin session OR x-forma-webhook-secret header OR ?secret=... query param
   let authorized = false;
   const authSession = await requireAdminApi();
-  if (!("error" in authSession)) {
+  if (authSession.admin) {
     authorized = true;
   } else {
     const providedSecret =
@@ -36,10 +57,17 @@ export async function POST(request: Request) {
 
     const configuredSecret =
       (typeof settingRow?.value === "string" && settingRow.value.trim()) ||
-      process.env.PAYMENT_SMS_WEBHOOK_SECRET ||
-      "forma-sms-verify-2026";
+      process.env.PAYMENT_SMS_WEBHOOK_SECRET?.trim() ||
+      "";
 
-    if (providedSecret && providedSecret === configuredSecret) {
+    // The old public default secret is never accepted.
+    if (
+      configuredSecret &&
+      configuredSecret !== "forma-sms-verify-2026" &&
+      configuredSecret.length >= 16 &&
+      providedSecret &&
+      safeEqual(providedSecret, configuredSecret)
+    ) {
       authorized = true;
     }
   }
@@ -77,6 +105,11 @@ export async function POST(request: Request) {
 
   if (rawList.length === 0) {
     return NextResponse.json({ error: "No SMS message provided." }, { status: 400 });
+  }
+
+  const senderId = parsed.data.from || parsed.data.sender;
+  if (!isTrustedSender(senderId)) {
+    return NextResponse.json({ ok: true, processed: 0, ignored: true, reason: "Sender is not an official bKash/Nagad/Rocket ID" });
   }
 
   const results = [];

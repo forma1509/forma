@@ -131,7 +131,7 @@ export function OrderConfirmationView({
             <p className="text-[11px] font-mono uppercase tracking-wider text-white/60">
               {businessName} OFFICIAL PAYMENT RECEIPT
             </p>
-            <p className="text-xl font-extrabold text-[#FF7A33] font-mono">{order.receiptNumber}</p>
+            <p className="text-xl font-extrabold text-[#FF7A30] font-mono">{order.receiptNumber}</p>
             <p className="text-xs text-white/75 mt-0.5">Order: {order.orderCode}</p>
           </div>
           <div className="text-right font-mono">
@@ -143,7 +143,7 @@ export function OrderConfirmationView({
                 year: "numeric",
               })}
             </p>
-            <p className="text-xs text-[#FF7A33] mt-1">
+            <p className="text-xs text-[#FF7A30] mt-1">
               Delivery: {formatNumber(order.deliveryDays, locale)} {dict.common.days}
             </p>
           </div>

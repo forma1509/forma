@@ -65,7 +65,7 @@ export function ReviewsAdminView({ reviews }: { reviews: AdminReviewRow[] }) {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Customer Reviews</h1>
+          <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Customer Reviews</h1>
           <p className="text-sm text-[#5A6175]">
             The testimonials section stays hidden on the public home page until at least one review is published.
           </p>

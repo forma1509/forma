@@ -11,21 +11,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", fullWidth = false, type = "button", ...props }, ref) => {
     const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
       primary:
-        "bg-[#E8590C] text-white hover:bg-[#cf4e08] active:bg-[#b84406] shadow-sm",
+        "bg-[#FF7A30] text-white hover:bg-[#E8590C] active:bg-[#C2410C] shadow-[0_8px_24px_-10px_rgba(255,122,48,.8)]",
       secondary:
-        "bg-[#F5F3F0] text-[#121829] hover:bg-[#e9e5df] border border-[#e0dcd4]",
+        "bg-[#F5F4F0] text-[#121829] hover:bg-[#ECEBE6] border border-[#E7E6E1]",
       outline:
-        "bg-white text-[#121829] border border-[#d6d3cb] hover:bg-[#F5F3F0]",
+        "bg-white text-[#121829] border border-[#E7E6E1] hover:border-[#cfcec8] hover:bg-[#FAFAF7]",
       ghost:
         "bg-transparent text-[#121829] hover:bg-[#121829]/5",
       dark:
-        "bg-[#121829] text-white hover:bg-[#1e2740] shadow-sm",
+        "bg-[#121829] text-white hover:bg-black shadow-sm",
     };
 
     const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
-      sm: "min-h-[44px] px-4 py-2 text-sm rounded-xl",
-      md: "min-h-[44px] px-5 py-2.5 text-base rounded-xl",
-      lg: "min-h-[48px] px-6 py-3 text-base rounded-2xl",
+      sm: "min-h-[44px] px-4 py-2 text-sm rounded-full",
+      md: "min-h-[44px] px-5 py-2.5 text-[15px] rounded-full",
+      lg: "min-h-[48px] px-6 py-3 text-base rounded-full",
     };
 
     return (
@@ -33,7 +33,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         className={cn(
-          "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8590C]",
+          "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A30]",
           variants[variant],
           sizes[size],
           fullWidth && "w-full",

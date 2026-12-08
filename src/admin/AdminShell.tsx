@@ -6,21 +6,33 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
   Box,
+  ChevronRight,
   CreditCard,
+  ExternalLink,
   LayoutDashboard,
   Layers,
   LogOut,
-  MoreHorizontal,
+  Menu,
   Package,
+  Search,
   Settings,
   ShoppingCart,
   Star,
   Tag,
   UserCheck,
   Users,
+  X,
 } from "lucide-react";
 import type { AdminUser } from "@/lib/adminAuth";
 import { cn } from "@/lib/utils";
+
+type NavItem = {
+  href: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  ownerOnly?: boolean;
+  badge?: number;
+};
 
 export function AdminShell({
   admin,
@@ -33,31 +45,61 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [moreOpen, setMoreOpen] = React.useState(false);
+  const [drawer, setDrawer] = React.useState(false);
+  const [q, setQ] = React.useState("");
+  const searchRef = React.useRef<HTMLInputElement>(null);
 
-  const navItems = [
-    { href: "/admin", label: "Dashboard", icon: LayoutDashboard, ownerOnly: false },
+  React.useEffect(() => setDrawer(false), [pathname]);
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const groups: Array<{ title: string; items: NavItem[] }> = [
     {
-      href: "/admin/orders",
-      label: "Orders",
-      icon: ShoppingCart,
-      badge: newOrdersCount > 0 ? newOrdersCount : undefined,
-      ownerOnly: false,
+      title: "Overview",
+      items: [{ href: "/admin", label: "Dashboard", icon: LayoutDashboard }],
     },
-    { href: "/admin/templates", label: "Templates", icon: Layers, ownerOnly: false },
-    { href: "/admin/features", label: "Features", icon: Box, ownerOnly: false },
-    { href: "/admin/packages", label: "Packages", icon: Package, ownerOnly: false },
-    { href: "/admin/coupons", label: "Coupons", icon: Tag, ownerOnly: false },
-    { href: "/admin/payments", label: "Payments & SMS", icon: CreditCard, ownerOnly: true },
-    { href: "/admin/clients", label: "Clients", icon: UserCheck, ownerOnly: false },
-    { href: "/admin/reviews", label: "Reviews", icon: Star, ownerOnly: false },
-    { href: "/admin/settings", label: "Settings", icon: Settings, ownerOnly: true },
-    { href: "/admin/users", label: "Admin users", icon: Users, ownerOnly: true },
-    { href: "/admin/activity", label: "Activity log", icon: Activity, ownerOnly: false },
-  ].filter((item) => !item.ownerOnly || admin.role === "owner");
+    {
+      title: "Sales",
+      items: [
+        { href: "/admin/orders", label: "Orders", icon: ShoppingCart, badge: newOrdersCount > 0 ? newOrdersCount : undefined },
+        { href: "/admin/payments", label: "Payments & SMS", icon: CreditCard, ownerOnly: true },
+        { href: "/admin/clients", label: "Clients", icon: UserCheck },
+        { href: "/admin/coupons", label: "Coupons", icon: Tag },
+      ],
+    },
+    {
+      title: "Catalog",
+      items: [
+        { href: "/admin/templates", label: "Templates", icon: Layers },
+        { href: "/admin/features", label: "Features", icon: Box },
+        { href: "/admin/packages", label: "Packages", icon: Package },
+        { href: "/admin/reviews", label: "Reviews", icon: Star },
+      ],
+    },
+    {
+      title: "System",
+      items: [
+        { href: "/admin/settings", label: "Settings", icon: Settings, ownerOnly: true },
+        { href: "/admin/users", label: "Admin users", icon: Users, ownerOnly: true },
+        { href: "/admin/activity", label: "Activity log", icon: Activity },
+      ],
+    },
+  ]
+    .map((g) => ({ ...g, items: g.items.filter((i) => !i.ownerOnly || admin.role === "owner") }))
+    .filter((g) => g.items.length > 0);
 
-  const isActive = (href: string) =>
-    href === "/admin" ? pathname === "/admin" : Boolean(pathname?.startsWith(href));
+  const all = groups.flatMap((g) => g.items);
+  const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : Boolean(pathname?.startsWith(href)));
+  const current = [...all].sort((a, b) => b.href.length - a.href.length).find((i) => isActive(i.href));
+  const isDetail = Boolean(current && pathname && pathname !== current.href);
 
   const handleSignOut = async (everywhere = false) => {
     await fetch("/api/admin/logout", {
@@ -69,230 +111,144 @@ export function AdminShell({
     router.refresh();
   };
 
-  return (
-    <div className="min-h-screen bg-[#F6F8FB] text-[#0B101B] flex flex-col lg:flex-row">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#0B101B] text-white border-r border-white/10">
-        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-          <Link href="/admin" className="inline-flex items-center gap-2.5 group">
-            <img
-              src="/brand/forma-logo-mark.png?v=2"
-              alt="Forma"
-              className="h-8 w-8 rounded-lg object-contain ring-1 ring-white/15"
-              width={32}
-              height={32}
-            />
-            <div className="leading-tight">
-              <span className="font-display text-base font-extrabold tracking-tight text-white block">
-                Forma Studio
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
-                Admin Control
-              </span>
-            </div>
-          </Link>
-          <span className="rounded-full bg-[#FF7A33]/20 px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#FF7A33]">
-            {admin.role}
+  const onSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const v = q.trim();
+    router.push(v ? `/admin/orders?q=${encodeURIComponent(v)}` : "/admin/orders");
+  };
+
+  const Sidebar = (
+    <div className="flex h-full flex-col">
+      <div className="px-5 h-16 flex items-center justify-between border-b border-white/[.07]">
+        <Link href="/admin" className="inline-flex items-center gap-2.5">
+          <img src="/brand/forma-logo-mark.png?v=2" alt="Forma" className="h-8 w-8 rounded-[9px] object-contain ring-1 ring-white/15" width={32} height={32} />
+          <span className="leading-tight">
+            <span className="block text-[15px] font-extrabold tracking-tight text-white">Forma</span>
+            <span className="block text-[11px] font-medium text-white/40">Admin</span>
           </span>
-        </div>
+        </Link>
+        <span className="rounded-md bg-white/[.07] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wide text-white/60">{admin.role}</span>
+      </div>
 
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Admin navigation">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "min-h-[44px] flex items-center justify-between gap-3 rounded-xl px-3.5 text-sm font-semibold transition-colors",
-                  active
-                    ? "bg-[#E8590C] text-white"
-                    : "text-white/75 hover:bg-white/10 hover:text-white"
-                )}
-              >
-                <span className="flex items-center gap-3">
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </span>
-                {item.badge ? (
-                  <span className="rounded-full bg-[#FF7A33] text-[#121829] px-2 py-0.5 text-[11px] font-extrabold">
-                    {item.badge}
-                  </span>
-                ) : null}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6" aria-label="Admin navigation">
+        {groups.map((g) => (
+          <div key={g.title}>
+            <p className="px-3 mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/30">{g.title}</p>
+            <div className="space-y-0.5">
+              {g.items.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                      "relative h-10 flex items-center justify-between gap-3 rounded-lg px-3 text-[13.5px] font-semibold transition-colors",
+                      active ? "bg-white/[.09] text-white" : "text-white/60 hover:bg-white/[.05] hover:text-white"
+                    )}
+                  >
+                    {active ? <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-[#FF7A30]" /> : null}
+                    <span className="flex items-center gap-3">
+                      <Icon className={cn("h-[17px] w-[17px] shrink-0", active ? "text-[#FF7A30]" : "")} aria-hidden="true" />
+                      {item.label}
+                    </span>
+                    {item.badge ? (
+                      <span className="min-w-[22px] h-[20px] px-1.5 rounded-full bg-[#FF7A30] text-white text-[11px] font-bold flex items-center justify-center">{item.badge}</span>
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      <div className="p-3 border-t border-white/[.07]">
+        <div className="flex items-center gap-3 rounded-xl px-2 py-2">
+          <span className="h-9 w-9 rounded-full bg-gradient-to-br from-[#FF7A30] to-[#E8590C] text-white font-bold flex items-center justify-center shrink-0">
+            {admin.fullName.slice(0, 1).toUpperCase()}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] font-bold text-white truncate">{admin.fullName}</p>
+            <p className="text-[11.5px] text-white/45 truncate">{admin.email}</p>
+          </div>
+          <button type="button" onClick={() => handleSignOut(false)} title="Sign out" className="h-8 w-8 rounded-lg text-white/50 hover:text-white hover:bg-white/[.07] flex items-center justify-center cursor-pointer">
+            <LogOut className="h-4 w-4" />
+          </button>
+        </div>
+        <button type="button" onClick={() => handleSignOut(true)} className="mt-1 w-full text-left px-3 py-1.5 text-[11.5px] text-white/35 hover:text-white/70 cursor-pointer">
+          Sign out from all devices
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#F5F5F2] text-[#121829]">
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:block fixed inset-y-0 left-0 w-[248px] bg-[#0E1424] z-30">{Sidebar}</aside>
+
+      {/* Mobile drawer */}
+      {drawer ? (
+        <div className="lg:hidden fixed inset-0 z-50 flex">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
+          <aside className="relative w-[272px] max-w-[85vw] bg-[#0E1424] h-full shadow-2xl">
+            <button type="button" onClick={() => setDrawer(false)} className="absolute right-3 top-4 h-8 w-8 rounded-lg text-white/60 hover:bg-white/10 flex items-center justify-center cursor-pointer" aria-label="Close menu">
+              <X className="h-4 w-4" />
+            </button>
+            {Sidebar}
+          </aside>
+        </div>
+      ) : null}
+
+      <div className="lg:pl-[248px] flex flex-col min-h-screen">
+        {/* Top bar */}
+        <header className="sticky top-0 z-20 h-16 bg-[#F5F5F2]/85 backdrop-blur-xl border-b border-[#E7E6E1]">
+          <div className="h-full px-4 sm:px-6 lg:px-8 flex items-center gap-4">
+            <button type="button" onClick={() => setDrawer(true)} className="lg:hidden h-10 w-10 rounded-xl border border-[#E7E6E1] bg-white flex items-center justify-center cursor-pointer" aria-label="Open menu">
+              <Menu className="h-5 w-5" />
+            </button>
+            <div className="min-w-0 flex items-center gap-1.5 text-[14px]">
+              {current ? (
+                <>
+                  <Link href={current.href} className={cn("font-bold truncate", isDetail ? "text-slate-500 hover:text-[#121829]" : "text-[#121829]")}>
+                    {current.label}
+                  </Link>
+                  {isDetail ? (
+                    <>
+                      <ChevronRight className="h-4 w-4 text-slate-400 shrink-0" />
+                      <span className="font-bold truncate font-mono text-[13px]">{pathname?.split("/").pop()?.slice(0, 12)}</span>
+                    </>
+                  ) : null}
+                </>
+              ) : null}
+            </div>
+            <form onSubmit={onSearch} className="hidden md:flex ml-auto relative w-full max-w-sm">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <input
+                ref={searchRef}
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search orders, customers, phone…"
+                className="w-full h-10 rounded-xl border border-[#E7E6E1] bg-white pl-10 pr-14 text-[13.5px] outline-none focus:border-[#FF7A30] focus:ring-4 focus:ring-[#FF7A30]/15 transition"
+              />
+              <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-[#E7E6E1] bg-[#F5F5F2] px-1.5 py-0.5 text-[10.5px] font-semibold text-slate-500">Ctrl K</kbd>
+            </form>
+            <div className="ml-auto md:ml-0 flex items-center gap-2">
+              {newOrdersCount > 0 ? (
+                <Link href="/admin/orders" className="hidden sm:inline-flex h-10 items-center gap-2 rounded-xl bg-[#FFF1E8] px-3.5 text-[13px] font-bold text-[#C2410C] hover:bg-[#FFE4D3]">
+                  <span className="h-2 w-2 rounded-full bg-[#FF7A30] animate-pulse" /> {newOrdersCount} new
+                </Link>
+              ) : null}
+              <Link href="/" target="_blank" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#121829] px-3.5 text-[13px] font-semibold text-white hover:bg-black">
+                <span className="hidden sm:inline">View site</span> <ExternalLink className="h-3.5 w-3.5" />
               </Link>
-            );
-          })}
-        </nav>
-
-        <div className="p-4 border-t border-white/10 space-y-2">
-          <div className="text-xs text-white/70 truncate">
-            <p className="font-bold text-white truncate">{admin.fullName}</p>
-            <p className="truncate">{admin.email}</p>
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => handleSignOut(false)}
-              className="min-h-[40px] flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 text-xs font-semibold text-white hover:bg-white/20 cursor-pointer"
-            >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Sign out</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSignOut(true)}
-              title="Sign out from all devices"
-              className="min-h-[40px] rounded-xl bg-white/5 px-2.5 text-[11px] font-semibold text-white/75 hover:bg-white/15 cursor-pointer"
-            >
-              All
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <div className="flex-1 lg:pl-64 pb-20 lg:pb-10 flex flex-col min-w-0">
-        {/* Desktop Top Studio Bar */}
-        <div className="hidden lg:flex sticky top-0 z-20 h-14 bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-6 items-center justify-between">
-          <div className="flex items-center gap-3 text-xs text-slate-500">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-semibold text-emerald-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live Workspace
-            </span>
-            <span className="font-mono text-[11px] text-slate-400">{pathname}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/admin/orders"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
-            >
-              Client Orders & Prompts
-            </Link>
-            <Link
-              href="/"
-              target="_blank"
-              className="rounded-lg bg-[#0B101B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1E293B] transition"
-            >
-              Open Live Site ↗
-            </Link>
-          </div>
-        </div>
-
-        {/* Mobile Top Bar */}
-        <header className="lg:hidden sticky top-0 z-30 h-14 bg-[#0B101B] text-white px-4 flex items-center justify-between border-b border-white/10">
-          <Link href="/admin" className="inline-flex items-center gap-2">
-            <img
-              src="/brand/forma-logo-mark.png?v=2"
-              alt="Forma"
-              className="h-7 w-7 rounded-lg object-contain ring-1 ring-white/15"
-              width={28}
-              height={28}
-            />
-            <span className="font-display text-base font-extrabold tracking-tight text-white">
-              Forma
-            </span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-white/75 capitalize">{admin.role}</span>
-            <button
-              type="button"
-              onClick={() => handleSignOut(false)}
-              className="min-h-[36px] inline-flex items-center gap-1 rounded-lg bg-white/10 px-2.5 text-xs font-semibold cursor-pointer"
-            >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Exit</span>
-            </button>
+            </div>
           </div>
         </header>
 
-        <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-6">{children}</main>
+        <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">{children}</main>
       </div>
-
-      {/* Mobile Bottom Navigation */}
-      <nav
-        aria-label="Mobile admin navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#d6d3cb] bg-white px-2 py-1.5 flex items-center justify-around"
-      >
-        {[
-          { href: "/admin", label: "Home", icon: LayoutDashboard },
-          {
-            href: "/admin/orders",
-            label: "Orders",
-            icon: ShoppingCart,
-            badge: newOrdersCount > 0 ? newOrdersCount : undefined,
-          },
-          { href: "/admin/templates", label: "Templates", icon: Layers },
-          ...(admin.role === "owner"
-            ? [{ href: "/admin/settings", label: "Settings", icon: Settings }]
-            : [{ href: "/admin/features", label: "Features", icon: Box }]),
-        ].map((item) => {
-          const Icon = item.icon;
-          const active = isActive(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-2 text-[11px] font-semibold relative",
-                active ? "text-[#E8590C]" : "text-[#5A6175]"
-              )}
-            >
-              <Icon className="h-5 w-5" aria-hidden="true" />
-              <span>{item.label}</span>
-              {"badge" in item && item.badge ? (
-                <span className="absolute -top-0.5 right-0 rounded-full bg-[#E8590C] text-white px-1.5 text-[10px] font-bold">
-                  {item.badge}
-                </span>
-              ) : null}
-            </Link>
-          );
-        })}
-
-        <button
-          type="button"
-          onClick={() => setMoreOpen((v) => !v)}
-          className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-2 text-[11px] font-semibold text-[#5A6175] cursor-pointer"
-        >
-          <MoreHorizontal className="h-5 w-5" aria-hidden="true" />
-          <span>More</span>
-        </button>
-      </nav>
-
-      {/* Mobile More Drawer */}
-      {moreOpen ? (
-        <div
-          className="lg:hidden fixed inset-0 z-50 bg-[#121829]/50 flex items-end"
-          onClick={() => setMoreOpen(false)}
-        >
-          <div
-            className="w-full rounded-t-2xl bg-white p-4 space-y-1 max-h-[70vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMoreOpen(false)}
-                  className="min-h-[44px] flex items-center justify-between rounded-xl px-3 text-sm font-semibold text-[#121829] hover:bg-[#F5F3F0]"
-                >
-                  <span className="flex items-center gap-3">
-                    <Icon className="h-4 w-4 text-[#E8590C]" aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </span>
-                  {item.badge ? (
-                    <span className="rounded-full bg-[#E8590C] text-white px-2 py-0.5 text-xs font-bold">
-                      {item.badge}
-                    </span>
-                  ) : null}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

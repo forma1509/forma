@@ -352,14 +352,14 @@ export function CustomizerWorkspace({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-5 pb-28 space-y-5">
+    <div className="mx-auto max-w-[1320px] px-4 sm:px-6 pt-6 pb-28 space-y-6">
       {/* Top toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Badge variant="orange">
             {locale === "bn" ? template.name_bn : template.name_en}
           </Badge>
-          <h1 className="mt-1.5 text-xl sm:text-2xl font-extrabold text-[#121829]">
+          <h1 className="f-display mt-2 text-[26px] sm:text-[34px] text-[#121829]">
             {locale === "bn" ? "আপনার ওয়েবসাইট কাস্টমাইজ করুন" : "Customize your website"}
           </h1>
         </div>
@@ -401,19 +401,19 @@ export function CustomizerWorkspace({
       {/* Main split layout: Mobile = Preview Top + Stepper Sheet Below | Desktop = Stepper Left + Preview Right */}
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
         {/* Live Preview (order-1 on mobile, order-2 on desktop) */}
-        <div className="order-1 lg:order-2 lg:col-span-6 lg:sticky lg:top-20 min-w-0 space-y-3">
+        <div className="order-1 lg:order-2 lg:col-span-7 lg:sticky lg:top-24 min-w-0 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#121829]">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               <span>{locale === "bn" ? "রিয়েল-টাইম লাইভ বিল্ড" : "Real-time live site preview"}</span>
             </span>
-            <div className="inline-flex rounded-xl border border-[#d6d3cb] bg-white p-1">
+            <div className="inline-flex rounded-full border border-[#E7E6E1] bg-[#F5F4F0] p-1">
               <button
                 type="button"
                 onClick={() => setViewport("phone")}
                 className={cn(
-                  "min-h-[36px] inline-flex items-center gap-1.5 rounded-lg px-3 text-xs font-bold cursor-pointer",
-                  viewport === "phone" ? "bg-[#121829] text-white" : "text-[#5A6175]"
+                  "min-h-[34px] inline-flex items-center gap-1.5 rounded-full px-3.5 text-xs font-bold cursor-pointer transition",
+                  viewport === "phone" ? "bg-white text-[#121829] shadow-sm" : "text-[#5A6175]"
                 )}
               >
                 <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -423,8 +423,8 @@ export function CustomizerWorkspace({
                 type="button"
                 onClick={() => setViewport("desktop")}
                 className={cn(
-                  "min-h-[36px] inline-flex items-center gap-1.5 rounded-lg px-3 text-xs font-bold cursor-pointer",
-                  viewport === "desktop" ? "bg-[#121829] text-white" : "text-[#5A6175]"
+                  "min-h-[34px] inline-flex items-center gap-1.5 rounded-full px-3.5 text-xs font-bold cursor-pointer transition",
+                  viewport === "desktop" ? "bg-white text-[#121829] shadow-sm" : "text-[#5A6175]"
                 )}
               >
                 <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
@@ -442,8 +442,7 @@ export function CustomizerWorkspace({
                 .slice(0, 18) || "myshop"
             }.com.bd`}
           >
-            <div className="p-2 bg-[#f5f3f0]">
-              <TemplatePreview
+            <TemplatePreview
                 template={template}
                 locale={locale}
                 mode="interactive"
@@ -476,12 +475,11 @@ export function CustomizerWorkspace({
                   includedPages: state.includedPages,
                 }}
               />
-            </div>
           </DeviceFrame>
         </div>
 
         {/* Stepper Control Panel (order-2 on mobile, order-1 on desktop) */}
-        <div className="order-2 lg:order-1 lg:col-span-6 min-w-0 space-y-4">
+        <div className="order-2 lg:order-1 lg:col-span-5 min-w-0 space-y-4">
           <Stepper steps={steps} currentIndex={step} onStepClick={setStep} />
 
           <Card className="space-y-5">

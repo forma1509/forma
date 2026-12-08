@@ -85,7 +85,7 @@ export function CouponsAdminView({ coupons }: { coupons: AdminCouponRow[] }) {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Domain &amp; Order Coupons</h1>
+          <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Domain &amp; Order Coupons</h1>
           <p className="text-sm text-[#5A6175]">
             Create discount codes for domain registration or total store packages.
           </p>

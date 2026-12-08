@@ -10,9 +10,9 @@ export function Card({ className, padded = true, interactive = false, ...props }
   return (
     <div
       className={cn(
-        "rounded-2xl bg-white border border-[#e5e2db] shadow-[0_8px_28px_rgba(18,24,41,0.05)]",
+        "rounded-[22px] bg-white border border-[#E7E6E1] shadow-[0_1px_2px_rgba(18,24,41,0.04)]",
         interactive &&
-          "transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(18,24,41,0.09)] hover:border-[#d6d0c4]",
+          "transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(18,24,41,0.25)] hover:border-[#d9d8d2]",
         padded && "p-5 sm:p-6",
         className
       )}

@@ -64,7 +64,7 @@ export default function AdminErrorBoundary({
           </button>
           <Link
             href="/"
-            className="text-xs font-semibold text-[#FF5A1F] hover:underline px-2 py-1"
+            className="text-xs font-semibold text-[#FF7A30] hover:underline px-2 py-1"
           >
             Back to site
           </Link>

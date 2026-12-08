@@ -2,15 +2,29 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Globe, Layers, Search, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Search, SearchX, Sparkles, X } from "lucide-react";
 import { useLanguage } from "@/components/layout/LanguageProvider";
-import { Badge, Button, Card, EmptyState, PriceTag } from "@/components/ui";
-import { DeviceFrame } from "@/templates/DeviceFrame";
-import { TemplatePreview } from "@/templates/TemplatePreview";
 import { EXTRA_FLEXIBLE_NICHES } from "@/templates/demoCatalog";
+import { layoutForShopType, type SFLayout } from "@/templates/storefront/types";
 import { TemplateQuickPreviewModal } from "./TemplateQuickPreviewModal";
+import { TemplateCard } from "./TemplateCard";
 import type { PublicTemplate } from "@/lib/catalog";
+import { formatNumber } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+
+const STYLE_FILTERS: Array<{ id: SFLayout | "all"; bn: string; en: string; swatch: string }> = [
+  { id: "all", bn: "সব স্টাইল", en: "All styles", swatch: "linear-gradient(135deg,#121829 50%,#FF7A30 50%)" },
+  { id: "editorial", bn: "এডিটোরিয়াল", en: "Editorial", swatch: "#E9DFD1" },
+  { id: "luxury", bn: "লাক্সারি", en: "Luxury", swatch: "linear-gradient(135deg,#0D0C0A 55%,#C9A24B 55%)" },
+  { id: "tech", bn: "ডার্ক টেক", en: "Dark tech", swatch: "linear-gradient(135deg,#07090F 55%,#FF7A30 55%)" },
+  { id: "botanical", bn: "সফট বিউটি", en: "Soft beauty", swatch: "#F7D9CF" },
+  { id: "playful", bn: "প্লেফুল", en: "Playful", swatch: "linear-gradient(135deg,#FFD84D 50%,#7CD4FF 50%)" },
+  { id: "warm", bn: "ওয়ার্ম", en: "Warm", swatch: "#C47A3A" },
+  { id: "organic", bn: "সুপারশপ", en: "Supershop", swatch: "#2F6B3A" },
+  { id: "street", bn: "স্ট্রিট", en: "Street", swatch: "#0B0B0B" },
+  { id: "curated", bn: "কিউরেটেড", en: "Curated", swatch: "#7C3AED" },
+  { id: "clinic", bn: "ক্লিনিক্যাল", en: "Clinical", swatch: "#0E8F7E" },
+];
 
 export function TemplatesGalleryView({
   templates,
@@ -22,10 +36,12 @@ export function TemplatesGalleryView({
   initialShop?: string;
 }) {
   const { locale, dict } = useLanguage();
-  const [selectedType, setSelectedType] = React.useState<string>("all");
-  const [selectedTag, setSelectedTag] = React.useState<string>("all");
+  const bn = locale === "bn";
+  const L = (b: string, e: string) => (bn ? b : e);
+  const [type, setType] = React.useState("all");
+  const [style, setStyle] = React.useState<SFLayout | "all">("all");
   const [query, setQuery] = React.useState("");
-  const [previewTemplate, setPreviewTemplate] = React.useState<PublicTemplate | null>(null);
+  const [preview, setPreview] = React.useState<PublicTemplate | null>(null);
   const [preferredDomain, setPreferredDomain] = React.useState(initialDomain ?? "");
 
   React.useEffect(() => {
@@ -38,293 +54,183 @@ export function TemplatesGalleryView({
         if (stored) setPreferredDomain(stored);
       }
     } catch {
-      // Ignore storage errors
+      /* ignore */
     }
   }, [initialDomain]);
 
-  const shopTypes = React.useMemo(
-    () => Array.from(new Set(templates.map((t) => t.shop_type))),
-    [templates]
-  );
-
-  const styleTags = React.useMemo(
-    () => Array.from(new Set(templates.flatMap((t) => t.style_tags ?? []))),
-    [templates]
-  );
+  const shopTypes = React.useMemo(() => Array.from(new Set(templates.map((t) => t.shop_type))), [templates]);
+  const availableStyles = React.useMemo(() => new Set(templates.map((t) => layoutForShopType(t.shop_type))), [templates]);
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase();
     return templates.filter((t) => {
-      if (selectedType !== "all" && t.shop_type !== selectedType) return false;
-      if (selectedTag !== "all" && !(t.style_tags ?? []).includes(selectedTag)) return false;
+      if (type !== "all" && t.shop_type !== type) return false;
+      if (style !== "all" && layoutForShopType(t.shop_type) !== style) return false;
       if (!q) return true;
-      const haystack = [
-        t.name_bn,
-        t.name_en,
-        t.description_bn,
-        t.description_en,
-        t.shop_type,
-        dict.templates.shopTypes[t.shop_type] ?? "",
-        ...(t.style_tags ?? []),
-      ]
+      return [t.name_bn, t.name_en, t.description_bn, t.description_en, t.shop_type, dict.templates.shopTypes[t.shop_type] ?? "", ...(t.style_tags ?? [])]
         .join(" ")
-        .toLowerCase();
-      return haystack.includes(q);
+        .toLowerCase()
+        .includes(q);
     });
-  }, [templates, selectedType, selectedTag, query, dict.templates.shopTypes]);
+  }, [templates, type, style, query, dict.templates.shopTypes]);
 
   const reset = () => {
-    setSelectedType("all");
-    setSelectedTag("all");
+    setType("all");
+    setStyle("all");
     setQuery("");
   };
+  const customizeQuery = initialShop ? `shopName=${encodeURIComponent(initialShop)}` : undefined;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12 space-y-6">
-      {previewTemplate ? (
-        <TemplateQuickPreviewModal
-          template={previewTemplate}
-          locale={locale}
-          onClose={() => setPreviewTemplate(null)}
-        />
-      ) : null}
-      <div className="space-y-2 max-w-2xl">
-        <Badge variant="navy">{dict.templates.badge}</Badge>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
-          {dict.templates.title}
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600">{dict.templates.subtitle}</p>
-      </div>
+    <>
+      {preview ? <TemplateQuickPreviewModal template={preview} locale={locale} onClose={() => setPreview(null)} /> : null}
 
-      {preferredDomain ? (
-        <div className="rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/80 via-white to-sky-50/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#0F172A]">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
-            <span>
-              {locale === "bn" ? "নির্বাচিত ডোমেইন:" : "Selected Domain:"}{" "}
-              <span className="font-mono text-sky-700">{preferredDomain}</span>
+      {/* Header */}
+      <section className="relative overflow-hidden border-b border-[#E7E6E1] bg-white">
+        <div className="absolute inset-0 forma-grid-bg opacity-50 [mask-image:radial-gradient(ellipse_at_top,#000_20%,transparent_70%)]" />
+        <div className="relative f-container pt-14 sm:pt-20 pb-10">
+          <div className="max-w-3xl">
+            <span className="f-eyebrow">
+              <Sparkles className="h-4 w-4" /> {L(`${formatNumber(templates.length, locale)}টি টেমপ্লেট`, `${templates.length} templates`)}
             </span>
-          </div>
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium">
-            <Globe className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
-            {locale === "bn"
-              ? "যেকোনো টেমপ্লেটে Customize ক্লিক করে এগিয়ে যান"
-              : "Click Customize on any template below to attach it to your order"}
-          </span>
-        </div>
-      ) : null}
-
-      {/* Filters & Search */}
-      <div className="space-y-4">
-        <div className="relative max-w-md">
-          <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6175]"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={dict.templates.searchPlaceholder}
-            aria-label={dict.templates.searchPlaceholder}
-            className="min-h-[44px] w-full rounded-xl border border-[#d6d3cb] bg-white pl-10 pr-4 text-base text-[#121829] placeholder:text-[#5A6175]/70 focus-visible:outline-2 focus-visible:outline-[#E8590C]"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setSelectedType("all")}
-            className={cn(
-              "min-h-[44px] rounded-xl px-4 text-sm font-semibold whitespace-nowrap border cursor-pointer transition-colors",
-              selectedType === "all"
-                ? "bg-[#121829] text-white border-[#121829]"
-                : "bg-white text-[#121829] border-[#d6d3cb]"
-            )}
-          >
-            {dict.templates.allTypes}
-          </button>
-          {shopTypes.map((type) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => setSelectedType(type)}
-              className={cn(
-                "min-h-[44px] rounded-xl px-4 text-sm font-semibold whitespace-nowrap border cursor-pointer transition-colors",
-                selectedType === type
-                  ? "bg-[#121829] text-white border-[#121829]"
-                  : "bg-white text-[#121829] border-[#d6d3cb]"
+            <h1 className="f-display mt-4 text-[38px] sm:text-[60px] text-[#121829]">
+              {L("আপনার ব্যবসার জন্য ", "Find the design that ")}
+              <span className="f-serif-accent text-[#FF7A30]">{L("সঠিক ডিজাইন", "fits your brand")}</span>
+            </h1>
+            <p className="mt-4 text-[16.5px] text-slate-600 max-w-2xl">
+              {L(
+                "প্রতিটি টেমপ্লেটে শপ, প্রোডাক্ট, কার্ট, চেকআউট আর অর্ডার ট্র্যাকিং পেজ আছে। লাইভ প্রিভিউতে ক্লিক করে পুরো সাইট ঘুরে দেখুন।",
+                "Every template ships with shop, product, cart, checkout and order-tracking pages. Open a live preview and click through the whole site."
               )}
-            >
-              {dict.templates.shopTypes[type] ?? type}
-            </button>
-          ))}
-        </div>
-
-        {styleTags.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSelectedTag("all")}
-              className={cn(
-                "min-h-[36px] rounded-full px-3 text-xs font-semibold border cursor-pointer",
-                selectedTag === "all"
-                  ? "bg-[#E8590C] text-white border-[#E8590C]"
-                  : "bg-white text-[#5A6175] border-[#d6d3cb]"
-              )}
-            >
-              #all
-            </button>
-            {styleTags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => setSelectedTag(tag === selectedTag ? "all" : tag)}
-                className={cn(
-                  "min-h-[36px] rounded-full px-3 text-xs font-semibold border cursor-pointer",
-                  selectedTag === tag
-                    ? "bg-[#E8590C] text-white border-[#E8590C]"
-                    : "bg-white text-[#5A6175] border-[#d6d3cb]"
-                )}
-              >
-                #{tag}
-              </button>
-            ))}
+            </p>
           </div>
-        ) : null}
-      </div>
 
-      {/* Results */}
-      {filtered.length === 0 ? (
-        <EmptyState
-          icon={<Sparkles className="h-6 w-6" />}
-          title={dict.templates.emptyTitle}
-          description={dict.templates.emptyBody}
-          action={
-            <Button variant="primary" onClick={reset}>
-              {dict.templates.resetFilters}
-            </Button>
-          }
-        />
-      ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((template) => (
-            <Card interactive key={template.id} padded={false} className="overflow-hidden flex flex-col !border-slate-200/90 !bg-white !shadow-xs hover:!shadow-md transition-shadow">
-              <button
-                type="button"
-                onClick={() => setPreviewTemplate(template)}
-                className="block w-full text-left p-3 bg-slate-100/80 border-b border-slate-200/80 group cursor-pointer"
-                aria-label={`Live preview ${locale === "bn" ? template.name_bn : template.name_en}`}
-              >
-                <DeviceFrame
-                  mode="browser"
-                  urlLabel={`${template.slug.split("-")[0]}.com.bd`}
-                  className="shadow-sm group-hover:shadow-md transition-shadow"
+          <div className="mt-8 flex flex-col lg:flex-row gap-3 lg:items-center">
+            <div className="relative w-full lg:max-w-md">
+              <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-slate-400" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={L("খুঁজুন: শাড়ি, কেক, গ্যাজেট…", "Search: saree, cakes, gadgets…")}
+                className="w-full h-[52px] rounded-full border border-[#E7E6E1] bg-white pl-11 pr-11 text-[15px] text-[#121829] outline-none focus:border-[#FF7A30] focus:ring-4 focus:ring-[#FF7A30]/15 transition"
+              />
+              {query ? (
+                <button type="button" onClick={() => setQuery("")} className="absolute right-3 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full hover:bg-slate-100 flex items-center justify-center cursor-pointer" aria-label="clear">
+                  <X className="h-4 w-4 text-slate-500" />
+                </button>
+              ) : null}
+            </div>
+            <div className="flex gap-2 overflow-x-auto pb-1 lg:pb-0">
+              {STYLE_FILTERS.filter((s) => s.id === "all" || availableStyles.has(s.id as SFLayout)).map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setStyle(s.id)}
+                  className={cn(
+                    "shrink-0 h-10 pl-1.5 pr-4 rounded-full border text-[13px] font-semibold inline-flex items-center gap-2 cursor-pointer transition",
+                    style === s.id ? "bg-[#121829] text-white border-[#121829]" : "bg-white text-slate-600 border-[#E7E6E1] hover:border-slate-300"
+                  )}
                 >
-                  <div className="p-2 bg-[#F8FAFC]">
-                    <TemplatePreview template={template} locale={locale} mode="thumbnail" />
-                  </div>
-                </DeviceFrame>
-              </button>
-              <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-xs font-semibold text-slate-500">
-                      {dict.templates.shopTypes[template.shop_type] ?? template.shop_type}
-                    </span>
-                    <div className="flex gap-1.5">
-                      {template.is_featured ? (
-                        <Badge variant="orange">{dict.templates.popularBadge}</Badge>
-                      ) : null}
-                      {template.is_new ? (
-                        <Badge variant="navy">{dict.templates.newBadge}</Badge>
-                      ) : null}
-                    </div>
-                  </div>
-                  <h2 className="text-lg font-extrabold text-[#0B101B]">
-                    {locale === "bn" ? template.name_bn : template.name_en}
-                  </h2>
-                  <p className="text-sm text-slate-600">
-                    {locale === "bn" ? template.description_bn : template.description_en}
-                  </p>
-                </div>
+                  <span className="h-7 w-7 rounded-full ring-1 ring-black/10" style={{ background: s.swatch }} />
+                  {bn ? s.bn : s.en}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <div className="space-y-3 pt-2 border-t border-slate-100">
-                  <div className="flex items-center justify-between">
-                    <PriceTag
-                      amount={template.base_price}
-                      locale={locale}
-                      prefix={dict.common.startingFrom}
-                      size="md"
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setPreviewTemplate(template)}
-                      className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-[#0B101B] hover:bg-slate-50 cursor-pointer transition-colors"
-                    >
-                      {dict.templates.previewCta}
-                    </button>
-                    <Link
-                      href={
-                        initialShop
-                          ? `/customize/${template.slug}?shopName=${encodeURIComponent(initialShop)}`
-                          : `/customize/${template.slug}`
-                      }
-                      className="min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl bg-[#0F172A] px-3 text-xs font-bold text-white hover:bg-[#0284C7] transition-colors"
-                    >
-                      <span>{dict.templates.customizeCta}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </Card>
+      {/* Sticky niche bar */}
+      <div className="sticky top-[68px] z-30 border-b border-[#E7E6E1] bg-[#FAFAF7]/90 backdrop-blur-xl">
+        <div className="f-container flex gap-1.5 overflow-x-auto py-3">
+          {["all", ...shopTypes].map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setType(s)}
+              className={cn(
+                "shrink-0 h-9 px-4 rounded-full text-[13.5px] font-semibold transition cursor-pointer",
+                type === s ? "bg-[#FF7A30] text-white shadow-[0_6px_20px_-8px_rgba(255,122,48,.8)]" : "text-slate-600 hover:bg-white hover:text-[#121829]"
+              )}
+            >
+              {s === "all" ? L("সবগুলো", "All") : dict.templates.shopTypes[s] ?? s}
+            </button>
           ))}
         </div>
-      )}
-
-      {/* Extra Flexible Categories & Custom Business */}
-      <div className="rounded-2xl bg-[#121829] forma-dark-grid text-white p-5 sm:p-6 space-y-3 border border-white/10">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF7A33]">
-          <Layers className="h-4 w-4" aria-hidden="true" />
-          <span>
-            {locale === "bn"
-              ? "আরও ব্যবসা ও কাস্টম ক্যাটাগরি"
-              : "More Categories & Custom Businesses"}
-          </span>
-        </div>
-        <p className="text-xs sm:text-sm text-white/80 max-w-2xl">
-          {locale === "bn"
-            ? "যেকোনো ব্যবসার জন্য যেকোনো টেমপ্লেট বেছে নিয়ে নিজের নাম, ছবি ও ক্যাটাগরি বসিয়ে নিতে পারবেন:"
-            : "Every template adapts to your exact products, shop name, and colors — pick any category below to start immediately:"}
-        </p>
-        <div className="flex flex-wrap gap-2 pt-1">
-          {EXTRA_FLEXIBLE_NICHES.map((niche) => {
-            const params = new URLSearchParams({
-              shopName: locale === "bn" ? niche.sampleShopBn : niche.sampleShopEn,
-              primary: niche.primary,
-              accent: niche.accent,
-            });
-            return (
-              <Link
-                key={niche.id}
-                href={`/customize/${niche.baseTemplateSlug}?${params.toString()}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 text-xs font-bold text-white transition-colors"
-              >
-                <span
-                  className="h-2.5 w-2.5 rounded-full shrink-0"
-                  style={{ backgroundColor: niche.accent }}
-                  aria-hidden="true"
-                />
-                <span>{locale === "bn" ? niche.labelBn : niche.labelEn}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-white/70" aria-hidden="true" />
-              </Link>
-            );
-          })}
-        </div>
       </div>
-    </section>
+
+      <section className="bg-[#FAFAF7] py-10 sm:py-14">
+        <div className="f-container">
+          {preferredDomain ? (
+            <div className="mb-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-[14px]">
+              <span className="flex items-center gap-2 font-semibold text-[#121829]">
+                <CheckCircle2 className="h-4.5 w-4.5 text-emerald-600" />
+                {L("নির্বাচিত ডোমেইন:", "Selected domain:")} <span className="font-mono text-emerald-800">{preferredDomain}</span>
+              </span>
+              <span className="text-slate-600">{L("যেকোনো টেমপ্লেটে কাস্টমাইজ চাপলে এটি অর্ডারে যুক্ত হবে", "Hit Customize on any template to attach it to your order")}</span>
+            </div>
+          ) : null}
+
+          <div className="flex items-center justify-between mb-6">
+            <p className="text-[14px] text-slate-500">
+              {L(`${formatNumber(filtered.length, locale)}টি টেমপ্লেট পাওয়া গেছে`, `${filtered.length} templates`)}
+            </p>
+            {type !== "all" || style !== "all" || query ? (
+              <button type="button" onClick={reset} className="text-[13.5px] font-semibold text-[#C2410C] hover:underline cursor-pointer">
+                {L("ফিল্টার মুছুন", "Clear filters")}
+              </button>
+            ) : null}
+          </div>
+
+          {filtered.length === 0 ? (
+            <div className="rounded-[28px] border border-dashed border-[#d9d8d2] bg-white py-20 text-center">
+              <SearchX className="mx-auto h-10 w-10 text-slate-300" />
+              <p className="mt-4 text-[18px] font-bold text-[#121829]">{L("কোনো টেমপ্লেট মেলেনি", "No templates match")}</p>
+              <p className="mt-1 text-[14px] text-slate-500">{L("অন্য শব্দ দিয়ে খুঁজুন বা ফিল্টার মুছে দিন।", "Try another word or clear the filters.")}</p>
+              <button type="button" onClick={reset} className="f-btn f-btn-dark mt-6 h-11 cursor-pointer">
+                {L("সব টেমপ্লেট দেখুন", "Show all templates")}
+              </button>
+            </div>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((t) => (
+                <TemplateCard key={t.id} template={t} locale={locale} onPreview={setPreview} query={customizeQuery} />
+              ))}
+            </div>
+          )}
+
+          {/* Other businesses */}
+          <div className="mt-16 relative overflow-hidden rounded-[32px] f-hero-bg f-noise p-8 sm:p-12 text-white">
+            <div className="absolute inset-0 f-grid-lines opacity-50" />
+            <div className="relative grid lg:grid-cols-[1fr_1.2fr] gap-8 items-center">
+              <div>
+                <h2 className="f-display text-[30px] sm:text-[40px]">
+                  {L("আপনার ব্যবসা তালিকায় নেই?", "Don’t see your business?")}
+                </h2>
+                <p className="mt-3 text-[15.5px] text-white/65">
+                  {L("সমস্যা নেই। যেকোনো টেমপ্লেট আপনার পণ্য, নাম আর রং অনুযায়ী সাজিয়ে নেওয়া যায়। নিচের যেকোনোটা দিয়ে শুরু করুন।", "No problem — every template adapts to your products, name and colours. Start from any of these.")}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {EXTRA_FLEXIBLE_NICHES.map((niche) => {
+                  const params = new URLSearchParams({ shopName: bn ? niche.sampleShopBn : niche.sampleShopEn, primary: niche.primary, accent: niche.accent });
+                  return (
+                    <Link
+                      key={niche.id}
+                      href={`/customize/${niche.baseTemplateSlug}?${params.toString()}`}
+                      className="inline-flex items-center gap-2 h-11 rounded-full bg-white/[.07] hover:bg-white/[.14] border border-white/12 pl-3 pr-4 text-[14px] font-semibold transition-colors"
+                    >
+                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: niche.accent }} />
+                      {bn ? niche.labelBn : niche.labelEn}
+                      <ArrowRight className="h-4 w-4 text-white/50" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

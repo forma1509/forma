@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { StatusPill } from "./ui";
 import { QuickCopyPromptButton, OrderPromptQuickModal } from "./OrderPromptQuickModal";
 import { useRouter } from "next/navigation";
 import {
@@ -245,11 +246,9 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
             <span>Back to orders</span>
           </Link>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-extrabold text-[#121829]">{order.order_code}</h1>
-            <Badge variant="navy">{order.status}</Badge>
-            <Badge variant={order.payment_status === "verified" ? "success" : "orange"}>
-              Payment: {order.payment_status}
-            </Badge>
+            <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829] font-mono">{order.order_code}</h1>
+            <StatusPill status={order.status} />
+            <StatusPill status={order.payment_status} />
           </div>
           <p className="text-sm text-[#5A6175]">
             {order.business_name} · {order.customer_name}
@@ -260,7 +259,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
         <div className="flex flex-wrap gap-2">
           <a
             href={`tel:${order.phone}`}
-            className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl border border-[#d6d3cb] bg-white px-3.5 text-xs font-bold text-[#121829]"
+            className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl border border-[#E7E6E1] bg-white px-3.5 text-[13px] font-semibold text-[#121829] hover:border-slate-300"
           >
             <Phone className="h-3.5 w-3.5 text-[#E8590C]" aria-hidden="true" />
             <span>Call</span>
@@ -269,7 +268,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
             href={`https://wa.me/${callWaDigits}`}
             target="_blank"
             rel="noreferrer"
-            className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#E8590C] px-3.5 text-xs font-bold text-white"
+            className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3.5 text-[13px] font-bold text-white hover:brightness-95"
           >
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>WhatsApp</span>
@@ -277,7 +276,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
           {order.email ? (
             <a
               href={`mailto:${order.email}`}
-              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl border border-[#d6d3cb] bg-white px-3.5 text-xs font-bold text-[#121829]"
+              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl border border-[#E7E6E1] bg-white px-3.5 text-[13px] font-semibold text-[#121829] hover:border-slate-300"
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Email</span>
@@ -290,7 +289,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="flex gap-1 overflow-x-auto border-b border-[#E7E6E1]">
         {(
           [
             { id: "overview", label: "Overview & Payment" },
@@ -304,10 +303,10 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
             type="button"
             onClick={() => setTab(t.id)}
             className={cn(
-              "min-h-[44px] rounded-xl px-4 text-xs font-bold whitespace-nowrap cursor-pointer border",
+              "relative h-11 px-4 text-[13.5px] font-semibold whitespace-nowrap cursor-pointer transition-colors",
               tab === t.id
-                ? "bg-[#121829] text-white border-[#121829]"
-                : "bg-white text-[#5A6175] border-[#d6d3cb]"
+                ? "text-[#121829] after:absolute after:inset-x-2 after:-bottom-px after:h-[2px] after:rounded-full after:bg-[#FF7A30]"
+                : "text-slate-500 hover:text-[#121829]"
             )}
           >
             {t.label}
@@ -321,7 +320,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
           {/* Ready-to-copy A-Z Build Prompt Command Banner */}
           <div className="rounded-2xl bg-[#0B101B] text-white p-5 border border-white/10 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#FF7A45]">
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#FF7A30]">
                 <span>Ready-to-Copy Client Build Prompt (A–Z)</span>
               </div>
               <p className="text-sm font-semibold text-white">
@@ -332,7 +331,7 @@ export function OrderDetailView({ data }: { data: OrderDetailData }) {
               <QuickCopyPromptButton
                 orderId={order.id}
                 label="Copy A–Z Prompt"
-                className="!bg-[#FF5A1F] !text-white !border-[#FF5A1F] hover:!bg-[#E04810] !px-4 !py-2 !rounded-xl !text-xs !font-bold"
+                className="!bg-[#FF7A30] !text-white !border-[#FF7A30] hover:!bg-[#E8590C] !px-4 !py-2 !rounded-xl !text-xs !font-bold"
               />
               <button
                 type="button"

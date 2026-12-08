@@ -30,18 +30,18 @@ export function Stepper({ steps, currentIndex, onStepClick, className }: Stepper
                 disabled={!clickable}
                 onClick={() => clickable && onStepClick?.(index)}
                 className={cn(
-                  "min-h-[44px] inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8590C]",
+                  "min-h-[40px] inline-flex items-center gap-2 rounded-full pl-1.5 pr-3.5 py-1.5 text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8590C]",
                   isCurrent && "bg-[#121829] text-white",
                   isCompleted && "bg-[#E8590C]/10 text-[#b84406]",
-                  !isCurrent && !isCompleted && "bg-white text-[#5A6175] border border-[#e5e2db]",
+                  !isCurrent && !isCompleted && "bg-white text-[#5A6175] border border-[#E7E6E1]",
                   clickable ? "cursor-pointer" : "cursor-default"
                 )}
                 aria-current={isCurrent ? "step" : undefined}
               >
                 <span
                   className={cn(
-                    "inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold",
-                    isCurrent && "bg-[#FF7A33] text-[#121829]",
+                    "inline-flex h-7 w-7 items-center justify-center rounded-full text-[11.5px] font-bold",
+                    isCurrent && "bg-[#FF7A30] text-white",
                     isCompleted && "bg-[#E8590C] text-white",
                     !isCurrent && !isCompleted && "bg-[#F5F3F0] text-[#5A6175]"
                   )}

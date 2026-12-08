@@ -134,18 +134,18 @@ export function AdminLoginView({
 
         <div className="relative z-10 space-y-5 max-w-lg">
           <h2 className="text-4xl font-extrabold leading-[1.1]">
-            Control every <span className="font-editorial text-[#FF7A33] font-normal">storefront</span>, order & theme from one place.
+            Control every <span className="font-editorial text-[#FF7A30] font-normal">storefront</span>, order & theme from one place.
           </h2>
           <p className="text-sm text-white/75 leading-relaxed">
             Manage client shop orders, verify bKash &amp; Nagad TrxID proofs, customize global typography &amp; palette, and export build prompts.
           </p>
           <div className="grid grid-cols-2 gap-3 pt-2">
             <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
-              <p className="font-mono text-xs text-[#FF7A33] font-bold">01 / ORDERS</p>
+              <p className="font-mono text-xs text-[#FF7A30] font-bold">01 / ORDERS</p>
               <p className="text-xs font-semibold text-white mt-1">Live status &amp; ZIP assets</p>
             </div>
             <div className="rounded-xl bg-white/5 border border-white/10 p-3.5">
-              <p className="font-mono text-xs text-[#FF7A33] font-bold">02 / BRANDING</p>
+              <p className="font-mono text-xs text-[#FF7A30] font-bold">02 / BRANDING</p>
               <p className="text-xs font-semibold text-white mt-1">Fonts, colors &amp; Meta CAPI</p>
             </div>
           </div>

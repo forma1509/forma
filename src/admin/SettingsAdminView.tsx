@@ -12,6 +12,8 @@ export interface AdminSettingsData {
   faqs: Array<PublicFaq & { is_active: boolean }>;
 }
 
+const SECTIONS = [{ id: "brand", label: "Business & contacts" }, { id: "orders-seo", label: "Orders, SEO & tracking" }, { id: "prompt", label: "Master build prompt" }, { id: "pages", label: "Info & policy pages" }, { id: "faqs", label: "FAQs" }];
+
 export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
   const router = useRouter();
   const s = data.settingsMap;
@@ -125,9 +127,9 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="sticky top-16 z-10 -mx-1 px-1 py-3 bg-[#F5F5F2]/90 backdrop-blur flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#121829]">Settings</h1>
+          <h1 className="text-[28px] font-extrabold tracking-tight text-[#121829]">Settings</h1>
           <p className="text-sm text-[#5A6175]">Changes take effect on the public site immediately without a redeploy.</p>
         </div>
         <Button type="submit" variant="primary" disabled={saving}>
@@ -135,8 +137,18 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
         </Button>
       </div>
 
+
+      <div className="grid gap-6 lg:grid-cols-[210px_1fr] items-start">
+        <nav className="hidden lg:block sticky top-40 space-y-0.5" aria-label="Settings sections">
+          {SECTIONS.map((sec) => (
+            <a key={sec.id} href={`#${sec.id}`} className="block rounded-lg px-3 py-2 text-[13.5px] font-semibold text-slate-500 hover:text-[#121829] hover:bg-white">
+              {sec.label}
+            </a>
+          ))}
+        </nav>
+        <div className="space-y-6 min-w-0">
       {/* Brand & Contacts */}
-      <Card className="space-y-4">
+      <Card id="brand" className="scroll-mt-36 space-y-4">
         <h2 className="text-base font-extrabold text-[#121829]">Business, Logos & Contacts</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Business Name" value={businessName} onChange={(e) => setBusinessName(e.target.value)} />
@@ -206,7 +218,7 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
       </Card>
 
       {/* Order, Tracking & SEO */}
-      <Card className="space-y-4">
+      <Card id="orders-seo" className="scroll-mt-36 space-y-4">
         <h2 className="text-base font-extrabold text-[#121829]">Orders, SEO & Ad Tracking</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Advance Payment %" type="number" min={0} max={100} value={advancePercent} onChange={(e) => setAdvancePercent(Number(e.target.value) || 0)} />
@@ -230,7 +242,7 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
       </Card>
 
       {/* Master AI Build Prompt */}
-      <Card className="space-y-3">
+      <Card id="prompt" className="scroll-mt-36 space-y-3">
         <h2 className="text-base font-extrabold text-[#121829]">Master AI Build Prompt Template (Admin-only)</h2>
         <p className="text-xs text-[#5A6175]">
           Supports placeholders like <code>{"{{order_code}}"}</code>, <code>{"{{business_name}}"}</code>, <code>{"{{template_snippet}}"}</code>, <code>{"{{features_list}}"}</code>, etc.
@@ -244,7 +256,7 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
       </Card>
 
       {/* Editable Legal/Info Pages */}
-      <Card className="space-y-4">
+      <Card id="pages" className="scroll-mt-36 space-y-4">
         <h2 className="text-base font-extrabold text-[#121829]">Editable Info & Policy Pages</h2>
         <div className="space-y-4">
           {pages.map((pg, idx) => (
@@ -282,7 +294,7 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
       </Card>
 
       {/* FAQs */}
-      <Card className="space-y-4">
+      <Card id="faqs" className="scroll-mt-36 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-extrabold text-[#121829]">FAQs</h2>
           <Button
@@ -341,6 +353,9 @@ export function SettingsAdminView({ data }: { data: AdminSettingsData }) {
           </div>
         ))}
       </Card>
+
+        </div>
+      </div>
 
       <Toast open={toast.open} message={toast.message} onClose={() => setToast({ open: false, message: "" })} />
     </form>
