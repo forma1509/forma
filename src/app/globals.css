@@ -302,3 +302,7 @@ html[lang="bn"] .f-eyebrow { letter-spacing: 0.02em; font-size: 13px; }
   .f-rise, .f-float, .f-shine::before { animation: none !important; }
 }
 @keyframes fProgress { from { width: 0%; } to { width: 100%; } }
+
+/* hide horizontal scrollbars on chip rows (still scrollable by touch / trackpad / shift+wheel) */
+.overflow-x-auto { scrollbar-width: none; -ms-overflow-style: none; }
+.overflow-x-auto::-webkit-scrollbar { display: none; }
