@@ -29,29 +29,11 @@ export function SiteHeader({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/88 backdrop-blur-lg">
-      {/* Studio Telemetry Top Bar */}
-      <div className="bg-[#0F172A] text-white text-[11px] font-medium">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 h-7 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 truncate">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse shrink-0" aria-hidden="true" />
-            <span className="truncate text-slate-200">
-              {locale === "bn"
-                ? "কাস্টম ই-কমার্স স্টুডিও • ৩–৭ দিনে ডেলিভারি • মাসিক কোনো ফি নেই"
-                : "Custom E-Commerce Studio • 3–7 Day Launch • Zero Monthly SaaS Fee"}
-            </span>
-          </span>
-          <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] text-slate-300 shrink-0">
-            <Sparkles className="h-3 w-3 text-sky-400" aria-hidden="true" />
-            <span>bKash • Nagad • COD • Meta CAPI</span>
-          </span>
-        </div>
-      </div>
-
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/75 backdrop-blur-xl supports-[backdrop-filter]:bg-white/65">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8590C] rounded-lg transition-transform hover:scale-[1.02]"
+          className="inline-flex min-h-[44px] items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 rounded-lg transition-transform hover:scale-[1.01]"
           aria-label={settings.businessName}
         >
           {settings.logoPrimaryUrl &&
@@ -68,18 +50,18 @@ export function SiteHeader({
               <img
                 src="/brand/forma-logo-mark.png?v=2"
                 alt=""
-                className="h-8 w-8 rounded-lg object-contain shrink-0 shadow-xs"
+                className="h-8 w-8 rounded-xl object-contain shrink-0 shadow-xs"
                 width={32}
                 height={32}
               />
-              <span className="font-display text-xl font-extrabold tracking-tight text-[#0B101B]">
+              <span className="font-display text-xl font-extrabold tracking-tight text-[#0F172A]">
                 {settings.businessName}
               </span>
             </>
           )}
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1 rounded-full bg-white border border-[#121829]/10 px-1.5 py-1 shadow-2xs" aria-label="Main navigation">
+        <nav className="hidden md:flex items-center gap-6" aria-label="Main navigation">
           {navLinks.map((item) => {
             const active = item.href !== "/#how-it-works" && pathname?.startsWith(item.href);
             return (
@@ -87,31 +69,37 @@ export function SiteHeader({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "min-h-[34px] inline-flex items-center rounded-full px-3.5 text-xs font-bold transition-colors",
+                  "relative py-2 text-[13px] font-semibold transition-colors",
                   active
-                    ? "bg-[#121829] text-white"
-                    : "text-[#121829] hover:text-[#E8590C] hover:bg-[#F5F3F0]"
+                    ? "text-[#0284C7]"
+                    : "text-slate-600 hover:text-[#0F172A]"
                 )}
               >
                 {item.label}
+                {active ? (
+                  <span
+                    className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#0284C7]"
+                    aria-hidden="true"
+                  />
+                ) : null}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <div
-            className="inline-flex items-center rounded-full border border-[#121829]/15 bg-white p-0.5"
+            className="inline-flex items-center rounded-full border border-slate-200/90 bg-slate-100/70 p-0.5"
             role="group"
             aria-label={dict.nav.languageLabel}
           >
-            <Globe className="ml-2 mr-1 hidden sm:block h-3.5 w-3.5 text-[#5A6175]" aria-hidden="true" />
+            <Globe className="ml-2 mr-1 hidden sm:block h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
             <button
               type="button"
               onClick={() => setLocale("bn")}
               className={cn(
-                "min-h-[34px] px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer",
-                locale === "bn" ? "bg-[#121829] text-white" : "text-[#5A6175] hover:text-[#121829]"
+                "min-h-[30px] px-2.5 rounded-full text-[11px] font-bold transition-all cursor-pointer",
+                locale === "bn" ? "bg-white text-[#0F172A] shadow-2xs" : "text-slate-500 hover:text-[#0F172A]"
               )}
               aria-pressed={locale === "bn"}
             >
@@ -121,8 +109,8 @@ export function SiteHeader({
               type="button"
               onClick={() => setLocale("en")}
               className={cn(
-                "min-h-[34px] px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer",
-                locale === "en" ? "bg-[#121829] text-white" : "text-[#5A6175] hover:text-[#121829]"
+                "min-h-[30px] px-2.5 rounded-full text-[11px] font-bold transition-all cursor-pointer",
+                locale === "en" ? "bg-white text-[#0F172A] shadow-2xs" : "text-slate-500 hover:text-[#0F172A]"
               )}
               aria-pressed={locale === "en"}
             >
@@ -132,9 +120,9 @@ export function SiteHeader({
 
           <Link
             href={isSignedIn ? "/account" : "/login"}
-            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#121829]/15 bg-white px-3.5 py-1.5 text-xs font-bold text-[#121829] hover:bg-[#F5F3F0] transition-colors"
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] hover:border-slate-300 hover:bg-slate-50 transition-colors"
           >
-            <User className="h-3.5 w-3.5 text-[#E8590C]" aria-hidden="true" />
+            <User className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
             <span className="max-w-[100px] truncate">
               {isSignedIn
                 ? clientName || (locale === "bn" ? "প্রোফাইল" : "Profile")
@@ -146,7 +134,7 @@ export function SiteHeader({
 
           <Link
             href="/templates"
-            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#0284C7] transition-all active:scale-[0.98] shadow-xs"
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#0284C7] transition-all active:scale-[0.98] shadow-xs"
           >
             <span>{dict.nav.startNow}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

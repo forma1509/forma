@@ -17,7 +17,7 @@ export function SiteFooter({
   const address = locale === "bn" ? settings.addressBn : settings.addressEn;
 
   return (
-    <footer className="bg-[#0B101B] text-white border-t border-white/10">
+    <footer className="bg-[#0B1120] text-white border-t border-slate-800/80">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
@@ -48,7 +48,7 @@ export function SiteFooter({
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FF7A33]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-sky-400">
               {dict.footer.linksTitle}
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-white/80">
@@ -76,7 +76,7 @@ export function SiteFooter({
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FF7A33]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-sky-400">
               {dict.footer.legalTitle}
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-white/80">
@@ -105,22 +105,22 @@ export function SiteFooter({
 
           <div className="space-y-4">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#FF7A33]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-sky-400">
                 {dict.footer.contactTitle}
               </h3>
               <ul className="mt-3 space-y-2 text-sm text-white/80">
                 <li className="flex items-center gap-2">
-                  <Phone className="h-4 w-4 text-[#FF7A33] shrink-0" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-sky-400 shrink-0" aria-hidden="true" />
                   <span>{settings.phone}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-[#FF7A33] shrink-0" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-sky-400 shrink-0" aria-hidden="true" />
                   <a href={`mailto:${settings.email}`} className="hover:text-white">
                     {settings.email}
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-[#FF7A33] shrink-0" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-sky-400 shrink-0" aria-hidden="true" />
                   <span>{address}</span>
                 </li>
               </ul>
