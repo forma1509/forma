@@ -9,3 +9,6 @@ out/
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+
+# Promo videos, post cards and captions (not part of the site)
+marketing/
