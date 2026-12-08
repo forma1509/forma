@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, Layers, Search, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Globe, Layers, Search, Sparkles } from "lucide-react";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { Badge, Button, Card, EmptyState, PriceTag } from "@/components/ui";
 import { DeviceFrame } from "@/templates/DeviceFrame";
@@ -12,12 +12,35 @@ import { TemplateQuickPreviewModal } from "./TemplateQuickPreviewModal";
 import type { PublicTemplate } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
-export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[] }) {
+export function TemplatesGalleryView({
+  templates,
+  initialDomain,
+  initialShop,
+}: {
+  templates: PublicTemplate[];
+  initialDomain?: string;
+  initialShop?: string;
+}) {
   const { locale, dict } = useLanguage();
   const [selectedType, setSelectedType] = React.useState<string>("all");
   const [selectedTag, setSelectedTag] = React.useState<string>("all");
   const [query, setQuery] = React.useState("");
   const [previewTemplate, setPreviewTemplate] = React.useState<PublicTemplate | null>(null);
+  const [preferredDomain, setPreferredDomain] = React.useState(initialDomain ?? "");
+
+  React.useEffect(() => {
+    try {
+      if (initialDomain) {
+        window.localStorage.setItem("forma_preferred_domain", initialDomain);
+        setPreferredDomain(initialDomain);
+      } else {
+        const stored = window.localStorage.getItem("forma_preferred_domain");
+        if (stored) setPreferredDomain(stored);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [initialDomain]);
 
   const shopTypes = React.useMemo(
     () => Array.from(new Set(templates.map((t) => t.shop_type))),
@@ -66,12 +89,30 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
         />
       ) : null}
       <div className="space-y-2 max-w-2xl">
-        <Badge variant="orange">{dict.templates.badge}</Badge>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#121829]">
+        <Badge variant="navy">{dict.templates.badge}</Badge>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
           {dict.templates.title}
         </h1>
-        <p className="text-sm sm:text-base text-[#5A6175]">{dict.templates.subtitle}</p>
+        <p className="text-sm sm:text-base text-slate-600">{dict.templates.subtitle}</p>
       </div>
+
+      {preferredDomain ? (
+        <div className="rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50/80 via-white to-sky-50/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#0F172A]">
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
+            <span>
+              {locale === "bn" ? "নির্বাচিত ডোমেইন:" : "Selected Domain:"}{" "}
+              <span className="font-mono text-sky-700">{preferredDomain}</span>
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium">
+            <Globe className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
+            {locale === "bn"
+              ? "যেকোনো টেমপ্লেটে Customize ক্লিক করে এগিয়ে যান"
+              : "Click Customize on any template below to attach it to your order"}
+          </span>
+        </div>
+      ) : null}
 
       {/* Filters & Search */}
       <div className="space-y-4">
@@ -226,8 +267,12 @@ export function TemplatesGalleryView({ templates }: { templates: PublicTemplate[
                       {dict.templates.previewCta}
                     </button>
                     <Link
-                      href={`/customize/${template.slug}`}
-                      className="min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl bg-[#FF5A1F] px-3 text-xs font-bold text-white hover:bg-[#E04810] transition-colors"
+                      href={
+                        initialShop
+                          ? `/customize/${template.slug}?shopName=${encodeURIComponent(initialShop)}`
+                          : `/customize/${template.slug}`
+                      }
+                      className="min-h-[44px] inline-flex items-center justify-center gap-1 rounded-xl bg-[#0F172A] px-3 text-xs font-bold text-white hover:bg-[#0284C7] transition-colors"
                     >
                       <span>{dict.templates.customizeCta}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

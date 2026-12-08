@@ -29,20 +29,20 @@ export function SiteHeader({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/88 backdrop-blur-lg">
       {/* Studio Telemetry Top Bar */}
-      <div className="bg-[#0B101B] text-white text-[11px] font-medium">
+      <div className="bg-[#0F172A] text-white text-[11px] font-medium">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-7 flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 truncate">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true" />
-            <span className="truncate">
+            <span className="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse shrink-0" aria-hidden="true" />
+            <span className="truncate text-slate-200">
               {locale === "bn"
                 ? "কাস্টম ই-কমার্স স্টুডিও • ৩–৭ দিনে ডেলিভারি • মাসিক কোনো ফি নেই"
                 : "Custom E-Commerce Studio • 3–7 Day Launch • Zero Monthly SaaS Fee"}
             </span>
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] text-white/75 shrink-0">
-            <Sparkles className="h-3 w-3 text-[#FF7A33]" aria-hidden="true" />
+          <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] text-slate-300 shrink-0">
+            <Sparkles className="h-3 w-3 text-sky-400" aria-hidden="true" />
             <span>bKash • Nagad • COD • Meta CAPI</span>
           </span>
         </div>
@@ -146,7 +146,7 @@ export function SiteHeader({
 
           <Link
             href="/templates"
-            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#E8590C] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#cf4e08] transition-all active:scale-[0.98] shadow-xs"
+            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#0284C7] transition-all active:scale-[0.98] shadow-xs"
           >
             <span>{dict.nav.startNow}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

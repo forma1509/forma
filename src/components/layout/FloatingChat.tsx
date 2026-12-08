@@ -355,7 +355,7 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
             onClick={() => trackContactClick("messenger")}
             aria-label={dict.chat.messenger}
             title={dict.chat.messenger}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0B101B] text-white shadow-lg hover:bg-[#1e2740] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 backdrop-blur-md border border-slate-200/90 text-[#0F172A] shadow-md hover:border-sky-400 hover:text-sky-700 transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -374,18 +374,18 @@ export function FloatingChat({ settings }: { settings: PublicSiteSettings }) {
                 ? "লাইভ চ্যাট চালু করুন"
                 : "Open Live Chat"
           }
-          className="relative inline-flex h-12 items-center gap-2 rounded-full bg-[#FF5A1F] px-4 text-white font-bold text-xs shadow-lg shadow-[#FF5A1F]/30 hover:bg-[#E04810] transition-all hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B101B] cursor-pointer"
+          className="relative inline-flex h-11 items-center gap-2 rounded-full bg-[#0F172A]/95 backdrop-blur-md border border-white/15 px-4 text-white font-bold text-xs shadow-xl shadow-slate-900/20 hover:bg-[#0284C7] transition-all hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 cursor-pointer"
         >
           {open ? (
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           ) : (
             <>
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 text-sky-300" aria-hidden="true" />
               <span className="hidden sm:inline">
                 {locale === "bn" ? "লাইভ চ্যাট" : "Live Chat"}
               </span>
               <span
-                className="h-2 w-2 rounded-full bg-emerald-300 ring-2 ring-[#FF5A1F]"
+                className="h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-[#0F172A]"
                 aria-hidden="true"
               />
             </>

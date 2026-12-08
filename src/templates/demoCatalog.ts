@@ -116,8 +116,8 @@ export const SHOP_DEMO_DATA: Record<string, ShopDemoData> = {
     categoriesEn: ["Jamdani", "Three-Piece", "Panjabi", "Dupatta"],
     products: [
       { id: "p1", nameBn: "হ্যান্ডলুম কটন থ্রি-পিস", nameEn: "Embroidered Cotton Kurti Set", categoryBn: "থ্রি-পিস", categoryEn: "Three-Piece", price: 2450, oldPrice: 2800, rating: 4.9, tagBn: "নতুন কালেকশন", tagEn: "New Drop", imageUrl: "/templates/fashion-kurti.jpg", shape: "dress", tint: "#FDE8DF" },
-      { id: "p2", nameBn: "ইন্ডিয়ান সিল্ক জামদানি", nameEn: "Silk Loom Jamdani", categoryBn: "জামদানি শাড়ি", categoryEn: "Jamdani", price: 3290, oldPrice: 3650, rating: 4.8, tagBn: "বেস্টসেলার", tagEn: "Bestseller", imageUrl: "/templates/fashion-kurti.jpg", shape: "dress", tint: "#E2E8F0" },
-      { id: "p3", nameBn: "প্রিমিয়াম কটন পাঞ্জাবি", nameEn: "Premium Cotton Panjabi", categoryBn: "পাঞ্জাবি", categoryEn: "Panjabi", price: 1350, rating: 4.7, imageUrl: "/templates/fashion-kurti.jpg", shape: "dress", tint: "#FEF3C7" },
+      { id: "p2", nameBn: "ইন্ডিয়ান সিল্ক জামদানি", nameEn: "Silk Loom Jamdani", categoryBn: "জামদানি শাড়ি", categoryEn: "Jamdani", price: 3290, oldPrice: 3650, rating: 4.8, tagBn: "বেস্টসেলার", tagEn: "Bestseller", imageUrl: "/templates/fashion-jamdani.svg", shape: "dress", tint: "#E2E8F0" },
+      { id: "p3", nameBn: "প্রিমিয়াম কটন পাঞ্জাবি", nameEn: "Premium Cotton Panjabi", categoryBn: "পাঞ্জাবি", categoryEn: "Panjabi", price: 1350, rating: 4.7, imageUrl: "/templates/fashion-jamdani.svg", shape: "dress", tint: "#FEF3C7" },
       { id: "p4", nameBn: "ব্লক প্রিন্ট ওড়না সেট", nameEn: "Block Print Dupatta", categoryBn: "ওড়না", categoryEn: "Dupatta", price: 790, rating: 4.8, imageUrl: "/templates/fashion-kurti.jpg", shape: "dress", tint: "#DCFCE7" },
     ],
   },
@@ -134,7 +134,7 @@ export const SHOP_DEMO_DATA: Record<string, ShopDemoData> = {
     categoriesEn: ["Serums", "Sunscreen", "Cleanser", "Lip Care"],
     products: [
       { id: "p1", nameBn: "নিয়াসিনামাইড গ্লো সিরাম", nameEn: "Niacinamide Glow Serum", categoryBn: "ফেস সিরাম", categoryEn: "Serums", price: 950, oldPrice: 1150, rating: 4.9, tagBn: "বেস্টসেলার", tagEn: "Bestseller", imageUrl: "/templates/cosmetics-serum.jpg", shape: "bottle", tint: "#FCE7F3" },
-      { id: "p2", nameBn: "হালকা জেল সানস্ক্রিন SPF50", nameEn: "Light Gel Sunscreen SPF50", categoryBn: "সানস্ক্রিন", categoryEn: "Sunscreen", price: 890, rating: 4.8, tagBn: "অথেনটিক", tagEn: "100% Authentic", imageUrl: "/templates/cosmetics-serum.jpg", shape: "bottle", tint: "#FEF3C7" },
+      { id: "p2", nameBn: "হালকা জেল সানস্ক্রিন SPF50", nameEn: "Light Gel Sunscreen SPF50", categoryBn: "সানস্ক্রিন", categoryEn: "Sunscreen", price: 890, rating: 4.8, tagBn: "অথেনটিক", tagEn: "100% Authentic", imageUrl: "/templates/cosmetics-spf.svg", shape: "bottle", tint: "#E0F2FE" },
       { id: "p3", nameBn: "জেন্টল হাইড্রেটিং ফেসওয়াশ", nameEn: "Gentle Hydrating Cleanser", categoryBn: "ক্লিনজার", categoryEn: "Cleanser", price: 650, rating: 4.7, imageUrl: "/templates/cosmetics-serum.jpg", shape: "bottle", tint: "#E0F2FE" },
       { id: "p4", nameBn: "রোজ লিপ স্লিপিং মাস্ক", nameEn: "Rose Lip Sleeping Mask", categoryBn: "লিপ কেয়ার", categoryEn: "Lip Care", price: 490, rating: 4.9, imageUrl: "/templates/cosmetics-serum.jpg", shape: "bottle", tint: "#FFE4E6" },
     ],

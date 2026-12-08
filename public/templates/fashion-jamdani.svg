@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="160" y1="60" x2="460" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="zari" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <circle cx="480" cy="95" r="140" fill="#0EA5E9" fill-opacity="0.10"/>
+  <circle cx="110" cy="340" r="120" fill="#0D9488" fill-opacity="0.10"/>
+  <!-- Folded Silk Jamdani Saree Drapes -->
+  <ellipse cx="300" cy="355" rx="185" ry="22" fill="#0F172A" fill-opacity="0.12"/>
+  <path d="M130 120 C190 78, 360 72, 465 118 L485 320 C370 350, 215 345, 115 315 Z" fill="url(#silk)"/>
+  <!-- Pleated folds -->
+  <path d="M150 132 C230 105, 345 105, 455 138" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+  <path d="M140 185 C235 158, 355 162, 468 192" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M130 245 C235 220, 360 225, 475 252" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <!-- Woven Gold Jamdani Border & Buta Motifs -->
+  <path d="M122 288 C225 316, 365 318, 480 290 L485 320 C370 350, 215 345, 115 315 Z" fill="url(#zari)" fill-opacity="0.9"/>
+  <g fill="#FDE68A" fill-opacity="0.88">
+    <polygon points="220,162 232,176 220,190 208,176"/>
+    <polygon points="300,152 314,168 300,184 286,168"/>
+    <polygon points="382,165 394,179 382,193 370,179"/>
+    <polygon points="260,214 272,228 260,242 248,228"/>
+    <polygon points="342,216 354,230 342,244 330,230"/>
+  </g>
+  <!-- Subtle Silk Tag -->
+  <rect x="405" y="70" width="84" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.94"/>
+  <text x="447" y="90" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0F172A">PURE SILK</text>
+</svg>

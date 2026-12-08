@@ -28,6 +28,7 @@ import { DeviceFrame } from "@/templates/DeviceFrame";
 import { TemplatePreview } from "@/templates/TemplatePreview";
 import { EXTRA_FLEXIBLE_NICHES } from "@/templates/demoCatalog";
 import { HERO_COLOR_OPTIONS, HeroShowcase } from "./HeroShowcase";
+import { DomainChecker } from "./DomainChecker";
 import { TemplateQuickPreviewModal } from "./TemplateQuickPreviewModal";
 import type {
   PublicFaq,
@@ -130,31 +131,39 @@ export function HomeView({
           onClose={() => setPreviewTemplate(null)}
         />
       ) : null}
-      {/* 1. Modern Crisp Studio Split Hero with Real-Time Storefront Builder */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9] forma-grid-bg">
+      {/* 1. Cool Calm Dynamic Studio Hero with Real-Time Storefront Builder */}
+      <section className="relative overflow-hidden border-b border-slate-200/75 forma-calm-mesh">
         <div
-          className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-[#FF5A1F]/10 blur-3xl"
+          className="pointer-events-none absolute -top-28 left-1/4 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl animate-forma-aurora"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-6 pb-9 sm:pt-9 sm:pb-12">
+        <div
+          className="pointer-events-none absolute -bottom-24 right-1/5 h-72 w-72 rounded-full bg-teal-400/12 blur-3xl animate-forma-aurora"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 pt-7 pb-12 sm:pt-10 sm:pb-16">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5 min-w-0 space-y-4 animate-forma-enter">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#0B101B] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-xs">
-                <span className="h-2 w-2 rounded-full bg-[#FF5A1F]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/90 backdrop-blur-xs px-3.5 py-1.5 text-[11px] font-bold text-[#0F172A] shadow-2xs">
+                <span className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" aria-hidden="true" />
                 <span>{dict.hero.badge}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-[44px] font-extrabold tracking-tight text-[#0B101B] leading-[1.06]">
+              <h1 className="text-3xl sm:text-[44px] font-extrabold tracking-tight text-[#0F172A] leading-[1.08]">
                 {locale === "bn" ? (
                   <>
                     আপনার ফেসবুক পেজ থেকে{" "}
-                    <span className="text-[#FF5A1F]">নিজস্ব ব্র্যান্ড</span>{" "}
+                    <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0D9488] bg-clip-text text-transparent">
+                      নিজস্ব ব্র্যান্ড
+                    </span>{" "}
                     ওয়েবসাইটে রূপান্তর করুন
                   </>
                 ) : (
                   <>
                     Turn Facebook inbox orders into a{" "}
-                    <span className="text-[#FF5A1F]">custom store</span>{" "}
+                    <span className="bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#0D9488] bg-clip-text text-transparent">
+                      custom store
+                    </span>{" "}
                     that sells 24/7
                   </>
                 )}
@@ -165,21 +174,21 @@ export function HomeView({
               </p>
 
               {/* Live Instant Shop Tester Right in Hero */}
-              <div className="rounded-2xl bg-white border border-slate-200/90 p-3.5 shadow-sm space-y-2.5">
+              <div className="rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 p-3.5 shadow-[0_12px_36px_-16px_rgba(15,23,42,0.12)] space-y-2.5">
                 <label
                   htmlFor="hero-shop-name"
-                  className="flex items-center justify-between text-[11px] font-bold text-[#0B101B]"
+                  className="flex items-center justify-between text-[11px] font-bold text-[#0F172A]"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#FF5A1F]" aria-hidden="true" />
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
                     <span>
                       {locale === "bn"
                         ? "এখানেই আপনার শপের নাম লিখে প্রিভিউ দেখুন"
                         : "Type your shop name to preview live"}
                     </span>
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 border border-teal-200/70 px-2 py-0.5 font-mono text-[10px] font-bold text-teal-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-teal-500 animate-pulse" />
                     LIVE TEST
                   </span>
                 </label>
@@ -192,11 +201,11 @@ export function HomeView({
                     placeholder={
                       locale === "bn" ? "যেমন: রূপসী বুটিক / Dhaka Drops" : "e.g. Aarong Crafts / TechHub"
                     }
-                    className="min-h-[42px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-semibold text-[#0B101B] placeholder:text-slate-400 focus:border-[#FF5A1F] focus:bg-white focus:outline-none"
+                    className="min-h-[42px] flex-1 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 text-sm font-semibold text-[#0F172A] placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none"
                   />
                   <Link
                     href={heroCustomizeHref}
-                    className="min-h-[42px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#FF5A1F] px-4.5 text-xs font-bold text-white hover:bg-[#E04810] transition-all shadow-sm shadow-[#FF5A1F]/25 active:scale-[0.98]"
+                    className="min-h-[42px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-4.5 text-xs font-bold text-white hover:bg-[#0284C7] transition-all shadow-sm active:scale-[0.98]"
                   >
                     <span>{locale === "bn" ? "কাস্টমাইজ করুন" : "Launch Studio"}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -206,36 +215,38 @@ export function HomeView({
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
-                  href="#templates-showcase"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B101B] px-5 text-xs sm:text-sm font-bold text-white hover:bg-[#1E293B] transition-colors shadow-xs"
+                  href="#domain-checker"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-5 text-xs sm:text-sm font-bold text-white hover:bg-[#0369A1] transition-colors shadow-xs"
                 >
-                  <span>{dict.hero.primaryCta}</span>
+                  <span>
+                    {locale === "bn" ? "ডোমেইন খালি আছে কি না দেখুন" : "Check domain availability"}
+                  </span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/templates"
-                  className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-xs sm:text-sm font-bold text-[#0B101B] hover:bg-slate-50 transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-white/90 px-4 text-xs sm:text-sm font-bold text-[#0F172A] hover:bg-white transition-colors"
                 >
                   {locale === "bn" ? "সব ১৪+ ক্যাটাগরি দেখুন" : "Explore 14+ categories"}
                 </Link>
               </div>
 
-              {/* Compact Studio Telemetry Strip */}
+              {/* Compact Calm Telemetry Strip */}
               <div className="grid grid-cols-3 gap-2.5 pt-1">
-                <div className="rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 shadow-2xs">
-                  <p className="font-mono text-sm font-extrabold text-[#0B101B]">14+</p>
+                <div className="rounded-xl bg-white/85 backdrop-blur-xs border border-slate-200/80 px-3 py-2.5 shadow-2xs">
+                  <p className="font-mono text-sm font-extrabold text-[#0F172A]">14+</p>
                   <p className="text-[11px] text-slate-500 font-medium">
                     {locale === "bn" ? "ব্যবসার ক্যাটাগরি" : "Flexible niches"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 shadow-2xs">
-                  <p className="font-mono text-sm font-extrabold text-[#FF5A1F]">3–7d</p>
+                <div className="rounded-xl bg-white/85 backdrop-blur-xs border border-slate-200/80 px-3 py-2.5 shadow-2xs">
+                  <p className="font-mono text-sm font-extrabold text-[#0284C7]">3–7d</p>
                   <p className="text-[11px] text-slate-500 font-medium">
                     {locale === "bn" ? "সাইট হ্যান্ডওভার" : "Live launch"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white border border-slate-200/80 px-3 py-2.5 shadow-2xs">
-                  <p className="font-mono text-sm font-extrabold text-[#0B101B]">৳3,999</p>
+                <div className="rounded-xl bg-white/85 backdrop-blur-xs border border-slate-200/80 px-3 py-2.5 shadow-2xs">
+                  <p className="font-mono text-sm font-extrabold text-[#0F172A]">৳3,999</p>
                   <p className="text-[11px] text-slate-500 font-medium">
                     {locale === "bn" ? "শুরু হচ্ছে" : "Starting price"}
                   </p>
@@ -262,42 +273,45 @@ export function HomeView({
       </section>
 
       {/* Live Velocity Marquee */}
-      <div className="bg-[#121829] text-white border-b border-white/10 overflow-hidden py-2.5">
+      <div className="bg-[#0F172A] text-white border-b border-white/10 overflow-hidden py-2.5">
         <div className="animate-forma-marquee">
           {[...marqueeItems, ...marqueeItems].map((label, idx) => (
             <span
               key={`${label}-${idx}`}
-              className="inline-flex items-center gap-3 px-5 text-xs font-semibold tracking-wide text-white/90 whitespace-nowrap"
+              className="inline-flex items-center gap-3 px-5 text-xs font-semibold tracking-wide text-slate-200 whitespace-nowrap"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF7A33]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true" />
               <span>{label}</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* 2. Real Photo-Rich Storefront Templates + 12+ Flexible Business Categories */}
-      <section id="templates-showcase" className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-12 space-y-6">
+      {/* Live Domain Availability Checker */}
+      <DomainChecker variant="section" initialQuery={customShopName} />
+
+      {/* 2. Real Photo-Rich Storefront Templates + 14+ Flexible Business Categories */}
+      <section id="templates-showcase" className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 space-y-6">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5 max-w-2xl">
-              <Badge variant="orange">{dict.templates.badge}</Badge>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#121829]">
+              <Badge variant="navy">{dict.templates.badge}</Badge>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
                 {locale === "bn" ? (
                   <>
-                    আসল ওয়েবসাইট <span className="font-editorial text-[#E8590C] font-normal">টেমপ্লেট</span> — আপনার ব্র্যান্ডের মতো সাজান
+                    আসল ওয়েবসাইট <span className="font-editorial text-[#0284C7] font-normal">টেমপ্লেট</span> — আপনার ব্র্যান্ডের মতো সাজান
                   </>
                 ) : (
                   <>
-                    Real storefront <span className="font-editorial text-[#E8590C] font-normal">templates</span> built for BD shoppers
+                    Real storefront <span className="font-editorial text-[#0284C7] font-normal">templates</span> built for BD shoppers
                   </>
                 )}
               </h2>
-              <p className="text-sm text-[#5A6175]">{dict.templates.subtitle}</p>
+              <p className="text-sm text-slate-600">{dict.templates.subtitle}</p>
             </div>
             <Link
               href="/templates"
-              className="min-h-[40px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#E8590C] hover:underline shrink-0"
+              className="min-h-[40px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0284C7] hover:underline shrink-0"
             >
               <span>{dict.templates.viewAll}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -401,7 +415,7 @@ export function HomeView({
                     </button>
                     <Link
                       href={`/customize/${template.slug}`}
-                      className="min-h-[38px] inline-flex items-center gap-1 rounded-xl bg-[#FF5A1F] px-3.5 text-xs font-bold text-white hover:bg-[#E04810] transition-colors shadow-2xs"
+                      className="min-h-[38px] inline-flex items-center gap-1 rounded-xl bg-[#0F172A] px-3.5 text-xs font-bold text-white hover:bg-[#0284C7] transition-colors shadow-2xs"
                     >
                       <span>{dict.templates.customizeCta}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -413,12 +427,12 @@ export function HomeView({
           ))}
         </div>
 
-        {/* Flexible Custom Category Launcher (Never boxed into only 8 categories!) */}
+        {/* Flexible Custom Category Launcher */}
         <Reveal>
-          <div className="rounded-2xl bg-[#121829] text-white p-5 sm:p-6 forma-dark-grid border border-white/10 space-y-4">
+          <div className="rounded-3xl bg-[#0F172A] text-white p-5 sm:p-7 forma-dark-grid border border-white/10 shadow-lg space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1 max-w-2xl">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF7A33]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-400">
                   <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {locale === "bn"
@@ -443,13 +457,13 @@ export function HomeView({
                       ? "যেমন: পারফিউম, ঘড়ি, ফার্নিচার, বুকশপ..."
                       : "e.g. Perfumes, Furniture, Pet Shop..."
                   }
-                  className="min-h-[42px] flex-1 rounded-xl bg-white/10 border border-white/20 px-3 text-xs sm:text-sm text-white placeholder:text-white/55 focus:border-[#FF7A33] focus:outline-none"
+                  className="min-h-[42px] flex-1 rounded-xl bg-white/10 border border-white/20 px-3 text-xs sm:text-sm text-white placeholder:text-white/55 focus:border-sky-400 focus:outline-none"
                 />
                 <Link
                   href={`/customize/${templates[0]?.slug ?? "fashion-clothing"}?shopName=${encodeURIComponent(
                     customNicheQuery.trim() || "My Custom Brand"
                   )}`}
-                  className="min-h-[42px] shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#E8590C] px-4 text-xs font-bold text-white hover:bg-[#cf4e08] transition-colors"
+                  className="min-h-[42px] shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[#0284C7] px-4 text-xs font-bold text-white hover:bg-[#0EA5E9] transition-colors"
                 >
                   <span>{locale === "bn" ? "শুরু করুন" : "Build it"}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -503,15 +517,15 @@ export function HomeView({
                   </h2>
                 </div>
 
-                <div className="inline-flex rounded-full bg-white p-1 border border-[#d6d3cb] self-start">
+                <div className="inline-flex rounded-full bg-white p-1 border border-slate-200 self-start">
                   <button
                     type="button"
                     onClick={() => setCompareMode("before")}
                     className={cn(
                       "min-h-[36px] rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer",
                       compareMode === "before"
-                        ? "bg-[#121829] text-white"
-                        : "text-[#5A6175] hover:text-[#121829]"
+                        ? "bg-[#0F172A] text-white"
+                        : "text-slate-600 hover:text-[#0F172A]"
                     )}
                   >
                     {locale === "bn" ? "আগে: শুধু ইনবক্স" : "Before: Inbox only"}
@@ -522,8 +536,8 @@ export function HomeView({
                     className={cn(
                       "min-h-[36px] rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer",
                       compareMode === "after"
-                        ? "bg-[#E8590C] text-white"
-                        : "text-[#5A6175] hover:text-[#121829]"
+                        ? "bg-[#0284C7] text-white"
+                        : "text-slate-600 hover:text-[#0F172A]"
                     )}
                   >
                     {locale === "bn" ? "এখন: Forma ওয়েবসাইট" : "After: Forma site"}
@@ -601,13 +615,13 @@ export function HomeView({
             </div>
 
             {/* Interactive Live BD Delivery + bKash Bento Preview */}
-            <div className="lg:col-span-5 rounded-2xl bg-[#121829] text-white p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-5 rounded-2xl bg-[#0F172A] text-white p-5 sm:p-6 flex flex-col justify-between gap-4 border border-white/10">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF7A33]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{locale === "bn" ? "লাইভ চেকআউট সিমুলেটর" : "Live BD Checkout Simulator"}</span>
                 </span>
-                <span className="rounded-full bg-emerald-500/20 text-emerald-300 px-2 py-0.5 text-[10px] font-mono font-bold">
+                <span className="rounded-full bg-teal-500/20 text-teal-300 px-2 py-0.5 text-[10px] font-mono font-bold">
                   CAPI: Purchase ৳2,520
                 </span>
               </div>
@@ -628,7 +642,7 @@ export function HomeView({
                     className={cn(
                       "rounded-lg py-2 px-3 text-xs font-bold cursor-pointer transition-colors border",
                       demoDeliveryZone === "dhaka"
-                        ? "bg-[#E8590C] border-[#E8590C] text-white"
+                        ? "bg-[#0284C7] border-[#0284C7] text-white"
                         : "bg-white/5 border-white/15 text-white/75"
                     )}
                   >
@@ -640,7 +654,7 @@ export function HomeView({
                     className={cn(
                       "rounded-lg py-2 px-3 text-xs font-bold cursor-pointer transition-colors border",
                       demoDeliveryZone === "outside"
-                        ? "bg-[#E8590C] border-[#E8590C] text-white"
+                        ? "bg-[#0284C7] border-[#0284C7] text-white"
                         : "bg-white/5 border-white/15 text-white/75"
                     )}
                   >
@@ -651,7 +665,7 @@ export function HomeView({
                   <span className="text-white/70">
                     {locale === "bn" ? "সর্বমোট বিল (বিকাশ / COD)" : "Total Payable (bKash / COD)"}
                   </span>
-                  <span className="font-mono text-base font-extrabold text-[#FF7A33]">
+                  <span className="font-mono text-base font-extrabold text-teal-300">
                     ৳{demoDeliveryZone === "dhaka" ? "2,520" : "2,580"}
                   </span>
                 </div>
@@ -659,10 +673,10 @@ export function HomeView({
 
               <div className="flex items-center justify-between text-[11px] text-white/70">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
                   <span>{locale === "bn" ? "স্লো মোবাইলেও সুপার ফাস্ট" : "Instant load on 3G/4G mobile"}</span>
                 </span>
-                <span className="font-mono text-[#FF7A33]">100% Automatic</span>
+                <span className="font-mono text-sky-400">100% Automatic</span>
               </div>
             </div>
           </div>
@@ -735,25 +749,25 @@ export function HomeView({
                 <Card
                   interactive
                   className={cn(
-                    "h-full flex flex-col justify-between space-y-5 bg-[#faf9f6]",
-                    pkg.is_highlighted && "bg-white border-2 border-[#E8590C] ring-4 ring-[#E8590C]/10"
+                    "h-full flex flex-col justify-between space-y-5 bg-[#F8FAFC]",
+                    pkg.is_highlighted && "bg-white border-2 border-[#0284C7] ring-4 ring-sky-500/10"
                   )}
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-lg font-extrabold text-[#121829]">
+                      <h3 className="text-lg font-extrabold text-[#0F172A]">
                         {locale === "bn" ? pkg.name_bn : pkg.name_en}
                       </h3>
                       {pkg.is_highlighted ? (
-                        <Badge variant="orange">{dict.pricing.popularTag}</Badge>
+                        <Badge variant="navy">{dict.pricing.popularTag}</Badge>
                       ) : null}
                     </div>
-                    <p className="text-xs sm:text-sm text-[#5A6175]">
+                    <p className="text-xs sm:text-sm text-slate-600">
                       {locale === "bn" ? pkg.description_bn : pkg.description_en}
                     </p>
                     <div>
                       <PriceTag amount={pkg.price} locale={locale} size="lg" />
-                      <p className="mt-1 text-xs font-bold text-[#E8590C]">
+                      <p className="mt-1 text-xs font-bold text-[#0284C7]">
                         {pkg.includes_domain
                           ? locale === "bn"
                             ? `ডোমেইন ফ্রি + ${pkg.after_service_months} মাস ফ্রি সার্ভিস`
@@ -762,7 +776,7 @@ export function HomeView({
                             ? `ডোমেইন ছাড়া (ডোমেইনসহ ৳৪,৯৯৯)`
                             : `Without domain (৳4,999 with domain)`}
                       </p>
-                      <p className="mt-1 font-mono text-[11px] font-semibold text-[#5A6175]">
+                      <p className="mt-1 font-mono text-[11px] font-semibold text-slate-500">
                         {pkg.included_feature_limit}{" "}
                         {locale === "bn" ? "টি ফিচার" : "features"}
                         {pkg.custom_feature_limit > 0
@@ -772,13 +786,13 @@ export function HomeView({
                       </p>
                     </div>
 
-                    <ul className="space-y-1.5 pt-2 border-t border-[#e5e2db] text-xs sm:text-sm text-[#121829]">
+                    <ul className="space-y-1.5 pt-2 border-t border-slate-200/80 text-xs sm:text-sm text-[#0F172A]">
                       {pkg.featureIds.slice(0, 6).map((fid) => {
                         const feat = featureById.get(fid);
                         if (!feat) return null;
                         return (
                           <li key={fid} className="flex items-start gap-2">
-                            <Check className="h-4 w-4 text-[#E8590C] shrink-0 mt-0.5" aria-hidden="true" />
+                            <Check className="h-4 w-4 text-[#0D9488] shrink-0 mt-0.5" aria-hidden="true" />
                             <span>{locale === "bn" ? feat.name_bn : feat.name_en}</span>
                           </li>
                         );
@@ -791,8 +805,8 @@ export function HomeView({
                     className={cn(
                       "min-h-[42px] inline-flex items-center justify-center rounded-xl px-4 text-xs sm:text-sm font-bold transition-colors",
                       pkg.is_highlighted
-                        ? "bg-[#E8590C] text-white hover:bg-[#cf4e08]"
-                        : "bg-[#121829] text-white hover:bg-[#1e2740]"
+                        ? "bg-[#0284C7] text-white hover:bg-[#0369A1]"
+                        : "bg-[#0F172A] text-white hover:bg-slate-800"
                     )}
                   >
                     {dict.pricing.choosePackage}
@@ -915,14 +929,14 @@ export function HomeView({
               </div>
             </Card>
 
-            <div className="rounded-2xl bg-[#121829] forma-dark-grid p-6 text-white space-y-3 shadow-lg border border-white/10">
+            <div className="rounded-3xl bg-[#0F172A] forma-dark-grid p-6 text-white space-y-3 shadow-lg border border-white/10">
               <h2 className="text-xl sm:text-2xl font-extrabold leading-tight">
                 {dict.finalCta.title}
               </h2>
-              <p className="text-xs sm:text-sm text-white/75">{dict.finalCta.subtitle}</p>
+              <p className="text-xs sm:text-sm text-slate-300">{dict.finalCta.subtitle}</p>
               <Link
                 href="/templates"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#E8590C] px-6 text-xs sm:text-sm font-bold text-white hover:bg-[#cf4e08] transition-all active:scale-[0.98]"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-6 text-xs sm:text-sm font-bold text-white hover:bg-[#0EA5E9] transition-all active:scale-[0.98]"
               >
                 <span>{dict.finalCta.button}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

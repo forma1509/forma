@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { Badge, Button, Card, EmptyState, Input, PriceTag, Select, Toast } from "@/components/ui";
+import { DomainChecker } from "./DomainChecker";
 import type {
   PublicFeature,
   PublicPackage,
@@ -214,6 +215,12 @@ export function OrderCheckoutView({
         if (sel.domainChoice === "has_domain" || sel.domainChoice === "need_domain") {
           setDomainChoice(sel.domainChoice);
         }
+      }
+
+      const preferredDomain = window.localStorage.getItem("forma_preferred_domain");
+      if (preferredDomain) {
+        setDomainChoice("need_domain");
+        setDomainSuggestions((prev) => [preferredDomain, prev[1] ?? "", prev[2] ?? ""]);
       }
 
       setTemplateSlug(targetSlug);
@@ -704,7 +711,16 @@ export function OrderCheckoutView({
                 onChange={(e) => setDomainName(e.target.value)}
               />
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-3">
+                <DomainChecker
+                  variant="compact"
+                  initialQuery={businessName || domainSuggestions[0]}
+                  selectedDomain={domainSuggestions[0]}
+                  onSelectDomain={(picked) => {
+                    setDomainChoice("need_domain");
+                    setDomainSuggestions((prev) => [picked, prev[1] ?? "", prev[2] ?? ""]);
+                  }}
+                />
                 <p className="text-xs text-[#5A6175]">
                   {locale === "bn"
                     ? "২–৩টি পছন্দের ডোমেইন নাম লিখুন (যেমন: myshopbd.com)"
