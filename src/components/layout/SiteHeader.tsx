@@ -72,7 +72,7 @@ export function SiteHeader({
           )}
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <nav className="hidden md:flex items-center gap-2" aria-label="Main navigation">
           {navLinks.map((item) => {
             const active = !item.href.includes("#") && pathname?.startsWith(item.href);
             return (
@@ -80,14 +80,14 @@ export function SiteHeader({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "h-9 inline-flex items-center rounded-full px-4 text-[14px] font-semibold transition-colors",
+                  "h-10 inline-flex items-center rounded-full border px-4 text-[14px] font-bold transition-all",
                   dark
                     ? active
-                      ? "bg-white/10 text-white"
-                      : "text-white/90 hover:text-white hover:bg-white/10"
+                      ? "bg-white text-[#121829] border-white"
+                      : "bg-white/10 border-white/25 text-white hover:bg-white/20"
                     : active
-                      ? "bg-[#121829]/[.06] text-[#121829]"
-                      : "text-slate-600 hover:text-[#121829] hover:bg-[#121829]/[.04]"
+                      ? "bg-[#121829] text-white border-[#121829]"
+                      : "bg-white border-[#D9D8D2] text-[#121829] shadow-[0_1px_2px_rgba(18,24,41,.06)] hover:border-[#121829] hover:-translate-y-px"
                 )}
               >
                 {item.label}
@@ -98,7 +98,7 @@ export function SiteHeader({
 
         <div className="flex items-center gap-2">
           <div
-            className={cn("inline-flex items-center rounded-full p-0.5 border", dark ? "border-white/25 bg-white/10" : "border-[#E7E6E1] bg-[#F5F4F0]")}
+            className={cn("inline-flex items-center rounded-full p-0.5 border", dark ? "border-white/25 bg-white/10" : "border-[#D9D8D2] bg-[#ECEBE6]")}
             role="group"
             aria-label={dict.nav.languageLabel}
           >
@@ -113,10 +113,10 @@ export function SiteHeader({
                   locale === l
                     ? dark
                       ? "bg-white text-[#121829]"
-                      : "bg-white text-[#121829] shadow-sm"
+                      : "bg-[#121829] text-white shadow-sm"
                     : dark
                       ? "text-white/90 hover:text-white hover:bg-white/10"
-                      : "text-slate-500 hover:text-[#121829]"
+                      : "text-[#121829] hover:bg-white"
                 )}
               >
                 {l === "bn" ? "বাং" : "EN"}
@@ -127,8 +127,8 @@ export function SiteHeader({
           <Link
             href={isSignedIn ? "/account" : "/login"}
             className={cn(
-              "hidden sm:inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-semibold transition-colors",
-              dark ? "text-white hover:bg-white/10" : "text-[#121829] hover:bg-[#121829]/[.05]"
+              "hidden sm:inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-[13.5px] font-bold transition-colors",
+              dark ? "bg-white/10 border-white/25 text-white hover:bg-white/20" : "bg-white border-[#D9D8D2] text-[#121829] hover:border-[#121829]"
             )}
           >
             <User className="h-4 w-4" aria-hidden="true" />
