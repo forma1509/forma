@@ -8,6 +8,7 @@ import { Badge, Card, PriceTag } from "@/components/ui";
 import type { PublicFeature, PublicPackage } from "@/lib/catalog";
 import { formatNumber, formatPrice } from "@/i18n/format";
 import { cn } from "@/lib/utils";
+import { OwnershipCompare } from "./OwnershipCompare";
 
 export function PricingView({
   packages,
@@ -123,6 +124,10 @@ export function PricingView({
           ))}
         </div>
       </section>
+
+      <div className="-mx-4 sm:-mx-6 -my-6 rounded-[32px] overflow-hidden">
+        <OwnershipCompare proPrice={packages.find((p) => p.slug === "pro")?.price ?? 6000} />
+      </div>
 
       {/* Features & Add-ons breakdown */}
       <section className="space-y-6">

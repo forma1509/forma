@@ -115,7 +115,7 @@ export function TemplateDetailView({ template, features }: { template: PublicTem
             <p className="relative f-display text-[48px] mt-1">{formatPrice(template.base_price, locale)}</p>
             <p className="relative text-[14px] text-white/60">{L("এককালীন · মাসিক কোনো ফি নেই", "One-time · no monthly fees")}</p>
             <ul className="relative mt-6 space-y-3 text-[14.5px] text-white/85">
-              {[L("নিজের নাম, লোগো ও রং", "Your name, logo & colours"), L("বিকাশ/নগদ/COD পেমেন্ট", "bKash / Nagad / COD"), L("মোবাইল-ফার্স্ট ডিজাইন", "Mobile-first design"), L("৩–৭ দিনে লাইভ", "Live in 3–7 days")].map((x) => (
+              {[L("নিজের নাম, লোগো ও রং", "Your name, logo & colours"), L("বিকাশ/নগদ/COD পেমেন্ট", "bKash / Nagad / COD"), L("মোবাইল-ফার্স্ট ডিজাইন", "Mobile-first design"), L("৩–৭ দিনে লাইভ", "Live in 3–7 days"), L("কোনো মাসিক ফি নেই, পুরো ওয়েবসাইট আপনার", "No monthly fee — the whole website is yours")].map((x) => (
                 <li key={x} className="flex items-center gap-3">
                   <Check className="h-4 w-4 text-[#FF7A30]" strokeWidth={3} /> {x}
                 </li>

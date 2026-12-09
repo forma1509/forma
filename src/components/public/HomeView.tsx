@@ -32,6 +32,7 @@ import { TemplatePreview } from "@/templates/TemplatePreview";
 import { DomainChecker } from "./DomainChecker";
 import { TemplateQuickPreviewModal } from "./TemplateQuickPreviewModal";
 import { TemplateCard } from "./TemplateCard";
+import { OwnershipCompare } from "./OwnershipCompare";
 import type { PublicFaq, PublicFeature, PublicPackage, PublicReview, PublicTemplate } from "@/lib/catalog";
 import type { PublicSiteSettings } from "@/lib/settings";
 import { formatNumber, formatPrice } from "@/i18n/format";
@@ -175,6 +176,7 @@ export function HomeView({ settings, templates, packages, features, faqs, review
       <FeatureBento />
 
       <InboxVsStore />
+      <OwnershipCompare proPrice={packages.find((p) => p.slug === "pro")?.price ?? 6000} />
 
       {/* ───────── Pricing ───────── */}
       <section id="pricing" className="bg-white py-20 sm:py-28 border-t border-[#E7E6E1]">
